@@ -3,178 +3,517 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ModelMotion — Explore Beyond the Surface</title>
+  <title>ModelMotion — Explore • Inspect • Interact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #090a0d;
-      --bg-card: #12141a;
-      --bg-card-hover: #181b23;
-      --border: #222632;
+      --bg-main: #07080b;
+      --bg-surface: #0e1015;
+      --bg-card: rgba(18, 20, 27, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.22);
       --accent: #e10600;
       --accent-hover: #ff1e17;
+      --amber: #f59e0b;
       --text-main: #f4f5f7;
-      --text-muted: #949ba8;
+      --text-muted: #9ca3af;
+      --font-display: 'Michroma', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background-color: var(--bg-main); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.5; overflow-x: hidden; }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
     a { color: inherit; text-decoration: none; }
 
+    /* Ambient Crimson Studio Lighting */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(225, 6, 0, 0.22) 0%, rgba(140, 4, 0, 0.06) 38%, transparent 65%),
+        radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.03) 0%, transparent 45%);
+    }
+    .studio-beam {
+      position: fixed;
+      top: -20%;
+      right: 8%;
+      width: 420px;
+      height: 140%;
+      background: linear-gradient(180deg, rgba(225, 6, 0, 0.14) 0%, rgba(225, 6, 0, 0.02) 60%, transparent 100%);
+      transform: rotate(24deg);
+      filter: blur(45px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navigation Bar */
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(9, 10, 13, 0.88); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 8, 11, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     .nav-container {
-      max-width: 1380px; margin: 0 auto; padding: 0 28px; height: 68px;
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
-    .brand-mark { background: var(--accent); color: #fff; font-style: italic; font-weight: 900; padding: 2px 8px; border-radius: 4px; }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-item { font-size: 0.92rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
-    .nav-item:hover, .nav-item.active { color: var(--text-main); }
-    .nav-item.active { color: var(--accent); }
-
-  
-    .hero {
-      position: relative;
-      max-width: 1380px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 70px 28px;
+      padding: 0 36px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 540px;
-      border-bottom: 1px solid var(--border);
-      background: #090a0d;
-      overflow: hidden;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+    .brand-wordmark span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .nav-dropdown { position: relative; }
+    .nav-item {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .nav-item:hover, .nav-item.active { color: var(--text-main); }
+    .nav-item svg { width: 13px; height: 13px; opacity: 0.7; transition: transform 0.2s; }
+    .nav-dropdown:hover .nav-item svg { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 0;
+      min-width: 220px;
+      background: #101218;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.2s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-menu a:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 8px 16px;
+      width: 230px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-pill:focus-within {
+      border-color: rgba(225, 6, 0, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .search-pill svg { width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0; }
+    .search-pill input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      width: 100%;
+    }
+    .search-pill input::placeholder { color: #6b7280; }
+
+    .btn-signin {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-signin:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* Hero Section */
+    .hero-wrapper {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 36px 36px;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 490px;
+      padding: 30px 0 50px;
     }
 
     .hero-content {
       position: relative;
-      flex: 1;
-      max-width: 520px;
-      z-index: 3;
+      z-index: 4;
+      max-width: 560px;
     }
 
+    .hero-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    .hero-wordmark span { color: var(--accent); }
+
+    .hero-tagline {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #d1d5db;
+      margin-bottom: 26px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 455px;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 13px 28px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(225, 6, 0, 0.32);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(225, 6, 0, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 13px 28px;
+      border-radius: 99px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Seamless Blended Car Stage */
     .hero-car-stage {
       position: absolute;
-      right: 0;
+      right: -3%;
       top: 50%;
-      transform: translateY(-50%);
-      width: 65%;
-      max-width: 860px;
+      transform: translateY(-48%);
+      width: 64%;
+      max-width: 880px;
       z-index: 1;
       pointer-events: none;
     }
 
-    .hero-car-stage img {
+    /* Radial & horizontal mask dissolves the image edges smoothly into the studio backdrop */
+    .hero-car-blend {
+      position: relative;
+      width: 100%;
+      -webkit-mask-image: radial-gradient(ellipse 78% 72% at 54% 52%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 78% 72% at 54% 52%, #000 58%, transparent 96%);
+    }
+
+    .hero-car-blend img {
       width: 100%;
       height: auto;
       display: block;
       object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: contrast(1.08) saturate(1.06);
     }
 
-    .eyebrow { color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
-    .hero h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; font-style: italic; margin-bottom: 16px; }
-    .hero h1 span { color: var(--accent); }
-    .hero-sub { font-size: 1.1rem; font-weight: 500; margin-bottom: 8px; }
-    .hero-desc { color: var(--text-muted); font-size: 0.92rem; max-width: 440px; margin-bottom: 24px; }
-    .hero-cta-row { display: flex; gap: 14px; }
-
-    .btn-primary {
-      background: var(--accent); color: #fff; font-weight: 600; font-size: 0.92rem;
-      padding: 12px 24px; border-radius: 99px; display: inline-flex; align-items: center; gap: 8px;
-      transition: background 0.2s, transform 0.15s;
+    /* Bottom 4-Column Feature Strip */
+    .features-strip {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      background: rgba(11, 13, 18, 0.78);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
     }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text-main);
-      font-weight: 600; font-size: 0.92rem; padding: 12px 24px; border-radius: 99px; transition: border-color 0.2s;
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 24px;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
     }
-    .btn-secondary:hover { border-color: #4a5164; background: rgba(255, 255, 255, 0.08); }
+    .feature-item:last-child { border-right: none; }
+    .feature-item:hover { background: rgba(255, 255, 255, 0.025); }
 
-    main { max-width: 1380px; margin: 0 auto; padding: 40px 28px 60px; }
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-    .section-title { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-    .section-title::before { content: ""; width: 14px; height: 3px; background: var(--accent); border-radius: 2px; }
-
-    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
-    .feature-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-    .feature-box h4 { font-size: 0.95rem; margin-bottom: 6px; }
-    .feature-box p { font-size: 0.82rem; color: var(--text-muted); }
-
-    @media (max-width: 1024px) {
-      .hero { flex-direction: column; align-items: flex-start; min-height: auto; padding-bottom: 30px; }
-      .hero-car-stage { position: relative; top: auto; transform: none; width: 100%; margin-top: 24px; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.35));
+      margin-top: 2px;
     }
-    @media (max-width: 640px) {
-      .features-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    .feature-icon svg { width: 24px; height: 24px; }
+
+    .feature-text h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f9fafb;
+      margin-bottom: 4px;
+    }
+    .feature-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1120px) {
+      .hero { flex-direction: column; align-items: flex-start; min-height: auto; padding-bottom: 24px; }
+      .hero-car-stage { position: relative; right: auto; top: auto; transform: none; width: 100%; margin-top: 20px; }
+      .features-strip { grid-template-columns: repeat(2, 1fr); }
+      .feature-item:nth-child(2) { border-right: none; }
+      .feature-item:nth-child(1), .feature-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .search-pill { display: none; }
+      .features-strip { grid-template-columns: 1fr; }
+      .feature-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .feature-item:last-child { border-bottom: none; }
     }
   </style>
 </head>
 <body>
 
+  <div class="studio-backdrop"></div>
+  <div class="studio-beam"></div>
+
   <header>
     <div class="nav-container">
+      <!-- Refined Isometric MM Cube Logo + Geometric Wordmark -->
       <a href="index.html" class="brand">
-        <span class="brand-mark">M</span>
-        <span>ModelMotion</span>
+        <svg width="34" height="36" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Top Left White Diamond Half -->
+          <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
+          <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
+          <!-- Top Right Red Diamond Half -->
+          <path d="M50 4L88 24L75 31L50 18V4Z" fill="#E10600"/>
+          <path d="M50 32L63 25L75 31L50 44V32Z" fill="#B90500"/>
+          <!-- Left Face White M -->
+          <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="#F4F5F7"/>
+          <!-- Right Face Red M -->
+          <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="#E10600"/>
+        </svg>
+        <div class="brand-wordmark">Model<span>Motion</span></div>
       </a>
+
       <nav class="nav-links">
-        <a href="index.html" class="nav-item active">Explore</a>
-        <a href="library.html" class="nav-item">Library</a>
-        <a href="viewer.html" class="nav-item">3D Viewer</a>
+        <div class="nav-dropdown">
+          <a href="library.html" class="nav-item">
+            Models
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="viewer.html">McLaren MP4/4 (R7)</a>
+            <a href="library.html">Browse Full Library</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="viewer.html" class="nav-item">
+            Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="viewer.html">Interactive 3D Viewer</a>
+            <a href="library.html">Upcoming Assemblies</a>
+          </div>
+        </div>
+
         <a href="resources.html" class="nav-item">Technical Docs</a>
       </nav>
+
+      <div class="nav-actions">
+        <form action="library.html" method="GET" class="search-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" name="q" placeholder="Search models..." aria-label="Search models" />
+        </form>
+        <a href="viewer.html" class="btn-signin">Launch App</a>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-  <div class="hero-content">
-    <p class="eyebrow">WELCOME TO MODELMOTION</p>
-    <h1>Explore beyond<br>the <span>surface.</span></h1>
-    <p class="hero-sub">Interact with the objects that fascinate you.</p>
-    <p class="hero-desc">
-      Discover detailed 3D models. Explore their components, inspect internal rib construction, and measure millimeter-accurate geometry directly in your browser.
-    </p>
-    <div class="hero-cta-row">
-      <a href="viewer.html" class="btn-primary">Launch 3D Viewer &rarr;</a>
-      <a href="library.html" class="btn-secondary">View Library</a>
-    </div>
-  </div>
+  <div class="hero-wrapper">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-wordmark">Model<span>Motion</span></h1>
+        <p class="hero-tagline">EXPLORE &bull; INSPECT &bull; INTERACT</p>
+        <p class="hero-desc">
+          The next generation 3D model platform. Explore internal rib construction, isolate components, and measure millimeter-accurate geometry directly in your browser.
+        </p>
+        <div class="hero-cta-row">
+          <a href="library.html" class="btn-primary">Browse Models &rarr;</a>
+          <a href="viewer.html" class="btn-secondary">Launch 3D Viewer</a>
+        </div>
+      </div>
 
-  <div class="hero-car-stage">
-    <img src="mp4-4-car.png" alt="McLaren MP4/4 Studio Shot" />
-  </div>
-</section>
+      <div class="hero-car-stage">
+        <div class="hero-car-blend">
+          <img src="mp4-4-car.jpg" alt="McLaren MP4/4 Studio Shot" />
+        </div>
+      </div>
+    </section>
 
-  <main>
-    <div class="section-header">
-      <h2 class="section-title">What you can do</h2>
-    </div>
-    <div class="features-grid">
-      <div class="feature-box">
-        <h4>Explode and inspect</h4>
-        <p>Move individual components freely in 3D space to understand the assembly.</p>
+    <!-- Bottom 4-Column Feature Strip -->
+    <section class="features-strip" aria-label="Platform Capabilities">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <!-- Isometric Cube Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div class="feature-text">
+          <h4>Explode &amp; Inspect</h4>
+          <p>Move individual components freely in 3D space to understand the assembly.</p>
+        </div>
       </div>
-      <div class="feature-box">
-        <h4>Isolate components</h4>
-        <p>Select, hide, or isolate any of the 93 parts and toggle clear windscreen views.</p>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <!-- Stacked Layers Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <div class="feature-text">
+          <h4>Isolate Components</h4>
+          <p>Select, hide, or isolate any of the 93 parts and toggle clear windscreen views.</p>
+        </div>
       </div>
-      <div class="feature-box">
-        <h4>Inspect geometry</h4>
-        <p>Switch between Exterior, X-ray, and Framework-only display modes.</p>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <!-- Lightning / Display Modes Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div class="feature-text">
+          <h4>Inspect Geometry</h4>
+          <p>Switch between Exterior, X-ray, and Framework-only display modes.</p>
+        </div>
       </div>
-      <div class="feature-box">
-        <h4>Measure dimensions</h4>
-        <p>Read exact Length (X), Width (Y), and Height (Z) in millimeters per part.</p>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <!-- Precision Caliper / Users Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div class="feature-text">
+          <h4>Measure Dimensions</h4>
+          <p>Read exact Length (X), Width (Y), and Height (Z) in millimeters per part.</p>
+        </div>
       </div>
-    </div>
-  </main>
+    </section>
+  </div>
 
 </body>
 </html>
