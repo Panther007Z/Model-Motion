@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModelMotion — Model Library</title>
+  <style>
+    :root {
+      --bg-main: #090a0d;
+      --bg-card: #12141a;
+      --bg-card-hover: #181b23;
+      --border: #222632;
+      --accent: #e10600;
+      --accent-hover: #ff1e17;
+      --text-main: #f4f5f7;
+      --text-muted: #949ba8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg-main); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(9, 10, 13, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1380px; margin: 0 auto; padding: 0 28px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
+    .brand-mark { background: var(--accent); color: #fff; font-style: italic; font-weight: 900; padding: 2px 8px; border-radius: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-item { font-size: 0.92rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    .nav-item:hover, .nav-item.active { color: var(--text-main); }
+    .nav-item.active { color: var(--accent); }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 48px 28px; }
+    .page-header { margin-bottom: 36px; }
+    .page-header h1 { font-size: 2.2rem; font-weight: 800; font-style: italic; margin-bottom: 8px; }
+    .page-header p { color: var(--text-muted); font-size: 1rem; }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .lib-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .lib-card:hover {
+      border-color: #3c4356;
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .lib-img-wrap {
+      width: 100%; height: 220px; background: #0e1015;
+      display: grid; place-items: center; padding: 20px;
+      position: relative; border-bottom: 1px solid var(--border);
+    }
+    .lib-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); }
+
+    .coming-soon-badge {
+      width: 100%; height: 220px; background: #0e1015;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--text-muted); border-bottom: 1px solid var(--border); gap: 8px;
+    }
+
+    .lib-content { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .lib-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
+    .lib-content h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .lib-content p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
+    
+    .btn-card {
+      background: var(--accent); color: #fff; font-weight: 600; font-size: 0.88rem;
+      padding: 10px 20px; border-radius: 99px; text-align: center; display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-card:hover { background: var(--accent-hover); }
+    .btn-disabled {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-muted);
+      font-weight: 600; font-size: 0.88rem; padding: 10px 20px; border-radius: 99px; text-align: center; cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">M</span>
+        <span>ModelMotion</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">Explore</a>
+        <a href="library.html" class="nav-item active">Library</a>
+        <a href="viewer.html" class="nav-item">3D Viewer</a>
+        <a href="resources.html" class="nav-item">Technical Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>3D Model Library</h1>
+      <p>Select a model to launch the interactive engineering viewer and component breakdown.</p>
+    </div>
+
+    <div class="library-grid">
+      <!-- MCLAREN MP4/4 CARD -->
+      <div class="lib-card">
+        <div class="lib-img-wrap">
+          <img src="mp4-4-car.png" alt="McLaren MP4/4 3D Model" />
+        </div>
+        <div class="lib-content">
+          <div>
+            <div class="lib-tag">Motorsport • Active Model</div>
+            <h3>McLaren MP4/4 (R7)</h3>
+            <p>1:8 scale full aerodynamic reconstruction featuring 93 selectable groups, 31 structural ribs, and millimeter-accurate dimensions.</p>
+          </div>
+          <a href="viewer.html" class="btn-card">Launch 3D Viewer →</a>
+        </div>
+      </div>
+
+      <!-- MORE COMING SOON CARD -->
+      <div class="lib-card" style="opacity: 0.75;">
+        <div class="coming-soon-badge">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span style="font-size: 0.85rem; font-weight: 600;">In Development</span>
+        </div>
+        <div class="lib-content">
+          <div>
+            <div class="lib-tag" style="color: var(--text-muted);">Aviation / Engineering</div>
+            <h3>Next Project</h3>
+            <p>New aerospace and high-performance automotive assemblies are currently being mapped and converted for 3D exploration.</p>
+          </div>
+          <div class="btn-disabled">More Coming Soon</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
