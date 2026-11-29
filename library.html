@@ -3,138 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ModelMotion — Model Library</title>
+  <title>ModelMotion — 3D Model Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #090a0d;
-      --bg-card: #12141a;
-      --bg-card-hover: #181b23;
-      --border: #222632;
+      --bg-main: #07080b;
+      --bg-card: rgba(16, 18, 24, 0.85);
+      --bg-card-hover: rgba(22, 25, 34, 0.95);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(225, 6, 0, 0.45);
       --accent: #e10600;
       --accent-hover: #ff1e17;
       --text-main: #f4f5f7;
-      --text-muted: #949ba8;
+      --text-muted: #9ca3af;
+      --font-display: 'Michroma', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background-color: var(--bg-main); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.5; }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
     a { color: inherit; text-decoration: none; }
 
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(225, 6, 0, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 12% 80%, rgba(225, 6, 0, 0.07) 0%, transparent 45%);
+    }
+
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(9, 10, 13, 0.88); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 8, 11, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     .nav-container {
-      max-width: 1380px; margin: 0 auto; padding: 0 28px; height: 68px;
-      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 36px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
-    .brand-mark { background: var(--accent); color: #fff; font-style: italic; font-weight: 900; padding: 2px 8px; border-radius: 4px; }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-item { font-size: 0.92rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+    .brand-wordmark span { color: var(--accent); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-item { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
     .nav-item:hover, .nav-item.active { color: var(--text-main); }
     .nav-item.active { color: var(--accent); }
 
-    main { max-width: 1380px; margin: 0 auto; padding: 48px 28px; }
-    .page-header { margin-bottom: 36px; }
-    .page-header h1 { font-size: 2.2rem; font-weight: 800; font-style: italic; margin-bottom: 8px; }
-    .page-header p { color: var(--text-muted); font-size: 1rem; }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 8px 16px;
+      width: 230px;
+    }
+    .search-pill svg { width: 15px; height: 15px; color: var(--text-muted); }
+    .search-pill input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      width: 100%;
+    }
+    .btn-signin {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn-signin:hover { background: var(--accent-hover); }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 52px 36px 80px;
+    }
+    .page-header { margin-bottom: 40px; }
+    .page-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .page-header p { color: var(--text-muted); font-size: 0.98rem; max-width: 600px; }
 
     .library-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+      gap: 28px;
     }
 
     .lib-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s, transform 0.25s, background 0.25s, box-shadow 0.25s;
     }
     .lib-card:hover {
-      border-color: #3c4356;
+      border-color: var(--border-hover);
       background: var(--bg-card-hover);
-      transform: translateY(-3px);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
+    /* Blended Car Stage inside Library Card */
     .lib-img-wrap {
-      width: 100%; height: 220px; background: #0e1015;
-      display: grid; place-items: center; padding: 20px;
-      position: relative; border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 245px;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(225, 6, 0, 0.22), transparent 60%),
+        #050608;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
-    .lib-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); }
+    .lib-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(ellipse 85% 82% at 50% 52%, #000 62%, transparent 98%);
+      mask-image: radial-gradient(ellipse 85% 82% at 50% 52%, #000 62%, transparent 98%);
+      transition: transform 0.35s ease;
+    }
+    .lib-card:hover .lib-img-wrap img {
+      transform: scale(1.04);
+    }
 
     .coming-soon-badge {
-      width: 100%; height: 220px; background: #0e1015;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: var(--text-muted); border-bottom: 1px solid var(--border); gap: 8px;
+      width: 100%;
+      height: 245px;
+      background: #08090d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
     }
 
-    .lib-content { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-    .lib-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
-    .lib-content h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .lib-content p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
-    
-    .btn-card {
-      background: var(--accent); color: #fff; font-weight: 600; font-size: 0.88rem;
-      padding: 10px 20px; border-radius: 99px; text-align: center; display: inline-block;
-      transition: background 0.2s;
+    .lib-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
     }
-    .btn-card:hover { background: var(--accent-hover); }
+    .lib-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .lib-content h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+    .lib-content p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+    .btn-card {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 22px;
+      border-radius: 99px;
+      text-align: center;
+      display: inline-block;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .btn-card:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 8px 20px rgba(225, 6, 0, 0.35);
+    }
     .btn-disabled {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-muted);
-      font-weight: 600; font-size: 0.88rem; padding: 10px 20px; border-radius: 99px; text-align: center; cursor: not-allowed;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 22px;
+      border-radius: 99px;
+      text-align: center;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .search-pill { display: none; }
+      .library-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <div class="studio-backdrop"></div>
+
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <span class="brand-mark">M</span>
-        <span>ModelMotion</span>
+        <svg width="34" height="36" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
+          <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
+          <path d="M50 4L88 24L75 31L50 18V4Z" fill="#E10600"/>
+          <path d="M50 32L63 25L75 31L50 44V32Z" fill="#B90500"/>
+          <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="#F4F5F7"/>
+          <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="#E10600"/>
+        </svg>
+        <div class="brand-wordmark">Model<span>Motion</span></div>
       </a>
+
       <nav class="nav-links">
         <a href="index.html" class="nav-item">Explore</a>
         <a href="library.html" class="nav-item active">Library</a>
         <a href="viewer.html" class="nav-item">3D Viewer</a>
         <a href="resources.html" class="nav-item">Technical Docs</a>
       </nav>
+
+      <div class="nav-actions">
+        <div class="search-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="librarySearch" placeholder="Filter models..." aria-label="Filter models" />
+        </div>
+        <a href="viewer.html" class="btn-signin">Launch App</a>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="page-header">
+      <div class="page-eyebrow">EXTENSIVE LIBRARY</div>
       <h1>3D Model Library</h1>
       <p>Select a model to launch the interactive engineering viewer and component breakdown.</p>
     </div>
 
-    <div class="library-grid">
+    <div class="library-grid" id="libraryGrid">
       <!-- MCLAREN MP4/4 CARD -->
-      <div class="lib-card">
+      <div class="lib-card" data-title="mclaren mp4/4 motorsport formula 1">
         <div class="lib-img-wrap">
-          <img src="mp4-4-car.png" alt="McLaren MP4/4 3D Model" />
+          <img src="mp4-4-car.jpg" alt="McLaren MP4/4 3D Model" />
         </div>
         <div class="lib-content">
           <div>
-            <div class="lib-tag">Motorsport • Active Model</div>
+            <div class="lib-tag">Motorsport &bull; Active Model</div>
             <h3>McLaren MP4/4 (R7)</h3>
             <p>1:8 scale full aerodynamic reconstruction featuring 93 selectable groups, 31 structural ribs, and millimeter-accurate dimensions.</p>
           </div>
-          <a href="viewer.html" class="btn-card">Launch 3D Viewer →</a>
+          <a href="viewer.html" class="btn-card">Launch 3D Viewer &rarr;</a>
         </div>
       </div>
 
       <!-- MORE COMING SOON CARD -->
-      <div class="lib-card" style="opacity: 0.75;">
+      <div class="lib-card" data-title="next project aviation engineering aerospace" style="opacity: 0.78;">
         <div class="coming-soon-badge">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.6">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
@@ -151,6 +324,28 @@
       </div>
     </div>
   </main>
+
+  <script>
+    // Live filter for library cards + URL query support (?q=...)
+    const searchInput = document.getElementById('librarySearch');
+    const cards = document.querySelectorAll('.lib-card');
+
+    function filterCards(term) {
+      const q = term.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = (card.dataset.title + ' ' + card.innerText).toLowerCase();
+        card.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', (e) => filterCards(e.target.value));
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('q')) {
+      searchInput.value = params.get('q');
+      filterCards(params.get('q'));
+    }
+  </script>
 
 </body>
 </html>
