@@ -138,12 +138,12 @@
       transform: translateY(-1px);
     }
 
-    /* Muted, Industrial Showroom Background */
+    /* Muted Showroom Background */
     .hero-outer {
       position: relative;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       background:
-        radial-gradient(circle at 65% 50%, rgba(225, 6, 0, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 65% 50%, rgba(225, 6, 0, 0.06) 0%, transparent 50%),
         linear-gradient(180deg, #0b0c10 0%, #060709 100%);
       overflow: hidden;
     }
@@ -153,22 +153,25 @@
       left: 50%;
       width: 160px;
       height: 140%;
-      background: linear-gradient(180deg, rgba(225, 6, 0, 0.12), rgba(225, 6, 0, 0.01));
+      background: linear-gradient(180deg, rgba(225, 6, 0, 0.09), rgba(225, 6, 0, 0.01));
       transform: rotate(24deg);
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Concrete Showroom Floor Stage */
+    /* 3D Perspective Concrete Showroom Floor */
     .hero-showroom-floor {
       position: absolute;
       bottom: 0;
-      right: -10%;
-      width: 75%;
-      height: 140px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      transform: perspective(600px) rotateX(60deg);
+      right: -5%;
+      width: 80%;
+      height: 180px;
+      background: 
+        radial-gradient(ellipse at center, rgba(255,255,255,0.04) 0%, rgba(8,9,12,0.95) 75%),
+        linear-gradient(180deg, #101218 0%, #060709 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 20px 40px rgba(0,0,0,0.8);
+      transform: perspective(700px) rotateX(62deg);
       transform-origin: bottom center;
       pointer-events: none;
       z-index: 1;
@@ -178,7 +181,7 @@
       position: relative;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 68px 36px 54px;
+      padding: 68px 36px 64px;
       min-height: 520px;
       display: flex;
       align-items: center;
@@ -264,7 +267,7 @@
     }
     .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08); }
 
-    /* Showroom Slideshow Container */
+    /* Horizontal Sliding Showroom Container */
     .hero-slideshow-container {
       position: absolute;
       right: 2%;
@@ -272,26 +275,74 @@
       transform: translateY(-50%);
       width: 62%;
       max-width: 880px;
+      height: 400px;
       z-index: 2;
+      overflow: hidden;
       pointer-events: none;
     }
+
     .hero-slide {
-      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
       opacity: 0;
-      transition: opacity 0.5s ease-in-out;
+      transform: translateX(100%);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
     }
+
     .hero-slide.active-slide {
-      display: block;
       opacity: 1;
+      transform: translateX(0);
+      z-index: 3;
     }
+
+    .hero-slide.previous-slide {
+      opacity: 0;
+      transform: translateX(-100%);
+      z-index: 1;
+    }
+
     .hero-slide img {
       width: 100%;
       height: auto;
+      max-height: 380px;
+      object-fit: contain;
       display: block;
       filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.75));
     }
 
-    /* Hero Bottom Controls Hint & Dots */
+    /* Coming Soon Placeholder Styling */
+    .coming-soon-banner {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(135deg, rgba(17, 19, 25, 0.9) 0%, rgba(10, 11, 15, 0.95) 100%);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.6);
+    }
+    .coming-soon-banner h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+    .coming-soon-banner p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Hero Footer Controls & Progress Bars */
     .hero-footer-bar {
       position: absolute;
       left: 36px;
@@ -301,29 +352,64 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      pointer-events: none;
     }
-    .hero-dots {
+    
+    .hero-indicators {
       margin: 0 auto;
       display: flex;
-      gap: 6px;
+      gap: 12px;
       pointer-events: auto;
     }
-    .hero-dots span {
-      width: 14px;
+    
+    .indicator-track {
+      width: 36px;
       height: 3px;
+      background: rgba(255, 255, 255, 0.2);
       border-radius: 2px;
-      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
       cursor: pointer;
-      transition: width 0.2s, background 0.2s;
+      position: relative;
     }
-    .hero-dots span.active {
-      width: 22px;
+    
+    .indicator-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: var(--text-muted);
+      transition: width 0.1s linear;
+    }
+    
+    .indicator-track.active .indicator-fill {
+      width: 100%;
       background: var(--accent);
     }
+
+    .slide-nav-arrows {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    
+    .arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .arrow-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
     .orbit-hint {
-      position: absolute;
-      right: 0;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -624,7 +710,7 @@
     }
     @media (max-width: 820px) {
       .hero { flex-direction: column; align-items: flex-start; min-height: auto; padding-bottom: 60px; }
-      .hero-slideshow-container { position: relative; right: auto; top: auto; transform: none; width: 100%; margin-top: 24px; }
+      .hero-slideshow-container { position: relative; right: auto; top: auto; transform: none; width: 100%; height: 300px; margin-top: 24px; }
       .category-cards { grid-template-columns: 1fr; }
       .capabilities-grid { grid-template-columns: 1fr; }
       .latest-grid { grid-template-columns: repeat(2, 1fr); }
@@ -693,28 +779,37 @@
       <!-- Showroom Slideshow Container -->
       <div class="hero-slideshow-container">
         <!-- Slide 1: McLaren MP4/4 -->
-        <div class="hero-slide active-slide" data-index="0" data-eyebrow="FEATURED SHOWROOM" data-title="Explore beyond<br>the <span>surface.</span>" data-sub="McLaren MP4/4 (R7)" data-desc="A complete reconstruction of Formula 1's most iconic aerodynamic challenger featuring 93 selectable component groups.">
+        <div class="hero-slide active-slide" data-index="0" data-eyebrow="FEATURED SHOWROOM" data-title="Explore beyond<br>the <span>surface.</span>" data-sub="McLaren MP4/4 (R7)" data-desc="A complete reconstruction of Formula 1's most iconic aerodynamic challenger featuring 93 selectable component groups." data-btn-text="Launch 3D Viewer &rarr;" data-btn-link="viewer.html">
           <img src="mp4-4-car.png" alt="McLaren MP4/4 Studio Shot" />
         </div>
 
-        <!-- Slide 2: Next Model Preview -->
-        <div class="hero-slide" data-index="1" data-eyebrow="NEXT GENERATION" data-title="Engineering<br><span>mastery.</span>" data-sub="Rolls-Royce RB211 Engine" data-desc="Inspect the complex internal architecture and high-bypass turbofan mechanisms in millimeter detail.">
-          <img src="mp4-4-car.png" alt="Next Model Preview" style="filter: hue-rotate(180deg) drop-shadow(0 30px 45px rgba(0,0,0,0.75));" />
+        <!-- Slide 2: Coming Soon -->
+        <div class="hero-slide" data-index="1" data-eyebrow="EXPANDING LIBRARY" data-title="Next generation<br><span>models.</span>" data-sub="Aviation &amp; Engineering Series" data-desc="New high-performance racing components and aerospace engineering models are currently being built and prepped." data-btn-text="Explore Library &rarr;" data-btn-link="library.html">
+          <div class="coming-soon-banner">
+            <h3>More Models Coming Soon</h3>
+            <p>Next-gen engineering assemblies dropping into the library shortly.</p>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive Slideshow Footer Controls -->
+      <!-- Hero Bottom Controls & Progress Animation -->
       <div class="hero-footer-bar">
-        <div class="hero-dots" id="slideDots">
-          <span class="active" data-slide="0"></span>
-          <span data-slide="1"></span>
-        </div>
         <div class="orbit-hint">
           <svg width="14" height="18" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.5">
             <rect x="1" y="1" width="14" height="20" rx="7"/>
             <line x1="8" y1="5" x2="8" y2="9"/>
           </svg>
-          Auto-Rotating Showroom
+          Showroom Stage
+        </div>
+
+        <div class="hero-indicators" id="slideIndicators">
+          <div class="indicator-track active" data-slide="0"><div class="indicator-fill"></div></div>
+          <div class="indicator-track" data-slide="1"><div class="indicator-fill"></div></div>
+        </div>
+
+        <div class="slide-nav-arrows">
+          <button class="arrow-btn" id="prevSlideBtn" aria-label="Previous slide">&larr;</button>
+          <button class="arrow-btn" id="nextSlideBtn" aria-label="Next slide">&rarr;</button>
         </div>
       </div>
     </section>
@@ -970,49 +1065,98 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const slides = document.querySelectorAll('.hero-slide');
-      const dots = document.querySelectorAll('.hero-dots span');
+      const tracks = document.querySelectorAll('.indicator-track');
       const eyebrow = document.getElementById('slideEyebrow');
       const title = document.getElementById('slideTitle');
       const sub = document.getElementById('slideSub');
       const desc = document.getElementById('slideDesc');
-      
+      const actionBtn = document.getElementById('slideActionBtn');
+      const prevBtn = document.getElementById('prevSlideBtn');
+      const nextBtn = document.getElementById('nextSlideBtn');
+
       let currentIndex = 0;
-      let slideInterval;
+      const slideDuration = 9000; // 9 seconds per slide
+      let startTime = Date.now();
+      let animFrame;
 
-      function goToSlide(index) {
-        slides.forEach(s => s.classList.remove('active-slide'));
-        dots.forEach(d => d.classList.remove('active'));
+      function updateSlide(newIndex, direction = 'next') {
+        const currentSlide = slides[currentIndex];
+        const nextSlide = slides[newIndex];
 
-        slides[index].classList.add('active-slide');
-        dots[index].classList.add('active');
+        // Remove active class
+        currentSlide.classList.remove('active-slide');
+        tracks[currentIndex].classList.remove('active');
+        tracks[currentIndex].querySelector('.indicator-fill').style.width = '0%';
 
-        const targetSlide = slides[index];
-        eyebrow.textContent = targetSlide.dataset.eyebrow;
-        title.innerHTML = targetSlide.dataset.title;
-        sub.textContent = targetSlide.dataset.sub;
-        desc.textContent = targetSlide.dataset.desc;
-        
-        currentIndex = index;
+        // Setup directional classes for sliding animation
+        if (direction === 'next') {
+          currentSlide.className = 'hero-slide previous-slide';
+          nextSlide.className = 'hero-slide active-slide';
+        } else {
+          currentSlide.className = 'hero-slide';
+          nextSlide.className = 'hero-slide active-slide';
+        }
+
+        // Update text content
+        eyebrow.textContent = nextSlide.dataset.eyebrow;
+        title.innerHTML = nextSlide.dataset.title;
+        sub.textContent = nextSlide.dataset.sub;
+        desc.textContent = nextSlide.dataset.desc;
+        actionBtn.innerHTML = nextSlide.dataset.btnText;
+        actionBtn.setAttribute('href', nextSlide.dataset.btnLink);
+
+        tracks[newIndex].classList.add('active');
+        currentIndex = newIndex;
+        startTime = Date.now();
       }
-
-      dots.forEach((dot, idx) => {
-        dot.addEventListener('click', () => {
-          goToSlide(idx);
-          resetTimer();
-        });
-      });
 
       function nextSlide() {
         let next = (currentIndex + 1) % slides.length;
-        goToSlide(next);
+        updateSlide(next, 'next');
       }
 
-      function resetTimer() {
-        clearInterval(slideInterval);
-        slideInterval = setInterval(nextSlide, 6000);
+      function prevSlide() {
+        let prev = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlide(prev, 'prev');
       }
 
-      slideInterval = setInterval(nextSlide, 6000);
+      // Manual controls
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        startTime = Date.now();
+      });
+
+      prevBtn.addEventListener('click', () => {
+        prevSlide();
+        startTime = Date.now();
+      });
+
+      tracks.forEach((track, idx) => {
+        track.addEventListener('click', () => {
+          let direction = idx > currentIndex ? 'next' : 'prev';
+          updateSlide(idx, direction);
+          startTime = Date.now();
+        });
+      });
+
+      // Progress bar loop animation
+      function loop() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min((elapsed / slideDuration) * 100, 100);
+        
+        const activeFill = tracks[currentIndex].querySelector('.indicator-fill');
+        if (activeFill) {
+          activeFill.style.width = progress + '%';
+        }
+
+        if (elapsed >= slideDuration) {
+          nextSlide();
+        }
+
+        animFrame = requestAnimationFrame(loop);
+      }
+
+      animFrame = requestAnimationFrame(loop);
     });
   </script>
 </body>
