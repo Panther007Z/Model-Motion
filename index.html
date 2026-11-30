@@ -57,10 +57,11 @@
       gap: 11px;
     }
     .brand-wordmark {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 1.05rem;
-      letter-spacing: 0.05em;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
       color: #ffffff;
     }
     .brand-wordmark span { color: var(--accent); }
@@ -137,23 +138,38 @@
       transform: translateY(-1px);
     }
 
-    /* Hero Stage */
+    /* Muted, Industrial Showroom Background */
     .hero-outer {
       position: relative;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       background:
-        radial-gradient(circle at 72% 45%, rgba(225, 6, 0, 0.16) 0%, transparent 55%),
-        linear-gradient(180deg, #090a0e 0%, #07080b 100%);
+        radial-gradient(circle at 65% 50%, rgba(225, 6, 0, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #0b0c10 0%, #060709 100%);
       overflow: hidden;
     }
     .hero-diagonal-accent {
       position: absolute;
-      top: -15%;
-      left: 44%;
-      width: 220px;
-      height: 130%;
-      background: linear-gradient(180deg, rgba(225, 6, 0, 0.22), rgba(225, 6, 0, 0.02));
-      transform: rotate(28deg);
+      top: -20%;
+      left: 50%;
+      width: 160px;
+      height: 140%;
+      background: linear-gradient(180deg, rgba(225, 6, 0, 0.12), rgba(225, 6, 0, 0.01));
+      transform: rotate(24deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Concrete Showroom Floor Stage */
+    .hero-showroom-floor {
+      position: absolute;
+      bottom: 0;
+      right: -10%;
+      width: 75%;
+      height: 140px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transform: perspective(600px) rotateX(60deg);
+      transform-origin: bottom center;
       pointer-events: none;
       z-index: 1;
     }
@@ -248,22 +264,31 @@
     }
     .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08); }
 
-    /* Transparent PNG Car Stage */
-    .hero-car-stage {
+    /* Showroom Slideshow Container */
+    .hero-slideshow-container {
       position: absolute;
-      right: 0;
+      right: 2%;
       top: 50%;
       transform: translateY(-50%);
-      width: 65%;
-      max-width: 920px;
+      width: 62%;
+      max-width: 880px;
       z-index: 2;
       pointer-events: none;
     }
-    .hero-car-blend img {
+    .hero-slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+    .hero-slide.active-slide {
+      display: block;
+      opacity: 1;
+    }
+    .hero-slide img {
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.75));
     }
 
     /* Hero Bottom Controls Hint & Dots */
@@ -282,12 +307,15 @@
       margin: 0 auto;
       display: flex;
       gap: 6px;
+      pointer-events: auto;
     }
     .hero-dots span {
       width: 14px;
       height: 3px;
       border-radius: 2px;
       background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
     }
     .hero-dots span.active {
       width: 22px;
@@ -596,7 +624,7 @@
     }
     @media (max-width: 820px) {
       .hero { flex-direction: column; align-items: flex-start; min-height: auto; padding-bottom: 60px; }
-      .hero-car-stage { position: relative; right: auto; top: auto; transform: none; width: 100%; margin-top: 24px; }
+      .hero-slideshow-container { position: relative; right: auto; top: auto; transform: none; width: 100%; margin-top: 24px; }
       .category-cards { grid-template-columns: 1fr; }
       .capabilities-grid { grid-template-columns: 1fr; }
       .latest-grid { grid-template-columns: repeat(2, 1fr); }
@@ -646,39 +674,47 @@
 
   <div class="hero-outer">
     <div class="hero-diagonal-accent"></div>
+    <div class="hero-showroom-floor"></div>
 
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">WELCOME TO MODELMOTION</p>
-        <h1>Explore beyond<br>the <span>surface.</span></h1>
-        <p class="hero-sub">Interact with the objects that fascinate you.</p>
-        <p class="hero-desc">
+        <p class="eyebrow" id="slideEyebrow">FEATURED SHOWROOM</p>
+        <h1 id="slideTitle">Explore beyond<br>the <span>surface.</span></h1>
+        <p class="hero-sub" id="slideSub">McLaren MP4/4 (R7)</p>
+        <p class="hero-desc" id="slideDesc">
           Discover detailed 3D models. Explore their components, inspect their construction and understand how everything fits together.
         </p>
         <div class="hero-cta-row">
-          <a href="viewer.html" class="btn-primary">Explore models &rarr;</a>
+          <a href="viewer.html" id="slideActionBtn" class="btn-primary">Launch 3D Viewer &rarr;</a>
           <a href="library.html" class="btn-secondary">Browse library</a>
         </div>
       </div>
 
-      <div class="hero-car-stage">
-        <div class="hero-car-blend">
+      <!-- Showroom Slideshow Container -->
+      <div class="hero-slideshow-container">
+        <!-- Slide 1: McLaren MP4/4 -->
+        <div class="hero-slide active-slide" data-index="0" data-eyebrow="FEATURED SHOWROOM" data-title="Explore beyond<br>the <span>surface.</span>" data-sub="McLaren MP4/4 (R7)" data-desc="A complete reconstruction of Formula 1's most iconic aerodynamic challenger featuring 93 selectable component groups.">
           <img src="mp4-4-car.png" alt="McLaren MP4/4 Studio Shot" />
+        </div>
+
+        <!-- Slide 2: Next Model Preview -->
+        <div class="hero-slide" data-index="1" data-eyebrow="NEXT GENERATION" data-title="Engineering<br><span>mastery.</span>" data-sub="Rolls-Royce RB211 Engine" data-desc="Inspect the complex internal architecture and high-bypass turbofan mechanisms in millimeter detail.">
+          <img src="mp4-4-car.png" alt="Next Model Preview" style="filter: hue-rotate(180deg) drop-shadow(0 30px 45px rgba(0,0,0,0.75));" />
         </div>
       </div>
 
+      <!-- Interactive Slideshow Footer Controls -->
       <div class="hero-footer-bar">
-        <div class="hero-dots">
-          <span class="active"></span>
-          <span></span>
-          <span></span>
+        <div class="hero-dots" id="slideDots">
+          <span class="active" data-slide="0"></span>
+          <span data-slide="1"></span>
         </div>
         <div class="orbit-hint">
           <svg width="14" height="18" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.5">
             <rect x="1" y="1" width="14" height="20" rx="7"/>
             <line x1="8" y1="5" x2="8" y2="9"/>
           </svg>
-          Orbit &bull; Pan &bull; Zoom
+          Auto-Rotating Showroom
         </div>
       </div>
     </section>
@@ -931,5 +967,53 @@
   </main>
 
   <script src="auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dots span');
+      const eyebrow = document.getElementById('slideEyebrow');
+      const title = document.getElementById('slideTitle');
+      const sub = document.getElementById('slideSub');
+      const desc = document.getElementById('slideDesc');
+      
+      let currentIndex = 0;
+      let slideInterval;
+
+      function goToSlide(index) {
+        slides.forEach(s => s.classList.remove('active-slide'));
+        dots.forEach(d => d.classList.remove('active'));
+
+        slides[index].classList.add('active-slide');
+        dots[index].classList.add('active');
+
+        const targetSlide = slides[index];
+        eyebrow.textContent = targetSlide.dataset.eyebrow;
+        title.innerHTML = targetSlide.dataset.title;
+        sub.textContent = targetSlide.dataset.sub;
+        desc.textContent = targetSlide.dataset.desc;
+        
+        currentIndex = index;
+      }
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          goToSlide(idx);
+          resetTimer();
+        });
+      });
+
+      function nextSlide() {
+        let next = (currentIndex + 1) % slides.length;
+        goToSlide(next);
+      }
+
+      function resetTimer() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(nextSlide, 6000);
+      }
+
+      slideInterval = setInterval(nextSlide, 6000);
+    });
+  </script>
 </body>
 </html>
