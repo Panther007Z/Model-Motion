@@ -159,35 +159,36 @@
       z-index: 1;
     }
 
-    /* Polished Industrial Concrete Showroom Floor with Soft Reflection */
+    /* Exact 3D Perspective Glossy Industrial Concrete Showroom Floor matching reference */
     .hero-showroom-floor {
       position: absolute;
       bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 170px;
+      left: -10%;
+      width: 120%;
+      height: 220px;
       background: 
-        radial-gradient(ellipse at 70% 0%, rgba(255, 255, 255, 0.07) 0%, transparent 65%),
-        linear-gradient(180deg, #0f1117 0%, #07080b 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 25px 45px rgba(0, 0, 0, 0.9);
+        radial-gradient(ellipse at 65% 10%, rgba(255, 255, 255, 0.08) 0%, rgba(10, 11, 15, 0.95) 60%),
+        linear-gradient(180deg, #13151c 0%, #060709 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 30px 60px rgba(0, 0, 0, 0.95);
+      transform: perspective(600px) rotateX(58deg);
+      transform-origin: bottom center;
       pointer-events: none;
       z-index: 1;
     }
-    /* Subtle concrete surface grain texture line overlay */
     .hero-showroom-floor::after {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 80px);
-      opacity: 0.6;
+      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 100px);
+      opacity: 0.5;
     }
 
     .hero {
       position: relative;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 68px 36px 74px;
+      padding: 68px 36px 84px;
       min-height: 540px;
       display: flex;
       align-items: center;
@@ -319,7 +320,7 @@
       max-height: 380px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.8));
     }
 
     /* Coming Soon Placeholder Styling */
@@ -767,7 +768,7 @@
 
   <div class="hero-outer">
     <div class="hero-diagonal-accent"></div>
-    <!-- Polished Industrial Concrete Showroom Floor -->
+    <!-- 3D Perspective Glossy Industrial Concrete Showroom Floor matching reference image -->
     <div class="hero-showroom-floor"></div>
 
     <section class="hero">
@@ -807,7 +808,7 @@
             <rect x="1" y="1" width="14" height="20" rx="7"/>
             <line x1="8" y1="5" x2="8" y2="9"/>
           </svg>
-          Showroom Stage
+          Orbit &middot; Pan &middot; Zoom
         </div>
 
         <div class="hero-indicators" id="slideIndicators">
