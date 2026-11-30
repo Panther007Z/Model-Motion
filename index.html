@@ -255,30 +255,29 @@
     /* Seamless Car Render */
     .hero-car-stage {
       position: absolute;
-      right: -1%;
+      right: -2%;
       top: 50%;
       transform: translateY(-50%);
-      width: 64%;
-      max-width: 900px;
+      width: 66%;
+      max-width: 920px;
       z-index: 2;
       pointer-events: none;
     }
     .hero-car-blend {
-  position: relative;
-  width: 100%;
-  /* Fades the edges of the image smoothly in all directions */
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 55% 50%, #000 50%, transparent 95%);
-  mask-image: radial-gradient(ellipse 75% 70% at 55% 50%, #000 50%, transparent 95%);
-}
-
-.hero-car-blend img {
-  width: 100%;
-  height: auto;
-  display: block;
-  /* Eliminates any dark box framing by making dark pixels transparent */
-  mix-blend-mode: lighten;
-  filter: contrast(1.1) brightness(1.02);
-}
+      position: relative;
+      width: 100%;
+      /* Expands the mask fade zone and softens the outer boundary so edges are completely invisible */
+      -webkit-mask-image: radial-gradient(ellipse 72% 65% at 55% 52%, #000 35%, rgba(0,0,0,0.7) 60%, transparent 92%);
+      mask-image: radial-gradient(ellipse 72% 65% at 55% 52%, #000 35%, rgba(0,0,0,0.7) 60%, transparent 92%);
+    }
+    .hero-car-blend img {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* Lighten blend mode merges dark shadow tones directly into the hero gradient */
+      mix-blend-mode: lighten;
+      filter: contrast(1.1) brightness(1.02);
+    }
 
     /* Hero Bottom Controls Hint & Dots */
     .hero-footer-bar {
