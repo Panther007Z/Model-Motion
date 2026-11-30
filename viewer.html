@@ -7,6 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  
+  <!-- Google Model Viewer Web Component Library -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
   <style>
     :root {
       --bg-main: #060709;
@@ -150,20 +154,21 @@
       z-index: 1;
     }
 
-    /* 3D Centerpiece Model */
+    /* Interactive 3D Model Container */
     .model-centerpiece {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 2;
-      width: 68%;
-      max-width: 920px;
-      pointer-events: none;
-      filter: drop-shadow(0 35px 55px rgba(0, 0, 0, 0.85));
-      transition: transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .model-centerpiece img {
+    
+    model-viewer {
       width: 100%;
-      height: auto;
-      display: block;
+      height: 100%;
+      background-color: transparent;
+      --poster-color: transparent;
     }
 
     /* Floating UI Panels (Glassmorphism) */
@@ -175,6 +180,7 @@
       border-radius: 16px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
       z-index: 10;
+      pointer-events: auto;
     }
 
     /* Top Center Toolbar */
@@ -317,11 +323,6 @@
       overflow: hidden;
       position: relative;
     }
-    .inspector-preview img {
-      max-width: 90%;
-      max-height: 90%;
-      object-fit: contain;
-    }
     .inspector-title-row {
       display: flex;
       align-items: center;
@@ -387,7 +388,7 @@
       border: 1px solid rgba(255,255,255,0.3);
     }
 
-    /* Bottom Navigation / Navigation Controls */
+    /* Bottom Navigation Dock */
     .bottom-nav-dock {
       bottom: 24px;
       left: 50%;
@@ -485,9 +486,17 @@
     <!-- Showroom Floor Stage -->
     <div class="showroom-floor"></div>
 
-    <!-- 3D Model Centerpiece -->
+    <!-- Interactive 3D Model Centerpiece using your file -->
     <div class="model-centerpiece">
-      <img src="mp4-4-car.png" alt="McLaren MP4/4 3D Model" />
+      <model-viewer 
+        src="mclaren-mp4-4.glb" 
+        alt="McLaren MP4/4 3D Model" 
+        camera-controls 
+        auto-rotate
+        interaction-prompt="none"
+        shadow-intensity="1"
+        environment-image="neutral">
+      </model-viewer>
     </div>
 
     <!-- Top Toolbar: Interaction Modes -->
@@ -589,7 +598,7 @@
       </div>
 
       <div class="inspector-preview">
-        <img src="mp4-4-car.png" alt="Front Wing Preview" />
+        <img src="mp4-4-car.png" alt="Front Wing Preview" style="max-width:90%; max-height:90%; object-fit:contain;" />
       </div>
 
       <div class="inspector-title-row">
