@@ -56,18 +56,14 @@
       align-items: center;
       gap: 11px;
     }
-
     .brand-wordmark {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: 1.32rem;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
       color: #ffffff;
     }
-    .brand-wordmark span {
-      color: var(--accent);
-    }
+    .brand-wordmark span { color: var(--accent); }
 
     .nav-links {
       display: flex;
@@ -252,38 +248,22 @@
     }
     .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08); }
 
-    /* Seamless Car Render */
-    /* Seamless Studio Car Integration */
+    /* Transparent PNG Car Stage */
     .hero-car-stage {
       position: absolute;
-      right: -3%;
+      right: 0;
       top: 50%;
       transform: translateY(-50%);
-      width: 68%;
-      max-width: 960px;
+      width: 65%;
+      max-width: 920px;
       z-index: 2;
-      pointer-events: none;
-    }
-    .hero-car-blend {
-      position: relative;
-      width: 100%;
-    }
-    /* Creates a dual gradient mask: radial for the outer shape + linear fade for the bottom floor */
-    .hero-car-blend::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 55%, #08090c 90%);
       pointer-events: none;
     }
     .hero-car-blend img {
       width: 100%;
       height: auto;
       display: block;
-      mix-blend-mode: lighten;
-      filter: contrast(1.12) brightness(1.04);
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 55% 48%, #000 40%, transparent 88%);
-      mask-image: radial-gradient(ellipse 70% 60% at 55% 48%, #000 40%, transparent 88%);
+      filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.65));
     }
 
     /* Hero Bottom Controls Hint & Dots */
@@ -408,9 +388,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 60%, transparent 96%);
-      mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 60%, transparent 96%);
     }
 
     .cat-footer {
@@ -511,14 +488,11 @@
       pointer-events: none;
       z-index: 1;
       opacity: 0.9;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
     }
     .featured-bg-car img {
       width: 100%;
       height: auto;
       display: block;
-      mix-blend-mode: lighten;
     }
 
     /* Row 2: What you can do */
@@ -558,7 +532,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      mix-blend-mode: lighten;
     }
     .cap-info h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
     .cap-info p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
@@ -612,7 +585,6 @@
       max-width: 100%;
       max-height: 84px;
       object-fit: contain;
-      mix-blend-mode: lighten;
     }
     .latest-card h4 { font-size: 0.88rem; font-weight: 700; }
     .latest-card span { font-size: 0.75rem; color: var(--text-muted); }
@@ -636,7 +608,6 @@
 
   <header>
     <div class="nav-container">
-      <!-- Isometric MM Cube Logo + Geometric Wordmark -->
       <a href="index.html" class="brand">
         <svg width="32" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
@@ -663,7 +634,6 @@
           <input type="text" name="q" placeholder="Search models..." aria-label="Search models" />
         </form>
 
-        <!-- Account Profile Button (opens auth.js modal) -->
         <button type="button" class="icon-circle-btn" id="accountTriggerBtn" aria-label="User Account">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -693,7 +663,7 @@
 
       <div class="hero-car-stage">
         <div class="hero-car-blend">
-          <img src="mp4-4-car.jpg" alt="McLaren MP4/4 Studio Shot" />
+          <img src="mp4-4-car.png" alt="McLaren MP4/4 Studio Shot" />
         </div>
       </div>
 
@@ -726,7 +696,7 @@
           <!-- Motorsport -->
           <a href="library.html?q=motorsport" class="cat-card">
             <div class="cat-visual">
-              <img src="mp4-4-car.jpg" alt="Motorsport" />
+              <img src="mp4-4-car.png" alt="Motorsport" />
             </div>
             <div class="cat-footer">
               <div>
@@ -817,7 +787,7 @@
             </ul>
           </div>
           <div class="featured-bg-car">
-            <img src="mp4-4-car.jpg" alt="McLaren MP4/4 Rear Wing" />
+            <img src="mp4-4-car.png" alt="McLaren MP4/4 Rear Wing" />
           </div>
         </div>
       </div>
@@ -830,7 +800,7 @@
     <div class="capabilities-grid">
       <a href="viewer.html" class="cap-card">
         <div class="cap-thumb">
-          <img src="mp4-4-car.jpg" alt="Explode and inspect" style="transform: scale(1.18);" />
+          <img src="mp4-4-car.png" alt="Explode and inspect" style="transform: scale(1.18);" />
         </div>
         <div class="cap-info">
           <h4>Explode and inspect</h4>
@@ -894,7 +864,7 @@
       <a href="viewer.html" class="latest-card featured-new">
         <span class="badge-new">NEW</span>
         <div class="latest-thumb">
-          <img src="mp4-4-car.jpg" alt="McLaren MP4/4" />
+          <img src="mp4-4-car.png" alt="McLaren MP4/4" />
         </div>
         <div>
           <h4>McLaren MP4/4</h4>
