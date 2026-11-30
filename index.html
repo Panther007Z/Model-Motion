@@ -264,16 +264,21 @@
       pointer-events: none;
     }
     .hero-car-blend {
-      -webkit-mask-image: radial-gradient(ellipse 80% 76% at 54% 52%, #000 60%, transparent 97%);
-      mask-image: radial-gradient(ellipse 80% 76% at 54% 52%, #000 60%, transparent 97%);
-    }
-    .hero-car-blend img {
-      width: 100%;
-      height: auto;
-      display: block;
-      mix-blend-mode: lighten;
-      filter: contrast(1.07);
-    }
+  position: relative;
+  width: 100%;
+  /* Fades the edges of the image smoothly in all directions */
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 55% 50%, #000 50%, transparent 95%);
+  mask-image: radial-gradient(ellipse 75% 70% at 55% 50%, #000 50%, transparent 95%);
+}
+
+.hero-car-blend img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Eliminates any dark box framing by making dark pixels transparent */
+  mix-blend-mode: lighten;
+  filter: contrast(1.1) brightness(1.02);
+}
 
     /* Hero Bottom Controls Hint & Dots */
     .hero-footer-bar {
