@@ -55,9 +55,13 @@
       display: flex;
       align-items: center;
       gap: 11px;
+    }
+    .brand-wordmark {
       font-family: var(--font-display);
-      font-size: 1rem;
-      letter-spacing: 0.03em;
+      font-weight: 400;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      color: #ffffff;
     }
     .brand-wordmark span { color: var(--accent); }
 
@@ -343,7 +347,7 @@
     }
     .view-all-link:hover { color: var(--text-main); }
 
-    /* Row 1: Explore the library (3 cards) + Featured Project */
+    /* Row 1: Explore the library + Featured Project */
     .library-featured-layout {
       display: grid;
       grid-template-columns: 2.35fr 1fr;
@@ -502,7 +506,7 @@
       mix-blend-mode: lighten;
     }
 
-    /* Row 2: What you can do (4 horizontal feature cards) */
+    /* Row 2: What you can do */
     .capabilities-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -544,7 +548,7 @@
     .cap-info h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
     .cap-info p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
 
-    /* Row 3: Latest additions (5-column grid) */
+    /* Row 3: Latest additions */
     .latest-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -667,7 +671,7 @@
           Discover detailed 3D models. Explore their components, inspect their construction and understand how everything fits together.
         </p>
         <div class="hero-cta-row">
-          <a href="viewer.html" class="btn-primary">Launch 3D Viewer &rarr;</a>
+          <a href="viewer.html" class="btn-primary">Explore models &rarr;</a>
           <a href="library.html" class="btn-secondary">Browse library</a>
         </div>
       </div>
@@ -721,7 +725,6 @@
           <!-- Aviation -->
           <a href="library.html?q=aviation" class="cat-card">
             <div class="cat-visual">
-              <!-- Jet Turbine Technical Illustration -->
               <svg width="170" height="105" viewBox="0 0 200 120" fill="none">
                 <defs>
                   <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
@@ -750,7 +753,6 @@
           <!-- Engineering -->
           <a href="library.html?q=engineering" class="cat-card">
             <div class="cat-visual">
-              <!-- Gearbox Assembly Technical Illustration -->
               <svg width="175" height="105" viewBox="0 0 210 120" fill="none">
                 <line x1="22" y1="60" x2="188" y2="60" stroke="#9ca3af" stroke-width="4"/>
                 <rect x="44" y="34" width="14" height="52" rx="2" fill="#374151" stroke="#9ca3af" stroke-width="1.5"/>
@@ -823,7 +825,6 @@
 
       <a href="viewer.html" class="cap-card">
         <div class="cap-thumb">
-          <!-- Isolated Red Sidepod Wireframe Preview -->
           <svg width="108" height="72" viewBox="0 0 120 80" fill="none">
             <path d="M15 55L42 40L95 36L108 55H15Z" stroke="#4b5563" stroke-width="1" stroke-dasharray="2 2"/>
             <path d="M44 42L82 40L88 55H40L44 42Z" fill="rgba(225, 6, 0, 0.75)" stroke="#ff3b30" stroke-width="1.2"/>
@@ -839,7 +840,6 @@
 
       <a href="viewer.html" class="cap-card">
         <div class="cap-thumb">
-          <!-- X-Ray / Framework Wireframe Preview -->
           <svg width="108" height="72" viewBox="0 0 120 80" fill="none">
             <path d="M12 56L38 42L62 28L98 34L108 56H12Z" stroke="#9ca3af" stroke-width="1.1"/>
             <path d="M38 42L52 56M62 28L66 56M82 32L86 56M24 49H103" stroke="#6b7280" stroke-width="0.9"/>
@@ -855,7 +855,6 @@
 
       <a href="viewer.html" class="cap-card">
         <div class="cap-thumb">
-          <!-- Suspension & Internal Rib Structure Preview -->
           <svg width="108" height="72" viewBox="0 0 120 80" fill="none">
             <line x1="20" y1="26" x2="78" y2="42" stroke="#d1d5db" stroke-width="2.5"/>
             <line x1="20" y1="56" x2="78" y2="46" stroke="#9ca3af" stroke-width="2.5"/>
