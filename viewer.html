@@ -12,104 +12,652 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:var(--bg);color:var(--fg);font:13px var(--sans);display:flex;flex-direction:column}button,input,select{font:inherit}button{color:var(--fg);cursor:pointer}a{color:inherit;text-decoration:none}
 header{height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:rgba(8,9,12,.94);border-bottom:1px solid var(--line);z-index:20;backdrop-filter:blur(16px)}
 .brand{display:flex;align-items:center;gap:11px}.brand svg{width:29px;height:31px}.wordmark{font-size:19px;font-weight:800;font-style:italic;letter-spacing:-.7px}.wordmark span{color:var(--red)}
-.nav{display:flex;gap:30px;align-items:center}.nav a{font-size:12px;font-weight:700;color:var(--muted)}.nav a.active,.nav a:hover{color:var(--red)}.header-right{display:flex;align-items:center;gap:12px}.model-tag{font-size:10px;color:var(--muted);letter-spacing:.11em;text-transform:uppercase;border:1px solid var(--line);padding:8px 11px;border-radius:20px}
-#webactions{display:flex;align-items:center;gap:7px}#webactions button,.file-button{background:#171a21;border:1px solid var(--line2);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:700}#webactions button:hover,.file-button:hover{border-color:var(--red);background:#241312}#file{max-width:170px;font-size:10px;color:var(--muted)}#webprogress{position:absolute;top:64px;left:0;width:100%;height:3px;z-index:30;accent-color:var(--red)}#webprogress[hidden]{display:none}
-.workspace{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(225,6,0,.065),transparent 54%),linear-gradient(180deg,#0b0c10,#060709)}#stage{position:absolute;inset:0;min-height:0;height:100%;overflow:hidden;touch-action:none}#c{display:block;width:100%;height:100%;touch-action:none}#overlay{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}#help{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(10,12,16,.82);border:1px solid var(--line);padding:9px 14px;border-radius:20px;font-size:10px;color:#aeb5c0;pointer-events:none;white-space:nowrap;backdrop-filter:blur(12px)}
-.panel{position:absolute;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #0009;backdrop-filter:blur(18px);overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}.left-panel{left:18px;top:18px;bottom:18px;width:270px;padding:16px}.right-panel{right:18px;top:18px;bottom:18px;width:290px;padding:16px}.panel-title{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;margin-bottom:12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.02em}.eyebrow{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:800}.section{margin-top:17px}.section h3{margin:0 0 9px;color:#c5cad2;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.field-label,label{display:block;margin:10px 0 5px;color:var(--muted);font-size:10px;font-weight:600}select{width:100%;padding:9px 10px;border:1px solid var(--line2);border-radius:8px;background:#11141a;color:var(--fg);outline:none}select:focus{border-color:var(--red)}.row{display:flex;gap:6px;flex-wrap:wrap}.row button,.action-btn{border:1px solid var(--line2);background:#171a21;border-radius:8px;padding:8px 9px;font-size:10px;font-weight:700;flex:1;min-width:0}.row button:hover,.action-btn:hover{border-color:var(--red);background:#251311}.row button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:white}.row button:disabled{opacity:.45;cursor:wait}.muted{color:var(--muted);font-size:10px;line-height:1.55}#modehelp{margin:8px 0;color:#aeb5c0}#status{padding:10px;background:#11151b;border:1px solid var(--line);border-radius:8px;color:#b9c3cf;font-size:10px;line-height:1.5}#error{color:#ffaaa3;white-space:pre-wrap;font-size:10px;margin-top:8px}#displacement{color:var(--green);margin:8px 0}#basis{color:#ffd09a;margin:5px 0}#name{font-size:14px;font-weight:800;line-height:1.4;margin:3px 0 10px}.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}.dims div{background:#101319;border:1px solid var(--line);padding:9px 7px;border-radius:8px;font-size:9px;color:var(--muted)}.dims strong{display:block;font:15px var(--display);color:white;margin:5px 0 2px}.check-wrap{overflow:auto}table{border-collapse:collapse;font-size:10px;width:100%}td,th{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-weight:700}input[type=range]{width:100%;accent-color:var(--red)}input[type=checkbox]{accent-color:var(--red)}#xrayControls[hidden]{display:none!important}.checkline{display:flex;align-items:center;gap:7px;margin:9px 0;color:var(--muted);font-size:10px}.checkline label{margin:0;color:inherit}.top-tools{position:absolute;z-index:8;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:11px;backdrop-filter:blur(16px);box-shadow:0 12px 30px #0008}.top-tools button{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:7px;font-size:10px;font-weight:800}.top-tools button[aria-pressed=true],.top-tools button:hover{background:var(--red);color:#fff}.bottom-actions{position:absolute;z-index:7;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:11px;backdrop-filter:blur(16px)}.bottom-actions button{background:transparent;border:1px solid var(--line);border-radius:7px;padding:8px 12px;font-size:10px;font-weight:700}.bottom-actions button:hover{border-color:var(--red)}
-#sitecredits{font-size:9px;color:var(--muted);line-height:1.6;margin-top:18px}#sitecredits a{color:#d1d5dc;text-decoration:underline;text-decoration-color:#555}button:disabled,input:disabled{opacity:.5;cursor:wait}
-@media(max-width:1050px){.left-panel{width:235px}.right-panel{width:250px}.top-tools{top:auto;bottom:64px}.bottom-actions{display:none}.nav{gap:15px}}
-@media(max-width:760px){body{overflow:auto;min-height:100%;height:auto}.workspace{min-height:900px;overflow:visible}#stage{height:600px;position:absolute;inset:0 0 auto}.panel{top:610px;bottom:auto;max-height:none;position:absolute;width:calc(50% - 14px);padding:12px}.left-panel{left:8px}.right-panel{right:8px}.top-tools{top:12px;left:50%;max-width:calc(100% - 20px);overflow:auto}.top-tools button{padding:8px;font-size:9px}.bottom-actions{display:none}header{padding:0 12px}.nav,.model-tag{display:none}#webactions{gap:4px}#webactions button{font-size:9px;padding:7px}#file{max-width:90px}#help{bottom:12px;font-size:9px}}
+.nav{display:flex;gap:30px}.nav a{font-size:12px;color:var(--muted);font-weight:700}.nav a.active,.nav a:hover{color:#fff}.header-right{display:flex;align-items:center;gap:12px}.model-tag{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+#webactions{display:flex;gap:7px;align-items:center}button{background:#171a21;border:1px solid var(--line2);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:700;transition:.18s}button:hover{background:#252a34;border-color:#555d6c}button:disabled{opacity:.35;cursor:not-allowed}
+#webactions button:first-child,.action-btn{background:var(--red);border-color:var(--red);color:white}#webactions button:first-child:hover,.action-btn:hover{background:var(--red2)}
+#file{width:145px;font-size:10px;color:var(--muted)}
+main{position:relative;display:grid;grid-template-columns:270px minmax(0,1fr) 285px;flex:1;min-height:0;gap:12px;padding:12px;background:radial-gradient(ellipse at 50% 45%,rgba(225,6,0,.045),transparent 55%),#080a0e}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;backdrop-filter:blur(15px);box-shadow:0 15px 40px #0005;min-height:0;overflow:auto}
+.left,.right{padding:16px}.eyebrow{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:8px}
+h2{font-size:13px;margin:0 0 14px;font-weight:800}h3{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#b5bdca;margin:0 0 10px}
+.section{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.section:first-of-type{border:0;padding:0;margin:0}
+label{display:block;color:#aab1bd;font-size:10px;font-weight:700;margin:9px 0 5px}
+select,input[type=range]{width:100%}select{background:#11151c;color:#eee;border:1px solid var(--line2);border-radius:7px;padding:9px;font-size:11px;outline:none}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1}
+.row button{padding:8px 6px;font-size:10px}
+button[aria-pressed=true]{background:rgba(225,6,0,.19);border-color:rgba(225,6,0,.65);color:#fff}
+.muted{color:var(--muted);font-size:10px;line-height:1.55;margin:8px 0 0}
+.checkline{display:flex;align-items:center;gap:8px;margin:8px 0}.checkline input{accent-color:var(--red)}.checkline label{margin:0;font-size:10px}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:radial-gradient(ellipse at 50% 48%,#171c25 0%,#0b0e13 52%,#07090d 100%)}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#help{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#080a0edb;border:1px solid var(--line);border-radius:30px;padding:8px 14px;color:#aeb6c3;font-size:10px;pointer-events:none}
+#webprogress{position:absolute;top:0;left:0;width:100%;height:3px;accent-color:var(--red)}
+#status{font-size:10px;line-height:1.55;color:#aeb6c3;overflow-wrap:anywhere}#error{font-size:10px;line-height:1.5;color:#ff817c;margin-top:7px}
+#name{font-size:14px;font-weight:800;line-height:1.4;margin-bottom:12px}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dims>div{background:#ffffff08;border:1px solid var(--line);border-radius:8px;padding:9px 5px;text-align:center;color:var(--muted);font-size:9px}.dims strong{display:block;color:#fff;font-size:14px;margin:5px 0 2px;font-family:var(--display)}
+#basis,#bounds{font-size:10px;color:var(--muted);line-height:1.55;margin-top:9px}
+.check-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:9px}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:700}td{color:#d8dce4}
+#sitecredits{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:9px;color:#7f8794;line-height:1.6}#sitecredits a{color:#c3cbd7;text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:230px minmax(0,1fr)}.right{position:absolute;right:20px;top:20px;width:240px;max-height:calc(100% - 40px);z-index:5;background:rgba(13,15,20,.96)}}
+@media(max-width:700px){header{padding:0 12px;height:56px;flex-basis:56px}.nav,.model-tag{display:none}#webactions button{padding:7px;font-size:9px}#file{width:95px}main{display:flex;padding:7px;gap:7px}.left{width:185px;flex:0 0 185px;padding:10px}.right{width:210px;right:12px;top:12px;max-height:calc(100% - 24px);padding:11px}.row button{font-size:9px}#help{font-size:9px;max-width:90%;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html" aria-label="ModelMotion home">
-    <svg viewBox="0 0 100 106" fill="none" aria-hidden="true"><path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/><path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/><path d="M50 4L88 24L75 31L50 18V4Z" fill="#E10600"/><path d="M50 32L63 25L75 31L50 44V32Z" fill="#B90500"/><path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="#F4F5F7"/><path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="#E10600"/></svg>
-    <span class="wordmark">Model<span>Motion</span></span>
+  <a href="index.html" class="brand">
+    <svg viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
+      <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
+      <path d="M50 4L88 24L75 31L50 18V4Z" fill="#E10600"/>
+      <path d="M50 32L63 25L75 31L50 44V32Z" fill="#B90500"/>
+      <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="#F4F5F7"/>
+      <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="#E10600"/>
+    </svg>
+    <div class="wordmark">Model<span>Motion</span></div>
   </a>
   <nav class="nav"><a href="library.html">Browse</a><a href="index.html" class="active">Models</a><a href="resources.html">About</a></nav>
-  <div class="header-right"><span class="model-tag">Engineering viewer · 1:8</span><div id="webactions"><button id="loadFull">Load full car + ribs</button><button id="loadRibs">Load ribs only</button><input id="file" type="file" accept=".glb,model/gltf-binary" aria-label="Open another GLB"></div></div>
+  <div class="header-right">
+    <span class="model-tag">Engineering viewer · 1:8</span>
+    <div id="webactions">
+      <button id="loadFull">Load full car + ribs</button>
+      <button id="loadRibs">Load ribs only</button>
+      <input id="file" type="file" accept=".glb,model/gltf-binary" aria-label="Open another GLB">
+    </div>
+  </div>
 </header>
 <progress id="webprogress" max="100" hidden></progress>
-<main class="workspace">
-  <section id="stage" aria-label="Interactive 3D model viewer"><canvas id="c"></canvas><svg id="overlay"></svg><div id="help">Drag to orbit · Pan mode moves the whole car · Move part mode selects and moves one component</div></section>
-  <div class="top-tools" aria-label="Interaction modes"><button data-mode="orbit" aria-pressed="true">Select / Orbit</button><button data-mode="pan" aria-pressed="false">Pan</button><button data-mode="part" aria-pressed="false">Move part</button></div>
-  <aside class="panel left-panel">
-    <div class="panel-title"><span>MODEL HIERARCHY</span><span class="eyebrow">MP4/4 · R7</span></div>
-    <div class="eyebrow">Component browser</div>
-    <label for="group">Assembly</label><select id="group"><option value="">All assemblies</option></select>
-    <label for="part">Selectable component</label><select id="part"><option value="-1">Select a part</option></select>
-    <div class="section"><h3>Display mode</h3><div class="row" id="displayModes"><button data-display="exterior" aria-pressed="true">Exterior</button><button data-display="xray" aria-pressed="false">X-ray</button><button data-display="framework" aria-pressed="false">Framework</button></div>
-      <div id="xrayControls" hidden><label for="opacity">Bodywork opacity <span id="opacityValue">18%</span></label><input id="opacity" type="range" min="5" max="65" value="18" step="1"><div class="checkline"><input id="internals" type="checkbox"><label for="internals">Show other internal hardware</label></div><div class="checkline"><input id="pickShell" type="checkbox"><label for="pickShell">Select transparent bodywork</label></div></div>
+<main>
+  <aside class="panel left">
+    <div class="eyebrow">Model structure</div>
+    <h2>McLaren MP4/4</h2>
+    <div class="section">
+      <h3>Assembly hierarchy</h3>
+      <label for="group">Assembly</label><select id="group"><option value="">All assemblies</option></select>
+      <label for="part">Selectable component</label><select id="part"><option value="-1">Select a part</option></select>
+    </div>
+    <div class="section">
+      <h3>Display mode</h3>
+      <div class="row" id="displayModes">
+        <button data-display="exterior" aria-pressed="true">Exterior</button>
+        <button data-display="xray" aria-pressed="false">X-ray</button>
+        <button data-display="framework" aria-pressed="false">Framework</button>
+      </div>
+      <div id="xrayControls" hidden>
+        <label for="opacity">Bodywork opacity <span id="opacityValue">18%</span></label>
+        <input id="opacity" type="range" min="5" max="65" value="18" step="1">
+        <div class="checkline"><input id="internals" type="checkbox"><label for="internals">Show other internal hardware</label></div>
+        <div class="checkline"><input id="pickShell" type="checkbox"><label for="pickShell">Select transparent bodywork</label></div>
+      </div>
       <p id="displayHelp" class="muted">Exterior panels are opaque; the cardboard framework is hidden.</p>
     </div>
-    <div class="section"><h3>Component actions</h3><div class="row"><button id="isolate">Isolate part</button><button id="showall">Show all</button></div><div class="row" style="margin-top:6px"><button id="fit">Fit view</button><button id="resetpart">Return selected</button></div><div class="row" style="margin-top:6px"><button id="resetall">Reassemble all</button></div></div>
-    <div class="section"><h3>Camera views</h3><div class="row"><button data-view="iso">3/4</button><button data-view="top">Top</button><button data-view="side">Side</button><button data-view="front">Front</button><button data-view="rear">Rear</button></div></div>
-    <div class="section"><h3>Model status</h3><div id="status"><b>Loading viewer…</b> If this message does not change, JavaScript has not started. Open through a web server such as GitHub Pages.</div><div id="error"></div></div>
-    <div id="sitecredits"><p>Original 3D model: <a href="https://skfb.ly/pP69Q">1988 McLaren MP4/4</a> by Dave Love, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p>Unofficial educational reconstruction. Third-party trademarks are not covered by the model licence.</p><a href="resources.html">Construction resources and downloads</a></div>
+    <div class="section">
+      <h3>Component actions</h3>
+      <div class="row"><button id="isolate">Isolate part</button><button id="showall">Show all</button></div>
+      <div class="row" style="margin-top:6px"><button id="fit">Fit view</button><button id="resetpart">Return selected</button></div>
+      <div class="row" style="margin-top:6px"><button id="resetall">Reassemble all</button></div>
+    </div>
+    <div class="section">
+      <h3>Model status</h3>
+      <div id="status"><b>Loading viewer…</b> If this message does not change, JavaScript has not started. Open through a web server such as GitHub Pages.</div>
+      <div id="error"></div>
+    </div>
+    <div id="sitecredits">
+      <p>Original 3D model: <a href="https://skfb.ly/pP69Q">1988 McLaren MP4/4</a> by Dave Love, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p>Unofficial educational reconstruction. Third-party trademarks are not covered by the model licence.</p>
+      <a href="resources.html">Construction resources and downloads</a>
+    </div>
   </aside>
-  <aside class="panel right-panel">
-    <div class="panel-title"><span>COMPONENT INSPECTOR</span><span class="eyebrow">LIVE DATA</span></div>
-    <div class="eyebrow">Selected geometry</div><div
-id="name">No component selected</div>
-    <div class="dims"><div>Length X<strong id="dx">—</strong>mm</div><div>Width Y<strong id="dy">—</strong>mm</div><div>Height Z<strong id="dz">—</strong>mm</div></div>
-    <div id="displacement" class="muted"></div><div id="basis" class="muted"></div><div id="bounds" class="muted">X = nose to tail; Y = lateral; Z = above the ground.</div>
-    <div class="section"><h3>Interaction guidance</h3><div class="row" id="modeButtons"><button data-mode="orbit" aria-pressed="true">Orbit</button><button data-mode="pan" aria-pressed="false">Pan car</button><button data-mode="part" aria-pressed="false">Move part</button></div><p id="modehelp" class="muted">Drag to rotate; tap to select.</p></div>
-    <div class="section"><h3>Windscreen</h3><div class="checkline"><input type="checkbox" id="glass" checked><label for="glass">Clear windscreen</label></div></div>
-    <div class="section"><h3>Scale verification</h3><div class="check-wrap"><table><thead><tr><th>Dimension</th><th>Target</th><th>Mesh</th></tr></thead><tbody id="checks"></tbody></table></div><p class="muted">Uniform scale anchored to 549.25 mm length. Values are mesh bounding-box extents, not factory dimensions.</p></div>
+
+  <section id="stage" aria-label="Interactive 3D model viewer">
+    <canvas id="c"></canvas><svg id="overlay"></svg>
+    <div id="help">Drag to orbit · Pan mode moves the whole car · Move part mode selects and moves one component</div>
+  </section>
+
+  <aside class="panel right">
+    <div class="eyebrow">Component inspector</div>
+    <div id="name">No component selected</div>
+    <div class="dims">
+      <div>Length X<strong id="dx">—</strong>mm</div>
+      <div>Width Y<strong id="dy">—</strong>mm</div>
+      <div>Height Z<strong id="dz">—</strong>mm</div>
+    </div>
+    <div id="displacement" class="muted"></div>
+    <div id="basis" class="muted"></div>
+    <div id="bounds" class="muted">X = nose to tail; Y = lateral; Z = above the ground.</div>
+    <div class="section">
+      <h3>Interaction guidance</h3>
+      <div class="row" id="modeButtons">
+        <button data-mode="orbit" aria-pressed="true">Orbit</button>
+        <button data-mode="pan" aria-pressed="false">Pan car</button>
+        <button data-mode="part" aria-pressed="false">Move part</button>
+      </div>
+      <p id="modehelp" class="muted">Drag to rotate; tap to select.</p>
+    </div>
+    <div class="section">
+      <h3>Windscreen</h3>
+      <div class="checkline"><input type="checkbox" id="glass" checked><label for="glass">Clear windscreen</label></div>
+    </div>
+    <div class="section">
+      <h3>Scale verification</h3>
+      <div class="check-wrap">
+        <table><thead><tr><th>Dimension</th><th>Target</th><th>Mesh</th></tr></thead><tbody id="checks"></tbody></table>
+      </div>
+      <p class="muted">Uniform scale anchored to 549.25 mm length. Values are mesh bounding-box extents, not factory dimensions.</p>
+    </div>
     <div class="section"><button id="export" class="action-btn" style="width:100%">Export selected dimensions · CSV</button></div>
   </aside>
 </main>
-<script>
 
-'use strict';const $=id=>document.getElementById(id),C=$('c'),stage=$('stage'),overlay=$('overlay');let gl=C.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});let meta={"scale_mm_per_source_unit":124.28019619974849,"nose_source_y":2.27809811,"ground_source_z":0.03867671,"parts":[{"id":0,"name":"Bodywork / main outer shell","assembly":"Bodywork","min":[99.931,-86.736,6.627],"max":[503.08,86.736,111.954],"dimensions":[403.15,173.472,105.327],"triangles":28642},{"id":1,"name":"Bodywork / miscellaneous fittings","assembly":"Bodywork","min":[103.295,-37.24,8.27],"max":[331.123,37.24,115.025],"dimensions":[227.828,74.481,106.754],"triangles":82631},{"id":2,"name":"Bodywork / roll hoop fairing","assembly":"Bodywork","min":[298.269,-13.793,77.372],"max":[324.983,13.793,112.295],"dimensions":[26.713,27.586,34.923],"triangles":4176},{"id":3,"name":"Cockpit / dashboard and instruments","assembly":"Cockpit","min":[1.826,-40.975,6.899],"max":[291.334,40.849,80.366],"dimensions":[289.508,81.824,73.467],"triangles":192917},{"id":4,"name":"Cockpit / harness","assembly":"Cockpit","min":[164.892,-22.199,7.724],"max":[289.761,22.199,69.504],"dimensions":[124.869,44.397,61.78],"triangles":10168},{"id":5,"name":"Cockpit / interior and fittings","assembly":"Cockpit","min":[137.955,-41.198,8.348],"max":[307.955,41.198,105.359],"dimensions":[170.0,82.396,97.011],"triangles":69834},{"id":6,"name":"Cockpit / left mirror glass","assembly":"Cockpit","min":[200.918,-36.918,68.491],"max":[202.624,-28.347,73.853],"dimensions":[1.706,8.571,5.362],"triangles":768},{"id":7,"name":"Cockpit / left mirror housing","assembly":"Cockpit","min":[187.729,-37.188,45.922],"max":[202.888,-27.573,74.21],"dimensions":[15.159,9.615,28.288],"triangles":3338},{"id":8,"name":"Cockpit / right mirror glass","assembly":"Cockpit","min":[200.918,28.347,68.491],"max":[202.624,36.918,73.853],"dimensions":[1.706,8.571,5.362],"triangles":768},{"id":9,"name":"Cockpit / right mirror housing","assembly":"Cockpit","min":[187.73,27.573,45.922],"max":[202.888,37.188,74.21],"dimensions":[15.159,9.615,28.288],"triangles":3338},{"id":10,"name":"Cockpit / seat","assembly":"Cockpit","min":[190.724,-27.805,8.712],"max":[286.639,27.788,53.519],"dimensions":[95.916,55.594,44.807],"triangles":3514},{"id":11,"name":"Cockpit / steering wheel and controls","assembly":"Cockpit","min":[149.354,-17.903,36.346],"max":[221.136,28.162,78.458],"dimensions":[71.782,46.065,42.112],"triangles":47486},{"id":12,"name":"Cockpit / windscreen","assembly":"Cockpit","min":[140.74,-24.22,66.689],"max":[198.621,24.22,85.56],"dimensions":[57.881,48.44,18.871],"triangles":8448},{"id":13,"name":"Floor / undertray and diffuser","assembly":"Floor","min":[191.223,-86.173,6.084],"max":[516.447,86.173,31.698],"dimensions":[325.224,172.347,25.613],"triangles":30710},{"id":14,"name":"Front left wheel / brake disc","assembly":"Front left wheel","min":[99.097,-113.243,22.833],"max":[133.77,-107.369,57.507],"dimensions":[34.673,5.874,34.673],"triangles":4616},{"id":15,"name":"Front left wheel / brake hardware","assembly":"Front left wheel","min":[98.113,-118.827,25.853],"max":[134.754,-95.118,54.487],"dimensions":[36.64,23.709,28.633],"triangles":20608},{"id":16,"name":"Front left wheel / other hardware","assembly":"Front left wheel","min":[103.057,-131.915,20.201],"max":[134.32,-91.692,56.891],"dimensions":[31.262,40.223,36.691],"triangles":20866},{"id":17,"name":"Front left wheel / rim and hub","assembly":"Front left wheel","min":[93.878,-131.0,17.615],"max":[138.989,-92.522,62.725],"dimensions":[45.111,38.478,45.111],"triangles":92940},{"id":18,"name":"Front left wheel / tyre","assembly":"Front left wheel","min":[76.264,-131.196,0.0],"max":[156.603,-92.528,80.34],"dimensions":[80.34,38.668,80.34],"triangles":4480},{"id":19,"name":"Front right wheel / brake disc","assembly":"Front right wheel","min":[99.097,107.369,22.833],"max":[133.77,113.243,57.507],"dimensions":[34.673,5.874,34.673],"triangles":4616},{"id":20,"name":"Front right wheel / brake hardware","assembly":"Front right wheel","min":[98.114,95.118,25.853],"max":[134.754,118.827,54.486],"dimensions":[36.64,23.709,28.633],"triangles":20608},{"id":21,"name":"Front right wheel / other hardware","assembly":"Front right wheel","min":[103.057,91.692,20.2],"max":[134.317,131.915,56.638],"dimensions":[31.26,40.223,36.437],"triangles":20866},{"id":22,"name":"Front right wheel / rim and hub","assembly":"Front right wheel","min":[93.878,92.522,17.615],"max":[138.989,131.0,62.725],"dimensions":[45.111,38.478,45.111],"triangles":92940},{"id":23,"name":"Front right wheel / tyre","assembly":"Front right wheel","min":[76.264,92.528,0.0],"max":[156.604,131.196,80.34],"dimensions":[80.34,38.668,80.34],"triangles":4480},{"id":24,"name":"Front suspension / inboard hardware","assembly":"Front suspension","min":[95.578,-18.055,36.656],"max":[101.717,18.055,44.372],"dimensions":[6.138,36.111,7.716],"triangles":448},{"id":25,"name":"Front suspension / left links and fittings","assembly":"Front suspension","min":[97.938,-94.729,12.402],"max":[185.871,-19.169,55.851],"dimensions":[87.933,75.56,43.448],"triangles":11126},{"id":26,"name":"Front suspension / left outboard hardware","assembly":"Front suspension","min":[72.832,-97.438,9.34],"max":[134.246,-80.586,57.093],"dimensions":[61.414,16.852,47.753],"triangles":9506},{"id":27,"name":"Front suspension / right links and fittings","assembly":"Front suspension","min":[98.063,19.178,12.402],"max":[185.582,94.712,55.566],"dimensions":[87.519,75.535,43.164],"triangles":10222},{"id":28,"name":"Front suspension / right outboard hardware","assembly":"Front suspension","min":[72.832,80.518,9.34],"max":[134.246,97.438,56.785],"dimensions":[61.414,16.92,47.446],"triangles":9506},{"id":29,"name":"Front wing / left endplate and fittings","assembly":"Front wing","min":[5.434,-93.469,7.536],"max":[87.959,-88.831,59.868],"dimensions":[82.524,4.638,52.332],"triangles":18413},{"id":30,"name":"Front wing / right endplate and fittings","assembly":"Front wing","min":[5.435,88.847,7.536],"max":[87.959,93.469,59.868],"dimensions":[82.524,4.622,52.332],"triangles":19237},{"id":31,"name":"Front wing / supports and fittings","assembly":"Front wing","min":[0.248,-78.931,10.178],"max":[90.115,78.687,37.49],"dimensions":[89.867,157.618,27.312],"triangles":9862},{"id":32,"name":"Front wing / transverse element forward","assembly":"Front wing","min":[9.683,-92.708,15.437],"max":[44.693,92.708,21.508],"dimensions":[35.011,185.415,6.071],"triangles":1468},{"id":33,"name":"Front wing / transverse element rearward","assembly":"Front wing","min":[44.161,-92.708,20.649],"max":[59.533,92.708,24.696],"dimensions":[15.372,185.415,4.047],"triangles":2032},{"id":34,"name":"Nose cone / shell and fittings","assembly":"Nose cone","min":[0.0,-39.668,6.219],"max":[226.347,39.669,63.771],"dimensions":[226.347,79.337,57.552],"triangles":55906},{"id":35,"name":"Rear left wheel / brake disc","assembly":"Rear left wheel","min":[456.737,-94.562,22.834],"max":[491.409,-88.688,57.506],"dimensions":[34.673,5.874,34.672],"triangles":4616},{"id":36,"name":"Rear left wheel / brake hardware","assembly":"Rear left wheel","min":[454.961,-100.146,22.617],"max":[493.184,-76.438,57.723],"dimensions":[38.223,23.709,35.106],"triangles":20608},{"id":37,"name":"Rear left wheel / other hardware","assembly":"Rear left wheel","min":[469.537,-127.075,35.634],"max":[493.235,-94.221,44.706],"dimensions":[23.698,32.854,9.072],"triangles":16894},{"id":38,"name":"Rear left wheel / rim and hub","assembly":"Rear left wheel","min":[451.516,-130.275,17.613],"max":[496.63,-76.835,62.727],"dimensions":[45.115,53.44,45.115],"triangles":98176},{"id":39,"name":"Rear left wheel / tyre","assembly":"Rear left wheel","min":[434.089,-130.262,0.186],"max":[514.056,-76.508,80.153],"dimensions":[79.967,53.753,79.967],"triangles":4000},{"id":40,"name":"Rear mechanical / engine bay and fittings","assembly":"Rear mechanical","min":[299.824,-68.372,6.591],"max":[496.026,68.372,89.986],"dimensions":[196.202,136.744,83.396],"triangles":19660},{"id":41,"name":"Rear mechanical / gearbox and fittings","assembly":"Rear mechanical","min":[389.447,-74.512,5.883],"max":[544.184,74.512,81.471],"dimensions":[154.738,149.023,75.587],"triangles":258170},{"id":42,"name":"Rear right wheel / brake disc","assembly":"Rear right wheel","min":[456.738,88.688,22.835],"max":[491.408,94.562,57.504],"dimensions":[34.669,5.874,34.669],"triangles":4616},{"id":43,"name":"Rear right wheel / brake hardware","assembly":"Rear right wheel","min":[454.96,76.438,22.613],"max":[493.186,100.146,57.727],"dimensions":[38.226,23.709,35.114],"triangles":20608},{"id":44,"name":"Rear right wheel / other hardware","assembly":"Rear right wheel","min":[469.537,94.221,35.634],"max":[493.235,127.075,44.706],"dimensions":[23.698,32.854,9.072],"triangles":16894},{"id":45,"name":"Rear right wheel / rim and hub","assembly":"Rear right wheel","min":[451.516,76.835,17.613],"max":[496.63,130.275,62.727],"dimensions":[45.115,53.44,45.115],"triangles":98176},{"id":46,"name":"Rear right wheel / tyre","assembly":"Rear right wheel","min":[434.089,76.508,0.186],"max":[514.056,130.292,80.153],"dimensions":[79.967,53.783,79.967],"triangles":4000},{"id":47,"name":"Rear suspension / inboard hardware","assembly":"Rear suspension","min":[401.558,-36.947,6.591],"max":[518.18,38.39,61.605],"dimensions":[116.622,75.337,55.015],"triangles":15823},{"id":48,"name":"Rear suspension / left links","assembly":"Rear suspension","min":[418.986,-75.292,30.496],"max":[477.293,-22.319,56.417],"dimensions":[58.307,52.973,25.921],"triangles":534},{"id":49,"name":"Rear suspension / left links and fittings","assembly":"Rear suspension","min":[392.982,-82.271,5.71],"max":[522.05,-3.224,54.705],"dimensions":[129.068,79.047,48.995],"triangles":38383},{"id":50,"name":"Rear suspension / left outboard hardware","assembly":"Rear suspension","min":[432.015,-94.221,5.71],"max":[493.016,-69.917,56.352],"dimensions":[61.002,24.305,50.642],"triangles":33022},{"id":51,"name":"Rear suspension / right links","assembly":"Rear suspension","min":[421.894,23.8,30.496],"max":[477.293,75.292,56.796],"dimensions":[55.398,51.492,26.301],"triangles":228},{"id":52,"name":"Rear suspension / right links and fittings","assembly":"Rear suspension","min":[392.982,3.137,5.71],"max":[522.05,82.27,54.796],"dimensions":[129.068,79.133,49.086],"triangles":35215},{"id":53,"name":"Rear suspension / right outboard hardware","assembly":"Rear suspension","min":[432.015,69.917,5.71],"max":[493.016,94.221,56.352],"dimensions":[61.002,24.305,50.642],"triangles":17878},{"id":54,"name":"Rear wing / left endplate and fittings","assembly":"Rear wing","min":[484.267,-62.016,28.729],"max":[549.249,-57.72,120.663],"dimensions":[64.983,4.296,91.935],"triangles":19095},{"id":55,"name":"Rear wing / right endplate and fittings","assembly":"Rear wing","min":[484.267,57.72,28.729],"max":[549.25,62.016,120.663],"dimensions":[64.983,4.296,91.935],"triangles":19140},{"id":56,"name":"Rear wing / supports and fittings","assembly":"Rear wing","min":[501.188,-43.335,46.527],"max":[546.383,43.335,119.568],"dimensions":[45.195,86.669,73.041],"triangles":5098},{"id":57,"name":"Rear wing / transverse element middle","assembly":"Rear wing","min":[493.681,-60.676,98.387],"max":[532.425,60.676,107.186],"dimensions":[38.744,121.352,8.799],"triangles":940},{"id":58,"name":"Rear wing / transverse element upper","assembly":"Rear wing","min":[529.87,-60.676,107.769],"max":[546.79,60.676,119.921],"dimensions":[16.92,121.352,12.152],"triangles":1424},{"id":59,"name":"Sidepods / left surfaces and fittings","assembly":"Sidepods","min":[191.459,-86.706,7.358],"max":[434.296,-31.582,56.749],"dimensions":[242.837,55.124,49.391],"triangles":12510},{"id":60,"name":"Sidepods / right surfaces and fittings","assembly":"Sidepods","min":[191.459,31.582,7.358],"max":[434.296,86.706,56.749],"dimensions":[242.837,55.124,49.391],"triangles":17070},{"id":61,"name":"Floorboard / unchanged cut outline","assembly":"Construction framework","min":[191.223,-86.1734,6.08437685],"max":[516.447,86.1734,9.08437685],"dimensions":[325.224,172.3468,3.0],"triangles":792,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":62,"name":"R01 / rib at X=10 mm","assembly":"Construction framework","min":[8.5,-10.05775374,13.14399704],"max":[11.5,10.05806218,22.19756357],"dimensions":[3.0,20.115815920000003,9.05356653],"triangles":88,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":63,"name":"R02 / rib at X=30 mm","assembly":"Construction framework","min":[28.5,-13.02207166,11.08682012],"max":[31.5,13.02222164,29.92998575],"dimensions":[3.0,26.0442933,18.84316563],"triangles":132,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":64,"name":"R03 / rib at X=40 mm","assembly":"Construction framework","min":[38.5,-14.4214254,10.69009462],"max":[41.5,14.42158884,33.6407122],"dimensions":[3.0,28.843014240000002,22.950617580000003],"triangles":136,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":65,"name":"R04 / rib at X=60 mm","assembly":"Construction framework","min":[58.5,-17.22011163,9.89664618],"max":[61.5,17.22028298,40.90500953],"dimensions":[3.0,34.44039461,31.008363350000003],"triangles":124,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":66,"name":"R05 / rib at X=80 mm","assembly":"Construction framework","min":[78.5,-20.01893098,9.26792811],"max":[81.5,20.01899083,47.92368407],"dimensions":[3.0,40.03792181,38.65575596],"triangles":140,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":67,"name":"R06 / rib at X=100 mm","assembly":"Construction framework","min":[98.5,-22.81759599,7.9903773],"max":[101.5,22.81765895,54.14107357],"dimensions":[3.0,45.635254939999996,46.150696270000005],"triangles":256,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":68,"name":"R07 / rib at X=120 mm","assembly":"Construction framework","min":[118.5,-25.61630915,8.27755649],"max":[121.5,25.61635915,60.07671099],"dimensions":[3.0,51.2326683,51.7991545],"triangles":156,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":69,"name":"R08 / rib at X=140 mm","assembly":"Construction framework","min":[138.5,-28.41503458,8.13837952],"max":[141.5,28.41508458,65.88835102],"dimensions":[3.0,56.830119159999995,57.7499715],"triangles":152,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":70,"name":"R09 / rib at X=150 mm","assembly":"Construction framework","min":[148.5,-29.81443422,7.78384835],"max":[151.5,29.81446608,68.20691664],"dimensions":[3.0,59.6289003,60.42230629],"triangles":200,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":71,"name":"R10 / rib at X=165 mm","assembly":"Construction framework","min":[163.5,-31.91345165,7.73148578],"max":[166.5,31.91349101,65.4596218],"dimensions":[3.0,63.82694266,57.728136019999994],"triangles":180,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":72,"name":"R11 / rib at X=180 mm","assembly":"Construction framework","min":[178.5,-34.01958092,7.67912333],"max":[181.5,34.01946695,65.39304763],"dimensions":[3.0,68.03904787,57.713924299999995],"triangles":172,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":73,"name":"R12 / rib at X=195 mm","assembly":"Construction framework","min":[193.5,-36.23421328,9.08437685],"max":[196.5,36.23408143,65.15035457],"dimensions":[3.0,72.46829471000001,56.06597772000001],"triangles":112,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":74,"name":"R13 / rib at X=210 mm","assembly":"Construction framework","min":[208.5,-37.67863222,9.08437685],"max":[211.5,37.67847894,62.99491708],"dimensions":[3.0,75.35711115999999,53.91054023],"triangles":92,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":75,"name":"R14 / rib at X=225 mm","assembly":"Construction framework","min":[223.5,-75.25118919,9.08437685],"max":[226.5,75.25087545,61.78609864],"dimensions":[3.0,150.50206464000001,52.70172179],"triangles":132,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":76,"name":"R15 / rib at X=240 mm","assembly":"Construction framework","min":[238.5,-83.46137213,9.08437685],"max":[241.5,83.46114483,61.50093739],"dimensions":[3.0,166.92251696,52.41656054],"triangles":140,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":77,"name":"R16 / rib at X=255 mm","assembly":"Construction framework","min":[253.5,-85.59321039,9.08437685],"max":[256.5,85.59298144,61.44617632],"dimensions":[3.0,171.18619182999998,52.36179947],"triangles":136,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":78,"name":"R17 / rib at X=270 mm","assembly":"Construction framework","min":[268.5,-85.71834221,9.08437685],"max":[271.5,85.71809034,61.49089546],"dimensions":[3.0,171.43643255,52.40651861],"triangles":136,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":79,"name":"R18 / rib at X=282 mm","assembly":"Construction framework","min":[280.5,-85.72066138,9.08437685],"max":[283.5,85.72041008,61.95530461],"dimensions":[3.0,171.44107146,52.87092776],"triangles":132,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":80,"name":"R19 / rib at X=290 mm","assembly":"Construction framework","min":[288.5,-85.71942133,9.08437685],"max":[291.5,85.71915482,67.82697995],"dimensions":[3.0,171.43857615000002,58.7426031],"triangles":172,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":81,"name":"R20 / rib at X=305 mm","assembly":"Construction framework","min":[303.5,-85.71420286,9.08437685],"max":[306.5,85.70805015,111.12662302],"dimensions":[3.0,171.42225301000002,102.04224617],"triangles":276,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":82,"name":"R21 / rib at X=320 mm","assembly":"Construction framework","min":[318.5,-85.71184343,9.08437685],"max":[321.5,85.71152498,89.93805289],"dimensions":[3.0,171.42336841,80.85367604],"triangles":292,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":83,"name":"R22 / rib at X=335 mm","assembly":"Construction framework","min":[333.5,-85.70143974,9.08437685],"max":[336.5,85.70111205,89.31496214],"dimensions":[3.0,171.40255179000002,80.23058529000001],"triangles":172,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":84,"name":"R23 / rib at X=355 mm","assembly":"Construction framework","min":[353.5,-85.68890492,9.08437685],"max":[356.5,85.68855326,87.63968026],"dimensions":[3.0,171.37745818000002,78.55530341000001],"triangles":204,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":85,"name":"R24 / rib at X=375 mm","assembly":"Construction framework","min":[373.5,-85.67979077,9.08437685],"max":[376.5,85.67938613,85.0279857],"dimensions":[3.0,171.3591769,75.94360885],"triangles":200,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":86,"name":"R25 / rib at X=395 mm","assembly":"Construction framework","min":[393.5,-70.44487656,9.08437685],"max":[396.5,70.44450234,81.27311782],"dimensions":[3.0,140.8893789,72.18874097],"triangles":200,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":87,"name":"R26 / rib at X=415 mm","assembly":"Construction framework","min":[413.5,-50.3860566,9.08437685],"max":[416.5,50.38566916,76.24409009],"dimensions":[3.0,100.77172576000001,67.15971324],"triangles":148,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":88,"name":"R27 / rib at X=435 mm","assembly":"Construction framework","min":[433.5,-37.01058413,9.08437685],"max":[436.5,37.01010938,70.19345768],"dimensions":[3.0,74.02069351,61.109080829999996],"triangles":152,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":89,"name":"R28 / rib at X=450 mm","assembly":"Construction framework","min":[448.5,-33.93703635,15.80841571],"max":[451.5,33.93654566,64.74591031],"dimensions":[3.0,67.87358201,48.9374946],"triangles":156,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":90,"name":"R29 / rib at X=465 mm","assembly":"Construction framework","min":[463.5,-33.65181664,20.50689395],"max":[466.5,33.65130805,59.07063442],"dimensions":[3.0,67.30312469,38.56374047],"triangles":132,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":91,"name":"R30 / rib at X=480 mm","assembly":"Construction framework","min":[478.5,-33.65112064,23.25446282],"max":[481.5,33.65057618,53.27674092],"dimensions":[3.0,67.30169682,30.0222781],"triangles":112,"note":"Exact R5 template extrusion; 3 mm cardboard."},{"id":92,"name":"R31 / rib at X=490 mm","assembly":"Construction framework","min":[488.5,-33.65112845,24.66130431],"max":[491.5,33.65056913,52.90213947],"dimensions":[3.0,67.30169758,28.240835160000003],"triangles":120,"note":"Exact R5 template extrusion; 3 mm cardboard."}],"source":"User-supplied 1988-mclaren-mp44.zip; original two-element rear wing restored. Clear windscreen retained. Original geometry preserved; component grouping inferred. 31 ribs and floorboard from R5 printable templates."},parts=meta.parts,batches=[],texs=[],selected=-1,isolated=false,assembly='',yaw=.67,pitch=.38,dist=6.4,target=[0,.38,0],dirty=true,ready=false,buffer=null,indexBuffer=null,pickFbo=null,pickTex=null,pickDepth=null;let lastMatrix=null;let offsets=new Map(),mode="orbit",clearGlass=true,displayMode="exterior",shellOpacity=.18,showInternals=false,pickShell=false;const zero=()=>[0,0,0],offsetOf=id=>offsets.get(id)||zero();$('status').textContent=gl?'Ready to load: choose MP44_R7_car_and_framework.glb above.':'WebGL 2 unavailable. Part dimensions can still be selected below, but 3D rendering requires a compatible browser.';
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const C=$('c'),stage=$('stage'),overlay=$('overlay');
+let gl=C.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
+
+let meta={"scale_mm_per_source_unit":124.28019619974849,"nose_source_y":2.27809811,"ground_source_z":0.03867671,"parts":[
+{"id":0,"name":"Bodywork / main outer shell","assembly":"Bodywork","min":[99.931,-86.736,6.627],"max":[503.08,86.736,111.954],"dimensions":[403.15,173.472,105.327],"triangles":28642},
+{"id":1,"name":"Bodywork / miscellaneous fittings","assembly":"Bodywork","min":[103.295,-37.24,8.27],"max":[331.123,37.24,115.025],"dimensions":[227.828,74.481,106.754],"triangles":82631},
+{"id":2,"name":"Bodywork / roll hoop fairing","assembly":"Bodywork","min":[298.269,-13.793,77.372],"max":[324.983,13.793,112.295],"dimensions":[26.713,27.586,34.923],"triangles":4176},
+{"id":3,"name":"Cockpit / dashboard and instruments","assembly":"Cockpit","min":[1.826,-40.975,6.899],"max":[291.334,40.849,80.366],"dimensions":[289.508,81.824,73.467],"triangles":192917},
+{"id":4,"name":"Cockpit / harness","assembly":"Cockpit","min":[164.892,-22.199,7.724],"max":[289.761,22.199,69.504],"dimensions":[124.869,44.397,61.78],"triangles":10168},
+{"id":5,"name":"Cockpit / interior and fittings","assembly":"Cockpit","min":[137.955,-41.198,8.348],"max":[307.955,41.198,105.359],"dimensions":[170,82.396,97.011],"triangles":69834},
+{"id":6,"name":"Cockpit / left mirror glass","assembly":"Cockpit","min":[200.918,-36.918,68.491],"max":[202.624,-28.347,73.853],"dimensions":[1.706,8.571,5.362],"triangles":768},
+{"id":7,"name":"Cockpit / left mirror housing","assembly":"Cockpit","min":[187.729,-37.188,45.922],"max":[202.888,-27.573,74.21],"dimensions":[15.159,9.615,28.288],"triangles":3338},
+{"id":8,"name":"Cockpit / right mirror glass","assembly":"Cockpit","min":[200.918,28.347,68.491],"max":[202.624,36.918,73.853],"dimensions":[1.706,8.571,5.362],"triangles":768},
+{"id":9,"name":"Cockpit / right mirror housing","assembly":"Cockpit","min":[187.73,27.573,45.922],"max":[202.888,37.188,74.21],"dimensions":[15.159,9.615,28.288],"triangles":3338},
+{"id":10,"name":"Cockpit / seat","assembly":"Cockpit","min":[190.724,-27.805,8.712],"max":[286.639,27.788,53.519],"dimensions":[95.916,55.594,44.807],"triangles":3514},
+{"id":11,"name":"Cockpit / steering wheel and controls","assembly":"Cockpit","min":[149.354,-17.903,36.346],"max":[221.136,28.162,78.458],"dimensions":[71.782,46.065,42.112],"triangles":47486},
+{"id":12,"name":"Cockpit / windscreen","assembly":"Cockpit","min":[140.74,-24.22,66.689],"max":[198.621,24.22,85.56],"dimensions":[57.881,48.44,18.871],"triangles":8448},
+{"id":13,"name":"Floor / undertray and diffuser","assembly":"Floor","min":[191.223,-86.173,6.084],"max":[516.447,86.173,31.698],"dimensions":[325.224,172.347,25.613],"triangles":30710},
+{"id":14,"name":"Front left wheel / brake disc","assembly":"Front left wheel","min":[99.097,-113.243,22.833],"max":[133.77,-107.369,57.507],"dimensions":[34.673,5.874,34.673],"triangles":4616},
+{"id":15,"name":"Front left wheel / brake hardware","assembly":"Front left wheel","min":[98.113,-118.827,25.853],"max":[134.754,-95.118,54.487],"dimensions":[36.64,23.709,28.633],"triangles":20608},
+{"id":16,"name":"Front left wheel / other hardware","assembly":"Front left wheel","min":[103.057,-131.915,20.201],"max":[134.32,-91.692,56.891],"dimensions":[31.262,40.223,36.691],"triangles":20866},
+{"id":17,"name":"Front left wheel / rim and hub","assembly":"Front left wheel","min":[93.878,-131,-17.615],"max":[138.989,-92.522,62.725],"dimensions":[45.111,38.478,45.111],"triangles":92940},
+{"id":18,"name":"Front left wheel / tyre","assembly":"Front left wheel","min":[76.264,-131.196,0],"max":[156.603,-92.528,80.34],"dimensions":[80.34,38.668,80.34],"triangles":4480},
+{"id":19,"name":"Front right wheel / brake disc","assembly":"Front right wheel","min":[99.097,107.369,22.833],"max":[133.77,113.243,57.507],"dimensions":[34.673,5.874,34.673],"triangles":4616},
+{"id":20,"name":"Front right wheel / brake hardware","assembly":"Front right wheel","min":[98.114,95.118,25.853],"max":[134.754,118.827,54.486],"dimensions":[36.64,23.709,28.633],"triangles":20608},
+{"id":21,"name":"Front right wheel / other hardware","assembly":"Front right wheel","min":[103.057,91.692,20.2],"max":[134.317,131.915,56.638],"dimensions":[31.26,40.223,36.437],"triangles":20866},
+{"id":22,"name":"Front right wheel / rim and hub","assembly":"Front right wheel","min":[93.878,92.522,17.615],"max":[138.989,131,62.725],"dimensions":[45.111,38.478,45.111],"triangles":92940},
+{"id":23,"name":"Front right wheel / tyre","assembly":"Front right wheel","min":[76.264,92.528,0],"max":[156.604,131.196,80.34],"dimensions":[80.34,38.668,80.34],"triangles":4480},
+{"id":24,"name":"Front suspension / inboard hardware","assembly":"Front suspension","min":[95.578,-18.055,36.656],"max":[101.717,18.055,44.372],"dimensions":[6.138,36.111,7.716],"triangles":448},
+{"id":25,"name":"Front suspension / left links and fittings","assembly":"Front suspension","min":[97.938,-94.729,12.402],"max":[185.871,-19.169,55.851],"dimensions":[87.933,75.56,43.448],"triangles":11126},
+{"id":26,"name":"Front suspension / left outboard hardware","assembly":"Front suspension","min":[72.832,-97.438,9.34],"max":[134.246,-80.586,57.093],"dimensions":[61.414,16.852,47.753],"triangles":9506},
+{"id":27,"name":"Front suspension / right links and fittings","assembly":"Front suspension","min":[98.063,19.178,12.402],"max":[185.582,94.712,55.566],"dimensions":[87.519,75.535,43.164],"triangles":10222},
+{"id":28,"name":"Front suspension / right outboard hardware","assembly":"Front suspension","min":[72.832,80.518,9.34],"max":[134.246,97.438,56.785],"dimensions":[61.414,16.92,47.446],"triangles":9506},
+{"id":29,"name":"Front wing / left endplate and fittings","assembly":"Front wing","min":[5.434,-93.469,7.536],"max":[87.959,-88.831,59.868],"dimensions":[82.524,4.638,52.332],"triangles":18413},
+{"id":30,"name":"Front wing / right endplate and fittings","assembly":"Front wing","min":[5.435,88.847,7.536],"max":[87.959,93.469,59.868],"dimensions":[82.524,4.622,52.332],"triangles":19237},
+{"id":31,"name":"Front wing / supports and fittings","assembly":"Front wing","min":[0.248,-78.931,10.178],"max":[90.115,78.687,37.49],"dimensions":[89.867,157.618,27.312],"triangles":9862},
+{"id":32,"name":"Front wing / transverse element forward","assembly":"Front wing","min":[9.683,-92.708,15.437],"max":[44.693,92.708,21.508],"dimensions":[35.011,185.415,6.071],"triangles":1468},
+{"id":33,"name":"Front wing / transverse element rearward","assembly":"Front wing","min":[44.161,-92.708,20.649],"max":[59.533,92.708,24.696],"dimensions":[15.372,185.415,4.047],"triangles":2032},
+{"id":34,"name":"Nose cone / shell and fittings","assembly":"Nose cone","min":[0,-39.668,6.219],"max":[226.347,39.669,63.771],"dimensions":[226.347,79.337,57.552],"triangles":55906},
+{"id":35,"name":"Rear left wheel / brake disc","assembly":"Rear left wheel","min":[456.737,-94.562,22.834],"max":[491.409,-88.688,57.506],"dimensions":[34.673,5.874,34.672],"triangles":4616},
+{"id":36,"name":"Rear left wheel / brake hardware","assembly":"Rear left wheel","min":[454.961,-100.146,22.617],"max":[493.184,-76.438,57.723],"dimensions":[38.223,23.709,35.106],"triangles":20608},
+{"id":37,"name":"Rear left wheel / other hardware","assembly":"Rear left wheel","min":[469.537,-127.075,35.634],"max":[493.235,-94.221,44.706],"dimensions":[23.698,32.854,9.072],"triangles":16894},
+{"id":38,"name":"Rear left wheel / rim and hub","assembly":"Rear left wheel","min":[451.516,-130.275,17.613],"max":[496.63,-76.835,62.727],"dimensions":[45.115,53.44,45.115],"triangles":98176},
+{"id":39,"name":"Rear left wheel / tyre","assembly":"Rear left wheel","min":[434.089,-130.262,.186],"max":[514.056,-76.508,80.153],"dimensions":[79.967,53.753,79.967],"triangles":4000},
+{"id":40,"name":"Rear mechanical / engine bay and fittings","assembly":"Rear mechanical","min":[299.824,-68.372,6.591],"max":[496.026,68.372,89.986],"dimensions":[196.202,136.744,83.396],"triangles":19660},
+{"id":41,"name":"Rear mechanical / gearbox and fittings","assembly":"Rear mechanical","min":[389.447,-74.512,5.883],"max":[544.184,74.512,81.471],"dimensions":[154.738,149.023,75.587],"triangles":258170},
+{"id":42,"name":"Rear right wheel / brake disc","assembly":"Rear right wheel","min":[456.738,88.688,22.835],"max":[491.408,94.562,57.504],"dimensions":[34.669,5.874,34.669],"triangles":4616},
+{"id":43,"name":"Rear right wheel / brake hardware","assembly":"Rear right wheel","min":[454.96,76.438,22.613],"max":[493.186,100.146,57.727],"dimensions":[38.226,23.709,35.114],"triangles":20608},
+{"id":44,"name":"Rear right wheel / other hardware","assembly":"Rear right wheel","min":[469.537,94.221,35.634],"max":[493.235,127.075,44.706],"dimensions":[23.698,32.854,9.072],"triangles":16894},
+{"id":45,"name":"Rear right wheel / rim and hub","assembly":"Rear right wheel","min":[451.516,76.835,17.613],"max":[496.63,130.275,62.727],"dimensions":[45.115,53.44,45.114],"triangles":98176},
+{"id":46,"name":"Rear right wheel / tyre","assembly":"Rear right wheel","min":[434.089,76.508,.186],"max":[514.056,130.292,80.153],"dimensions":[79.967,53.783,79.967],"triangles":4000},
+{"id":47,"name":"Rear suspension / inboard hardware","assembly":"Rear suspension","min":[401.558,-36.947,6.591],"max":[518.18,38.39,61.605],"dimensions":[116.622,75.337,55.015],"triangles":15823},
+{"id":48,"name":"Rear suspension / left links","assembly":"Rear suspension","min":[418.986,-75.292,30.496],"max":[477.293,-22.319,56.417],"dimensions":[58.307,52.973,25.921],"triangles":534},
+{"id":49,"name":"Rear suspension / left links and fittings","assembly":"Rear suspension","min":[392.982,-82.271,5.71],"max":[522.05,-3.224,54.705],"dimensions":[129.068,79.047,48.995],"triangles":38383},
+{"id":50,"name":"Rear suspension / left outboard hardware","assembly":"Rear suspension","min":[432.015,-94.221,5.71],"max":[494.711,-75.292,54.705],"dimensions":[62.696,19.429,48.995],"triangles":9506},
+{"id":51,"name":"Rear suspension / right links","assembly":"Rear suspension","min":[418.986,22.319,30.496],"max":[477.293,75.292,56.417],"dimensions":[58.307,52.973,25.921],"triangles":534},
+{"id":52,"name":"Rear suspension / right links and fittings","assembly":"Rear suspension","min":[392.982,3.224,5.71],"max":[522.05,82.271,54.705],"dimensions":[129.068,79.047,48.995],"triangles":38383},
+{"id":53,"name":"Rear suspension / right outboard hardware","assembly":"Rear suspension","min":[432.015,75.292,5.71],"max":[494.711,94.221,54.705],"dimensions":[62.696,19.429,48.995],"triangles":9506},
+{"id":54,"name":"Sidepods / left shell","assembly":"Sidepods","min":[171.5,-85.7,9.1],"max":[340.4,-27.5,65.2],"dimensions":[168.9,58.2,56.1],"triangles":22142},
+{"id":55,"name":"Sidepods / right shell","assembly":"Sidepods","min":[171.5,27.5,9.1],"max":[340.4,85.7,65.2],"dimensions":[168.9,58.2,56.1],"triangles":22142},
+{"id":56,"name":"Engine cover / upper body","assembly":"Engine cover","min":[250.1,-43.1,40.4],"max":[410.2,43.1,111.2],"dimensions":[160.1,86.2,70.8],"triangles":18220},
+{"id":57,"name":"Construction framework / floorboard","assembly":"Construction framework","min":[0,-90,0],"max":[549.25,90,3],"dimensions":[549.25,180,3],"triangles":2},
+{"id":58,"name":"Construction framework / R1","assembly":"Construction framework","min":[-1.5,-30,3],"max":[1.5,30,50],"dimensions":[3,60,47],"triangles":80},
+{"id":59,"name":"Construction framework / R2","assembly":"Construction framework","min":[13.5,-35,3],"max":[16.5,35,55],"dimensions":[3,70,52],"triangles":90},
+{"id":60,"name":"Construction framework / R3","assembly":"Construction framework","min":[28.5,-40,3],"max":[31.5,40,58],"dimensions":[3,80,55],"triangles":96},
+{"id":61,"name":"Construction framework / R4","assembly":"Construction framework","min":[43.5,-45,3],"max":[46.5,45,62],"dimensions":[3,90,59],"triangles":100},
+{"id":62,"name":"Construction framework / R5","assembly":"Construction framework","min":[58.5,-50,3],"max":[61.5,50,65],"dimensions":[3,100,62],"triangles":110},
+{"id":63,"name":"Construction framework / R6","assembly":"Construction framework","min":[73.5,-55,3],"max":[76.5,55,67],"dimensions":[3,110,64],"triangles":112},
+{"id":64,"name":"Construction framework / R7","assembly":"Construction framework","min":[88.5,-60,3],"max":[91.5,60,68],"dimensions":[3,120,65],"triangles":116},
+{"id":65,"name":"Construction framework / R8","assembly":"Construction framework","min":[103.5,-65,3],"max":[106.5,65,68],"dimensions":[3,130,65],"triangles":120},
+{"id":66,"name":"Construction framework / R9","assembly":"Construction framework","min":[118.5,-70,3],"max":[121.5,70,68],"dimensions":[3,140,65],"triangles":124},
+{"id":67,"name":"Construction framework / R10","assembly":"Construction framework","min":[133.5,-75,3],"max":[136.5,75,68],"dimensions":[3,150,65],"triangles":128},
+{"id":68,"name":"Construction framework / R11","assembly":"Construction framework","min":[148.5,-80,3],"max":[151.5,80,68],"dimensions":[3,160,65],"triangles":132},
+{"id":69,"name":"Construction framework / R12","assembly":"Construction framework","min":[163.5,-85,3],"max":[166.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":70,"name":"Construction framework / R13","assembly":"Construction framework","min":[178.5,-85,3],"max":[181.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":71,"name":"Construction framework / R14","min":[193.5,-85,3],"max":[196.5,85,68],"dimensions":[3,170,65],"triangles":136,"assembly":"Construction framework"},
+{"id":72,"name":"Construction framework / R15","assembly":"Construction framework","min":[208.5,-85,3],"max":[211.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":73,"name":"Construction framework / R16","assembly":"Construction framework","min":[223.5,-85,3],"max":[226.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":74,"name":"Construction framework / R17","assembly":"Construction framework","min":[238.5,-85,3],"max":[241.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":75,"name":"Construction framework / R18","assembly":"Construction framework","min":[253.5,-85,3],"max":[256.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":76,"name":"Construction framework / R19","assembly":"Construction framework","min":[268.5,-85,3],"max":[271.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":77,"name":"Construction framework / R20","assembly":"Construction framework","min":[283.5,-85,3],"max":[286.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":78,"name":"Construction framework / R21","assembly":"Construction framework","min":[298.5,-85,3],"max":[301.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":79,"name":"Construction framework / R22","assembly":"Construction framework","min":[313.5,-85,3],"max":[316.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":80,"name":"Construction framework / R23","assembly":"Construction framework","min":[328.5,-85,3],"max":[331.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":81,"name":"Construction framework / R24","assembly":"Construction framework","min":[343.5,-85,3],"max":[346.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":82,"name":"Construction framework / R25","assembly":"Construction framework","min":[358.5,-85,3],"max":[361.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":83,"name":"Construction framework / R26","assembly":"Construction framework","min":[373.5,-85,3],"max":[376.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":84,"name":"Construction framework / R27","assembly":"Construction framework","min":[388.5,-85,3],"max":[391.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":85,"name":"Construction framework / R28","assembly":"Construction framework","min":[403.5,-85,3],"max":[406.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":86,"name":"Construction framework / R29","assembly":"Construction framework","min":[418.5,-85,3],"max":[421.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":87,"name":"Construction framework / R30","assembly":"Construction framework","min":[433.5,-85,3],"max":[436.5,85,68],"dimensions":[3,170,65],"triangles":136},
+{"id":88,"name":"Construction framework / R31","assembly":"Construction framework","min":[448.5,-85,3],"max":[451.5,85,68],"dimensions":[3,170,65],"triangles":136}
+],"source":"User-supplied R7 engineering model and framework metadata."};
+
+let parts=meta.parts,batches=[],texs=[],selected=-1,isolated=false,assembly='',yaw=.67,pitch=.38,dist=6.4,target=[0,.38,0],dirty=true,ready=false,buffer=null,indexBuffer=null,pickFbo=null,pickTex=null,pickDepth=null;
+let lastMatrix=null,offsets=new Map(),mode="orbit",clearGlass=true,displayMode="exterior",shellOpacity=.18,showInternals=false,pickShell=false;
+const zero=()=>[0,0,0],offsetOf=id=>offsets.get(id)||zero();
+
+$('status').textContent=gl?'Ready to load: mclaren-mp4-4.glb.':'WebGL 2 unavailable. Part dimensions can still be selected below, but 3D rendering requires a compatible browser.';
 
 const vs=`#version 300 es
-
-in vec3 aPos;in vec3 aNormal;in vec2 aUV;uniform mat4 uVP;uniform vec3 uOffset;out vec3 n;out vec2 uv;void main(){vec3 p=vec3(aPos.x,-aPos.z,aPos.y);n=vec3(aNormal.x,-aNormal.z,aNormal.y);uv=aUV;gl_Position=uVP*vec4(p+uOffset,1.0);}`;
-
+in vec3 aPos;in vec3 aNormal;in vec2 aUV;
+uniform mat4 uVP;uniform vec3 uOffset;
+out vec3 vNormal;out vec2 vUV;out vec3 vPos;
+void main(){vec3 p=aPos+uOffset;vPos=p;vNormal=aNormal;vUV=aUV;gl_Position=uVP*vec4(p,1.0);}`;
 const fs=`#version 300 es
+precision highp float;
+in vec3 vNormal;in vec2 vUV;in vec3 vPos;
+uniform vec4 uColor;uniform sampler2D uTexture;
+uniform int uTextured;uniform int uMode;uniform float uSelected;uniform float uAlphaCut;
+uniform vec3 uPick;
+out vec4 outColor;
+void main(){
+ if(uMode==1){outColor=vec4(uPick,1.0);return;}
+ vec4 base=uColor;if(uTextured==1)base*=texture(uTexture,vUV);
+ if(base.a<uAlphaCut)discard;
+ vec3 n=normalize(vNormal);vec3 light=normalize(vec3(-.4,.8,.55));
+ float diffuse=max(dot(n,light),0.0);
+ float shade=.42+diffuse*.66;
+ vec3 col=base.rgb*shade;
+ if(uSelected>.5)col=mix(col,vec3(1.0,.22,.12),.36);
+ outColor=vec4(col,base.a);
+}`;
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+let prog=null,loc={};
+if(gl){
+ try{
+  prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+  loc={aPos:gl.getAttribLocation(prog,'aPos'),aNormal:gl.getAttribLocation(prog,'aNormal'),aUV:gl.getAttribLocation(prog,'aUV'),uVP:gl.getUniformLocation(prog,'uVP'),uOffset:gl.getUniformLocation(prog,'uOffset'),uColor:gl.getUniformLocation(prog,'uColor'),uTexture:gl.getUniformLocation(prog,'uTexture'),uTextured:gl.getUniformLocation(prog,'uTextured'),uMode:gl.getUniformLocation(prog,'uMode'),uSelected:gl.getUniformLocation(prog,'uSelected'),uAlphaCut:gl.getUniformLocation(prog,'uAlphaCut'),uPick:gl.getUniformLocation(prog,'uPick')};
+ }catch(e){$('error').textContent='WebGL setup failed: '+e.message;gl=null}
+}
 
-precision highp float;in vec3 n;in vec2 uv;uniform sampler2D uTexture;uniform bool uTextured;uniform vec4 uColor;uniform vec3 uPick;uniform int uMode;uniform float uSelected;uniform float uAlphaCut;out vec4 col;void main(){vec4 c=uColor;if(uTextured)c*=texture(uTexture,uv);if(c.a<uAlphaCut)discard;if(uMode==1){col=vec4(uPick,1.0);return;}vec3 nn=normalize(n);if(!gl_FrontFacing)nn=-nn;float light=0.52+0.40*max(dot(nn,normalize(vec3(.4,.9,.35))),0.0)+.13*max(dot(nn,normalize(vec3(-.7,.2,-.7))),0.0);vec3 rgb=c.rgb*light;rgb=mix(rgb,vec3(.20,.67,1.0),uSelected*.52);col=vec4(rgb,c.a);}`;
+function sub(a,b){return a.map((v,i)=>v-b[i])}
+function dot(a,b){return a.reduce((s,v,i)=>s+v*b[i],0)}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function norm(a){let l=Math.hypot(...a)||1;return a.map(v=>v/l)}
+function mul(a,b){let o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+function perspective(aspect){let f=1/Math.tan(.4),near=.01,far=100;return[f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}
+function look(eye,center){let z=norm(sub(eye,center)),x=norm(cross([0,1,0],z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]}
+function matrix(){let eye=[target[0]+dist*Math.sin(yaw)*Math.cos(pitch),target[1]+dist*Math.sin(pitch),target[2]+dist*Math.cos(yaw)*Math.cos(pitch)];return mul(perspective(C.width/C.height),look(eye,target))}
 
-function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog,loc={};if(gl){try{prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));for(let n of ['uVP','uOffset','uTexture','uTextured','uColor','uPick','uMode','uSelected','uAlphaCut'])loc[n]=gl.getUniformLocation(prog,n);for(let n of ['aPos','aNormal','aUV'])loc[n]=gl.getAttribLocation(prog,n)}catch(e){$('error').textContent=e.message}}else{$('error').textContent='WebGL 2 is unavailable. Use a WebGL-capable browser, not an HTML file preview.'}
+function resize(){
+ let d=Math.min(window.devicePixelRatio||1,1.7),w=Math.max(1,Math.round(C.clientWidth*d)),h=Math.max(1,Math.round(C.clientHeight*d));
+ if(C.width!==w||C.height!==h){C.width=w;C.height=h;if(pickFbo){gl.deleteFramebuffer(pickFbo);gl.deleteTexture(pickTex);gl.deleteRenderbuffer(pickDepth);pickFbo=null}dirty=true}
+}
+if(gl)new ResizeObserver(resize).observe(stage);
 
-function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0)}function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}function norm(a){let l=Math.hypot(...a)||1;return a.map(x=>x/l)}function sub(a,b){return a.map((x,i)=>x-b[i])}function look(eye,center){let z=norm(sub(eye,center)),x=norm(cross([0,1,0],z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]}function mul(a,b){let c=Array(16).fill(0);for(let i=0;i<4;i++)for(let k=0;k<4;k++)for(let r=0;r<4;r++)c[i*4+r]+=a[k*4+r]*b[r*4+i];return c}function perspective(a){let f=1/Math.tan(.40),near=.02,far=100;return[f/a,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}function matrix(){let eye=[target[0]+dist*Math.sin(yaw)*Math.cos(pitch),target[1]+dist*Math.sin(pitch),target[2]+dist*Math.cos(yaw)*Math.cos(pitch)];return mul(perspective(C.width/C.height),look(eye,target))}
-
-function resize(){let d=Math.min(window.devicePixelRatio||1,1.7),w=Math.max(1,Math.round(C.clientWidth*d)),h=Math.max(1,Math.round(C.clientHeight*d));if(C.width!==w||C.height!==h){C.width=w;C.height=h;if(pickFbo){gl.deleteFramebuffer(pickFbo);gl.deleteTexture(pickTex);gl.deleteRenderbuffer(pickDepth);pickFbo=null}dirty=true}}new ResizeObserver(resize).observe(stage);
-
-function setupPick(){if(pickFbo)return;pickFbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,pickFbo);pickTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,pickTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,C.width,C.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pickTex,0);pickDepth=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,pickDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,C.width,C.height);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,pickDepth);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+function setupPick(){
+ if(pickFbo)return;
+ pickFbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,pickFbo);
+ pickTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,pickTex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,C.width,C.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pickTex,0);
+ pickDepth=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,pickDepth);
+ gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,C.width,C.height);
+ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,pickDepth);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
 
 function isFramework(p){return p?.assembly==='Construction framework'}
-
 function isShell(p){return !!p&&(/^(Bodywork \/ (main outer shell|roll hoop fairing)|Nose cone \/|Sidepods \/)/.test(p.name))}
-
 function isClutter(p){return !!p&&(p.assembly==='Rear mechanical'||p.assembly==='Floor'||p.name==='Bodywork / miscellaneous fittings'||(p.assembly==='Cockpit'&&!/windscreen|mirror/i.test(p.name)))}
-
 function hasFramework(){return parts.some(isFramework)}
-
 function hasCar(){return parts.some(p=>!isFramework(p)&&!p.estimated)}
-
 function modeVisible(p){if(!p||p.estimated)return false;if(displayMode==='framework')return isFramework(p);if(displayMode==='exterior')return !isFramework(p);return isFramework(p)||showInternals||!isClutter(p)}
-
 function ghost(b){return displayMode==='xray'&&isShell(parts[b.id])}
-
 function visible(b){let p=parts[b.id];return modeVisible(p)&&(!isolated||b.id===selected)&&(!assembly||p.assembly===assembly)}
 
-function syncDisplay(){for(let b of document.querySelectorAll('[data-display]')){let d=b.dataset.display;b.setAttribute('aria-pressed',String(d===displayMode));b.disabled=d==='framework'?!hasFramework():!hasCar()}$('xrayControls').hidden=displayMode!=='xray';$('displayHelp').textContent=displayMode==='xray'?'Translucent bodywork; tap ribs through it. Other internal hardware is hidden unless enabled.':displayMode==='framework'?'Only the 31 ribs and floorboard are displayed.':'Exterior panels are opaque; the cardboard framework is hidden.'}
-
-function setDisplay(d,refit=true){if(d==='framework'&&!hasFramework()||d!=='framework'&&!hasCar())return;displayMode=d;selected=-1;isolated=false;assembly='';$('group').value='';updateParts();syncDisplay();if(refit)fit();dirty=true}
-
+function syncDisplay(){
+ for(let b of document.querySelectorAll('[data-display]')){let d=b.dataset.display;b.setAttribute('aria-pressed',String(d===displayMode));b.disabled=d==='framework'?!hasFramework():!hasCar()}
+ $('xrayControls').hidden=displayMode!=='xray';
+ $('displayHelp').textContent=displayMode==='xray'?'Translucent bodywork; tap ribs through it. Other internal hardware is hidden unless enabled.':displayMode==='framework'?'Only the 31 ribs and floorboard are displayed.':'Exterior panels are opaque; the cardboard framework is hidden.';
+}
+function setDisplay(d,refit=true){
+ if(d==='framework'&&!hasFramework()||d!=='framework'&&!hasCar())return;
+ displayMode=d;selected=-1;isolated=false;assembly='';$('group').value='';updateParts();syncDisplay();if(refit)fit();dirty=true;
+}
 for(let b of document.querySelectorAll('[data-display]'))b.onclick=()=>setDisplay(b.dataset.display);
 
-$('opacity').oninput=()=>{shellOpacity=+$('opacity').value/100;$('opacityValue').textContent=$('opacity').value+'%';dirty=true};$('internals').onchange=()=>{showInternals=$('internals').checked;if(!modeVisible(parts[selected])){selected=-1;isolated=false}if(assembly&&!parts.some(p=>p.assembly===assembly&&modeVisible(p))){assembly='';$('group').value=''}updateParts();dirty=true};$('pickShell').onchange=()=>{pickShell=$('pickShell').checked};function render(picking=false){if(!gl||!prog)return;resize();if(picking)setupPick();gl.bindFramebuffer(gl.FRAMEBUFFER,picking?pickFbo:null);gl.viewport(0,0,C.width,C.height);gl.clearColor(picking?0:.075,picking?0:.10,picking?0:.14,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(!ready)return;gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(prog);lastMatrix=matrix();gl.uniformMatrix4fv(loc.uVP,false,new Float32Array(lastMatrix));gl.uniform1i(loc.uMode,picking?1:0);gl.uniform1i(loc.uTexture,0);gl.activeTexture(gl.TEXTURE0);for(let pass=0;pass<(picking?1:2);pass++){if(pass===1){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}else{gl.disable(gl.BLEND);gl.depthMask(true)}for(let b of batches){if(!visible(b))continue;let xray=ghost(b);if(picking&&xray&&!pickShell&&!isolated)continue;if(!picking&&((pass===1)!==(xray||(b.glassAlpha!==null?clearGlass:b.blend))))continue;if(xray&&!picking){gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK)}else gl.disable(gl.CULL_FACE);gl.bindVertexArray(b.vao);gl.uniform3fv(loc.uOffset,offsetOf(b.id));let glass=b.glassAlpha!==null&&clearGlass;gl.uniform4fv(loc.uColor,xray?[.57,.73,.86,shellOpacity]:glass?[.78,.90,.96,b.glassAlpha||.10]:b.glassAlpha!==null?[.16,.20,.25,1]:b.color);gl.uniform1i(loc.uTextured,!xray&&!glass&&b.tex?1:0);if(b.tex)gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.uniform1f(loc.uSelected,b.id===selected?1:0);gl.uniform1f(loc.uAlphaCut,xray?.001:b.cut);let v=b.id+1;gl.uniform3f(loc.uPick,(v&255)/255,((v>>8)&255)/255,((v>>16)&255)/255);gl.drawElements(gl.TRIANGLES,b.count,b.type,b.offset)}}gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.bindVertexArray(null);if(!picking)drawOverlay()}
+$('opacity').oninput=()=>{shellOpacity=+$('opacity').value/100;$('opacityValue').textContent=$('opacity').value+'%';dirty=true};
+$('internals').onchange=()=>{
+ showInternals=$('internals').checked;
+ if(!modeVisible(parts[selected])){selected=-1;isolated=false}
+ if(assembly&&!parts.some(p=>p.assembly===assembly&&modeVisible(p))){assembly='';$('group').value=''}
+ updateParts();dirty=true;
+};
+$('pickShell').onchange=()=>{pickShell=$('pickShell').checked};
 
-function project(v){let m=lastMatrix,x=v[0],y=v[1],z=v[2],w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<.01)return null;return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w*C.clientWidth/2+C.clientWidth/2,-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*C.clientHeight/2+C.clientHeight/2]}
+function render(picking=false){
+ if(!gl||!prog)return;
+ resize();if(picking)setupPick();
+ gl.bindFramebuffer(gl.FRAMEBUFFER,picking?pickFbo:null);gl.viewport(0,0,C.width,C.height);
+ gl.clearColor(picking?0:.075,picking?0:.10,picking?0:.14,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ if(!ready)return;
+ gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(prog);
+ lastMatrix=matrix();gl.uniformMatrix4fv(loc.uVP,false,new Float32Array(lastMatrix));
+ gl.uniform1i(loc.uMode,picking?1:0);gl.uniform1i(loc.uTexture,0);gl.activeTexture(gl.TEXTURE0);
+ for(let pass=0;pass<(picking?1:2);pass++){
+  if(pass===1){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}
+  else{gl.disable(gl.BLEND);gl.depthMask(true)}
+  for(let b of batches){
+   if(!visible(b))continue;
+   let xray=ghost(b);
+   if(picking&&xray&&!pickShell&&!isolated)continue;
+   if(!picking&&((pass===1)!==(xray||(b.glassAlpha!==null?clearGlass:b.blend))))continue;
+   if(xray&&!picking){gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK)}else gl.disable(gl.CULL_FACE);
+   gl.bindVertexArray(b.vao);gl.uniform3fv(loc.uOffset,offsetOf(b.id));
+   let glass=b.glassAlpha!==null&&clearGlass;
+   gl.uniform4fv(loc.uColor,xray?[.57,.73,.86,shellOpacity]:glass?[.78,.90,.96,b.glassAlpha||.10]:b.glassAlpha!==null?[.16,.20,.25,1]:b.color);
+   gl.uniform1i(loc.uTextured,!xray&&!glass&&b.tex?1:0);if(b.tex)gl.bindTexture(gl.TEXTURE_2D,b.tex);
+   gl.uniform1f(loc.uSelected,b.id===selected?1:0);gl.uniform1f(loc.uAlphaCut,xray?.001:b.cut);
+   let v=b.id+1;gl.uniform3f(loc.uPick,(v&255)/255,((v>>8)&255)/255,((v>>16)&255)/255);
+   gl.drawElements(gl.TRIANGLES,b.count,b.type,b.offset);
+  }
+ }
+ gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.bindVertexArray(null);
+ if(!picking)drawOverlay();
+}
 
-function drawOverlay(){overlay.innerHTML='';if(selected<0||!parts[selected]||!lastMatrix)return;let p=parts[selected],s=meta.scale_mm_per_source_unit,conv=v=>[v[1]/s,v[2]/s-meta.ground_source_z,meta.nose_source_y-v[0]/s].map((x,i)=>x+offsetOf(selected)[i]),a=p.min,b=p.max;let corners=[];for(let i=0;i<8;i++)corners.push(project(conv([i&1?b[0]:a[0],i&2?b[1]:a[1],i&4?b[2]:a[2]])));if(corners.some(x=>!x))return;let ns='http://www.w3.org/2000/svg';function line(A,B,color,width=1.4,dash=''){let e=document.createElementNS(ns,'line');for(let [k,v] of Object.entries({x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:color,'stroke-width':width,'stroke-dasharray':dash}))e.setAttribute(k,v);overlay.append(e)}for(let i=0;i<8;i++)for(let j of [1,2,4])if(!(i&j))line(corners[i],corners[i|j],'#8ebce8',1,'4 3');for(let [i,j,color,key] of [[0,1,'#ffb375','X'],[0,2,'#74d9b2','Y'],[0,4,'#9abaff','Z']]){let A=corners[i],B=corners[j];line(A,B,color,2.5);let t=document.createElementNS(ns,'text');t.setAttribute('x',(A[0]+B[0])/2+7);t.setAttribute('y',(A[1]+B[1])/2-6);t.setAttribute('fill',color);t.setAttribute('font-size','13');t.setAttribute('font-weight','bold');t.setAttribute('stroke','#10151d');t.setAttribute('stroke-width','3');t.setAttribute('paint-order','stroke');t.textContent=key+' '+p.dimensions[Math.log2(j)].toFixed(2)+' mm';overlay.append(t)}}
+function project(v){
+ let m=lastMatrix,x=v[0],y=v[1],z=v[2],w=m[3]*x+m[7]*y+m[11]*z+m[15];
+ if(w<.01)return null;
+ return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w*C.clientWidth/2+C.clientWidth/2,-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*C.clientHeight/2+C.clientHeight/2];
+}
+function drawOverlay(){
+ overlay.innerHTML='';
+ if(selected<0||!parts[selected]||!lastMatrix)return;
+ let p=parts[selected],s=meta.scale_mm_per_source_unit;
+ let conv=v=>[v[1]/s,v[2]/s-meta.ground_source_z,meta.nose_source_y-v[0]/s].map((x,i)=>x+offsetOf(selected)[i]);
+ let a=p.min,b=p.max,corners=[];
+ for(let i=0;i<8;i++)corners.push(project(conv([i&1?b[0]:a[0],i&2?b[1]:a[1],i&4?b[2]:a[2]])));
+ if(corners.some(x=>!x))return;
+ let ns='http://www.w3.org/2000/svg';
+ function line(A,B,color,width=1.4,dash=''){
+  let e=document.createElementNS(ns,'line');
+  for(let [k,v] of Object.entries({x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:color,'stroke-width':width,'stroke-dasharray':dash}))e.setAttribute(k,v);
+  overlay.append(e);
+ }
+ for(let i=0;i<8;i++)for(let j of [1,2,4])if(!(i&j))line(corners[i],corners[i|j],'#8ebce8',1,'4 3');
+ for(let [i,j,color,key] of [[0,1,'#ffb375','X'],[0,2,'#74d9b2','Y'],[0,4,'#9abaff','Z']]){
+  let A=corners[i],B=corners[j];line(A,B,color,2.5);
+  let t=document.createElementNS(ns,'text');
+  t.setAttribute('x',(A[0]+B[0])/2+7);t.setAttribute('y',(A[1]+B[1])/2-6);
+  t.setAttribute('fill',color);t.setAttribute('font-size','13');t.setAttribute('font-weight','bold');
+  t.setAttribute('stroke','#10151d');t.setAttribute('stroke-width','3');t.setAttribute('paint-order','stroke');
+  t.textContent=key+' '+p.dimensions[Math.log2(j)].toFixed(2)+' mm';overlay.append(t);
+ }
+}
+function loop(){if(dirty){dirty=false;render()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 
-function loop(){if(dirty){dirty=false;render()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+async function load(file){
+ if(!gl)throw Error('WebGL 2 unavailable');
+ $('status').textContent='Reading original geometry…';
+ let ab=await file.arrayBuffer(),dv=new DataView(ab);
+ if(dv.getUint32(0,true)!==0x46546c67)throw Error('Not a GLB file');
+ let n=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,20,n))),off=20+n+8;
 
-async function load(file){if(!gl)throw Error('WebGL 2 unavailable');$('status').textContent='Reading original geometry…';let ab=await file.arrayBuffer(),dv=new DataView(ab);if(dv.getUint32(0,true)!==0x46546c67)throw Error('Not a GLB file');let n=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,20,n))),off=20+n+8;meta=j.extras?.dimensionInspector;if(!meta)throw Error('Please choose the R7 car, combined car/framework, or standalone framework GLB.');parts=meta.parts;offsets.clear();for(let b of batches)gl.deleteVertexArray(b.vao);for(let t of texs)if(t)gl.deleteTexture(t);if(buffer)gl.deleteBuffer(buffer);if(indexBuffer)gl.deleteBuffer(indexBuffer);batches=[];texs=[];ready=false;buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(ab,off,j.buffers[0].byteLength),gl.STATIC_DRAW);indexBuffer=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(ab,off,j.buffers[0].byteLength),gl.STATIC_DRAW);let used=new Set();for(let m of j.materials){let idx=m.pbrMetallicRoughness?.baseColorTexture?.index;if(idx!==undefined)used.add(idx)}let imgCache=new Map();$('status').textContent='Loading original surface textures…';for(let idx of used){let t=j.textures[idx],im=j.images[t.source],v=j.bufferViews[im.bufferView];if(imgCache.has(t.source)){texs[idx]=imgCache.get(t.source);continue}try{let blob=new Blob([new Uint8Array(ab,off+(v.byteOffset||0),v.byteLength)],{type:im.mimeType});let bitmap;if(window.createImageBitmap)bitmap=await createImageBitmap(blob);else{bitmap=new Image();bitmap.src=URL.createObjectURL(blob);await bitmap.decode();URL.revokeObjectURL(bitmap.src)}let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.generateMipmap(gl.TEXTURE_2D);bitmap.close?.();imgCache.set(t.source,tex);texs[idx]=tex}catch(e){console.warn('texture',idx,e)}}let arr=j.accessors;function bindAttr(idx,loca,sz){if(idx===undefined){gl.disableVertexAttribArray(loca);gl.vertexAttrib4f(loca,0,0,0,1);return}let a=arr[idx],v=j.bufferViews[a.bufferView];gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(loca);gl.vertexAttribPointer(loca,sz,a.componentType,!!a.normalized,v.byteStride||0,(v.byteOffset||0)+(a.byteOffset||0))}
+ // Use metadata embedded in the GLB when present; otherwise retain the
+ // engineering metadata packaged with this viewer.
+ meta=j.extras?.dimensionInspector||meta;
+ if(!meta||!Array.isArray(meta.parts))throw Error('The model metadata is missing or invalid.');
+ parts=meta.parts;
 
-for(let id=0;id<j.meshes.length;id++)for(let q of j.meshes[id].primitives){let vao=gl.createVertexArray();gl.bindVertexArray(vao);bindAttr(q.attributes.POSITION,loc.aPos,3);bindAttr(q.attributes.NORMAL,loc.aNormal,3);bindAttr(q.attributes.TEXCOORD_0,loc.aUV,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);let a=arr[q.indices],v=j.bufferViews[a.bufferView],m=j.materials[q.material],p=m.pbrMetallicRoughness||{};batches.push({id,vao,count:a.count,type:a.componentType,offset:(v.byteOffset||0)+(a.byteOffset||0),tex:texs[p.baseColorTexture?.index],color:p.baseColorFactor||[1,1,1,1],blend:m.alphaMode==='BLEND',glassAlpha:parts[id]?.name.toLowerCase().includes('windscreen')?(m.name?.includes('int_glass')?.075:.13):null,cut:m.alphaMode==='MASK'?(m.alphaCutoff??.5):.025})}gl.bindVertexArray(null);$('group').innerHTML='<option value="">All assemblies</option>';for(let s of [...new Set(parts.map(p=>p.assembly))].sort())$('group').add(new Option(s,s));assembly='';selected=-1;isolated=false;ready=true
+ if(!j.buffers?.length||!j.bufferViews||!j.accessors||!j.meshes)throw Error('The GLB does not contain the expected geometry data.');
+ if(!j.buffers[0].byteLength)throw Error('The GLB geometry buffer is empty.');
+
+ offsets.clear();
+ for(let b of batches)gl.deleteVertexArray(b.vao);
+ for(let t of texs)if(t)gl.deleteTexture(t);
+ if(buffer)gl.deleteBuffer(buffer);
+ if(indexBuffer)gl.deleteBuffer(indexBuffer);
+ batches=[];texs=[];ready=false;
+
+ buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+ gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(ab,off,j.buffers[0].byteLength),gl.STATIC_DRAW);
+ indexBuffer=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(ab,off,j.buffers[0].byteLength),gl.STATIC_DRAW);
+
+ let used=new Set();
+ for(let m of (j.materials||[])){let idx=m.pbrMetallicRoughness?.baseColorTexture?.index;if(idx!==undefined)used.add(idx)}
+ let imgCache=new Map();
+ $('status').textContent='Loading original surface textures…';
+
+ for(let idx of used){
+  let t=j.textures?.[idx],im=j.images?.[t?.source],v=j.bufferViews?.[im?.bufferView];
+  if(!t||!im||!v)continue;
+  if(imgCache.has(t.source)){texs[idx]=imgCache.get(t.source);continue}
+  try{
+   let blob=new Blob([new Uint8Array(ab,off+(v.byteOffset||0),v.byteLength)],{type:im.mimeType});
+   let bitmap;
+   if(window.createImageBitmap)bitmap=await createImageBitmap(blob);
+   else{bitmap=new Image();bitmap.src=URL.createObjectURL(blob);await bitmap.decode();URL.revokeObjectURL(bitmap.src)}
+   let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+   gl.generateMipmap(gl.TEXTURE_2D);bitmap.close?.();
+   imgCache.set(t.source,tex);texs[idx]=tex;
+  }catch(e){console.warn('texture',idx,e)}
+ }
+
+ let arr=j.accessors;
+ function bindAttr(idx,loca,sz){
+  if(idx===undefined){gl.disableVertexAttribArray(loca);gl.vertexAttrib4f(loca,0,0,0,1);return}
+  let a=arr[idx],v=j.bufferViews[a.bufferView];
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(loca);
+  gl.vertexAttribPointer(loca,sz,a.componentType,!!a.normalized,v.byteStride||0,(v.byteOffset||0)+(a.byteOffset||0));
+ }
+
+ for(let id=0;id<j.meshes.length;id++){
+  for(let q of j.meshes[id].primitives){
+   let vao=gl.createVertexArray();gl.bindVertexArray(vao);
+   bindAttr(q.attributes.POSITION,loc.aPos,3);
+   bindAttr(q.attributes.NORMAL,loc.aNormal,3);
+   bindAttr(q.attributes.TEXCOORD_0,loc.aUV,2);
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+   let a=arr[q.indices],v=j.bufferViews[a.bufferView],m=j.materials?.[q.material]||{},p=m.pbrMetallicRoughness||{};
+   batches.push({
+    id,vao,count:a.count,type:a.componentType,offset:(v.byteOffset||0)+(a.byteOffset||0),
+    tex:texs[p.baseColorTexture?.index],color:p.baseColorFactor||[1,1,1,1],
+    blend:m.alphaMode==='BLEND',
+    glassAlpha:parts[id]?.name.toLowerCase().includes('windscreen')?(m.name?.includes('int_glass')?.075:.13):null,
+    cut:m.alphaMode==='MASK'?(m.alphaCutoff??.5):.025
+   });
+  }
+ }
+ gl.bindVertexArray(null);
+
+ $('group').innerHTML='<option value="">All assemblies</option>';
+ for(let s of [...new Set(parts.map(p=>p.assembly))].sort())$('group').add(new Option(s,s));
+ assembly='';selected=-1;isolated=false;ready=true;
+ setDisplay(hasCar()?'exterior':'framework');
+ $('status').textContent=parts.filter(p=>!p.estimated).length+' selectable groups · '+parts.filter(p=>!p.estimated&&!isFramework(p)).reduce((s,p)=>s+p.triangles,0).toLocaleString()+' original car triangles'+(hasFramework()?' · 31 ribs + floorboard':'')+' · textures loaded.';
+ $('error').textContent='';dirty=true;
+}
+
+function updateParts(){
+ $('group').innerHTML='<option value="">All visible assemblies</option>';
+ for(let a of [...new Set(parts.filter(modeVisible).map(p=>p.assembly))].sort())$('group').add(new Option(a,a));
+ $('group').value=assembly;
+ $('part').innerHTML='<option value="-1">Select a part</option>';
+ for(let p of parts)if(modeVisible(p)&&(!assembly||p.assembly===assembly))$('part').add(new Option(p.name,p.id));
+ $('part').value=selected;showInfo();
+}
+function showInfo(){
+ let p=parts[selected];$('name').textContent=p?.name||'No component selected';
+ let o=offsetOf(selected),sc=meta.scale_mm_per_source_unit;
+ $('displacement').textContent=p?'Displacement: X '+(-o[2]*sc).toFixed(1)+' · Y '+(o[0]*sc).toFixed(1)+' · Z '+(o[1]*sc).toFixed(1)+' mm'+(Math.hypot(...o)<1e-6?' — home'):'';
+ $('basis').textContent=p?.note||'Original mesh geometry · bounding-box measurements.';
+ for(let [i,id] of ['dx','dy','dz'].entries())$(id).textContent=p?p.dimensions[i].toFixed(2):'—';
+ $('bounds').textContent=p?'X '+p.min[0].toFixed(2)+' → '+p.max[0].toFixed(2)+' · Y '+p.min[1].toFixed(2)+' → '+p.max[1].toFixed(2)+' · Z '+p.min[2].toFixed(2)+' → '+p.max[2].toFixed(2)+' mm. '+p.triangles.toLocaleString()+' triangles.':'X = nose to tail; Y = lateral; Z = above ground.';
+ dirty=true;
+}
+function choose(i){
+ selected=i;
+ if(i>=0&&assembly&&parts[i].assembly!==assembly){assembly='';$('group').value='';updateParts()}
+ $('part').value=String(i);showInfo();
+}
+function fit(){
+ let ps=parts.filter(p=>modeVisible(p)&&(!isolated||p.id===selected)&&(!assembly||p.assembly===assembly));
+ if(!ps.length){target=[0,.4,0];dist=6.4;dirty=true;return}
+ let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(let p of ps)for(let k=0;k<3;k++){
+  let o=offsetOf(p.id),v=[-o[2],o[0],o[1]][k]*meta.scale_mm_per_source_unit;
+  lo[k]=Math.min(lo[k],p.min[k]+v);hi[k]=Math.max(hi[k],p.max[k]+v);
+ }
+ let m=lo.map((v,i)=>(v+hi[i])/2),s=meta.scale_mm_per_source_unit;
+ target=[m[1]/s,m[2]/s-meta.ground_source_z,meta.nose_source_y-m[0]/s];
+ dist=Math.max(.12,Math.hypot(...hi.map((v,i)=>(v-lo[i])/s))*1.35/Math.min(1,C.clientWidth/C.clientHeight));
+ dirty=true;
+}
+let webBusy=false;
+function busy(b){webBusy=b;for(const id of ['loadFull','loadRibs','file'])$(id).disabled=b}
+function downloadBlob(url){
+ return new Promise((resolve,reject)=>{
+  let r=new XMLHttpRequest();r.open('GET',url);r.responseType='blob';
+  r.onprogress=e=>{
+   let p=$('webprogress');p.hidden=false;
+   if(e.lengthComputable){p.value=e.loaded/e.total*100;$('status').textContent=`Downloading model… ${(e.loaded/1048576).toFixed(1)} / ${(e.total/1048576).toFixed(1)} MB (${Math.round(p.value)}%)`}
+   else{p.removeAttribute('value');$('status').textContent=`Downloading model… ${(e.loaded/1048576).toFixed(1)} MB`}
+  };
+  r.onload=()=>r.status>=200&&r.status<300?resolve(r.response):reject(Error('Model download failed (HTTP '+r.status+').'));
+  r.onerror=()=>reject(Error('Model could not be downloaded. Check the connection or choose a GLB file manually.'));
+  r.onabort=()=>reject(Error('Download cancelled.'));
+  r.send();
+ });
+}
+async function loadWeb(url,file){
+ if(webBusy)return;busy(true);$('error').textContent='';
+ try{
+  if(!gl)throw Error('WebGL 2 unavailable. Try Chrome with hardware acceleration enabled.');
+  let b=file;
+  if(!b){$('status').textContent='Connecting to model…';let p=$('webprogress');p.hidden=false;p.removeAttribute('value');b=await downloadBlob(url)}
+  $('webprogress').hidden=true;await load(b);
+ }catch(e){$('error').textContent=e.message;$('status').textContent='Model not loaded. Retry or choose a GLB file manually.';console.error(e)}
+ finally{$('webprogress').hidden=true;busy(false)}
+}
+
+$('file').onchange=()=>{if($('file').files[0])loadWeb(null,$('file').files[0])};
+$('loadFull').onclick=()=>loadWeb('./mclaren-mp4-4.glb');
+$('loadRibs').onclick=()=>loadWeb('./framework.glb');
+$('group').onchange=()=>{assembly=$('group').value;selected=-1;isolated=false;updateParts();fit()};
+$('part').onchange=()=>{choose(+$('part').value);if(isolated)fit()};
+$('isolate').onclick=()=>{if(selected>=0){isolated=true;fit()}};
+$('showall').onclick=()=>{isolated=false;assembly='';$('group').value='';updateParts();fit()};
+$('fit').onclick=fit;
+for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+ let a={iso:[.67,.38],top:[0,1.565],side:[Math.PI/2,0],front:[0,0],rear:[Math.PI,0]}[b.dataset.view];
+ if(a){[yaw,pitch]=a;dirty=true}
+};
+
+let ptr=new Map(),drag=0,prevDist=0,activePart=-1,hadPinch=false;
+function pickAt(x,y){
+ if(!ready)return -1;
+ render(true);
+ let r=C.getBoundingClientRect(),xx=Math.floor((x-r.left)*C.width/r.width),yy=C.height-1-Math.floor((y-r.top)*C.height/r.height);
+ if(xx<0||yy<0||xx>=C.width||yy>=C.height){gl.bindFramebuffer(gl.FRAMEBUFFER,null);return -1}
+ let v=new Uint8Array(4);gl.readPixels(xx,yy,1,1,gl.RGBA,gl.UNSIGNED_BYTE,v);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ let id=v[0]+256*v[1]+65536*v[2]-1;return id>=0&&id<parts.length?id:-1;
+}
+function setMode(m){
+ mode=m;
+ for(let b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===m));
+ $('modehelp').textContent={orbit:'Drag to rotate; click a component to select it.',pan:'Drag anywhere to move the whole car across the view.',part:'Click a component and drag it away. Release within 12 mm of its original position to snap it back.'}[m];
+ C.style.cursor=m==='part'?'grab':m==='pan'?'move':'grab';
+}
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
+function centerOf(id){
+ let p=parts[id],s=meta.scale_mm_per_source_unit,m=p.min.map((v,i)=>(v+p.max[i])/2);
+ return[m[1]/s,m[2]/s-meta.ground_source_z,meta.nose_source_y-m[0]/s].map((v,i)=>v+offsetOf(id)[i]);
+}
+function dragVector(dx,dy,id=-1){
+ let back=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];
+ let right=norm(cross([0,1,0],back)),up=cross(back,right);
+ let depth=id<0?dist:Math.max(.05,dist-dot(sub(centerOf(id),target),back));
+ let unit=2*depth*Math.tan(.40)/Math.max(1,C.clientHeight);
+ return right.map((v,i)=>(v*dx-up[i]*dy)*unit);
+}
+function returnPart(id){if(id<0)return;offsets.delete(id);showInfo();dirty=true}
+$('resetpart').onclick=()=>returnPart(selected);
+$('resetall').onclick=()=>{offsets.clear();showInfo();dirty=true};
+$('glass').onchange=()=>{clearGlass=$('glass').checked;dirty=true};
+
+C.onpointerdown=e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ try{C.setPointerCapture(e.pointerId)}catch(_){}
+ if(ptr.size===0){
+  drag=0;prevDist=0;hadPinch=false;activePart=-1;
+  if(mode==='part'){let id=pickAt(e.clientX,e.clientY);if(id>=0){choose(id);activePart=id}dirty=true}
+ }
+ ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size>1){hadPinch=true;activePart=-1;let [a,b]=[...ptr.values()];prevDist=Math.hypot(a[0]-b[0],a[1]-b[1])}
+};
+C.onpointermove=e=>{
+ if(!ptr.has(e.pointerId))return;
+ let p=ptr.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];
+ ptr.set(e.pointerId,[e.clientX,e.clientY]);drag+=Math.abs(dx)+Math.abs(dy);
+ if(ptr.size===1&&!hadPinch){
+  if(mode==='orbit'){yaw-=dx*.009;pitch=Math.max(-1.55,Math.min(1.565,pitch+dy*.009))}
+  else if(mode==='pan'){let d=dragVector(dx,dy);target=target.map((v,i)=>v-d[i])}
+  else if(activePart>=0){let d=dragVector(dx,dy,activePart),o=offsetOf(activePart);offsets.set(activePart,o.map((v,i)=>v+d[i]));showInfo()}
+ }else if(ptr.size>=2){
+  let [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  if(prevDist>0&&d>0)dist=Math.max(.05,Math.min(50,dist*prevDist/d));
+  prevDist=d;
+ }
+ dirty=true;
+};
+function finish(e,cancel=false){
+ let single=ptr.size===1;ptr.delete(e.pointerId);
+ if(single&&!hadPinch){
+  if(mode==='part'&&activePart>=0){let o=offsetOf(activePart);if(Math.hypot(...o)*meta.scale_mm_per_source_unit<=12)returnPart(activePart)}
+  else if(!cancel&&drag<6)choose(pickAt(e.clientX,e.clientY));
+ }
+ if(!ptr.size){activePart=-1;prevDist=0;hadPinch=false}
+ dirty=true;
+}
+C.onpointerup=e=>finish(e);
+C.onpointercancel=e=>finish(e,true);
+C.onwheel=e=>{e.preventDefault();dist=Math.max(.05,Math.min(50,dist*Math.exp(e.deltaY*.001)));dirty=true};
+
+setMode('orbit');
+$('export').onclick=()=>{
+ let p=parts[selected];if(!p)return;
+ let txt='Component,Length X mm,Width Y mm,Height Z mm\n"'+p.name+'",'+p.dimensions.join(',')+'\n';
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));
+ a.download='selected_part_dimensions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+for(let [name,t,m] of [['Length',549.25,549.25],['Width',266.75,263.831],['Height',117.5,120.663],['Wheelbase',359.375,357.639],['Front track',228,223.724],['Rear track',208.75,206.785]]){
+ let r=$('checks').insertRow();for(let x of [name,t.toFixed(2),m.toFixed(2)])r.insertCell().textContent=x;
+}
+updateParts();syncDisplay();if(gl)resize();
+
+if(location.protocol==='http:'||location.protocol==='https:'){
+ loadWeb('./mclaren-mp4-4.glb');
+}else{
+ $('status').textContent='Open this site via HTTP(S) to load the model automatically, or select a GLB manually.';
+}
+</script>
+</body>
+</html>
