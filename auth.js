@@ -1,4 +1,3 @@
-// auth.js — Client-side Account & Saved Models System for ModelMotion
 (function () {
   const STORAGE_USERS = 'mm_users_v1';
   const STORAGE_SESSION = 'mm_session_v1';
@@ -98,7 +97,6 @@
         <div class="mm-modal">
           <button class="mm-close" id="mmCloseModal" aria-label="Close">&times;</button>
 
-          <!-- Signed Out View -->
           <div id="mmLoggedOutView">
             <div style="margin-bottom: 16px;">
               <div style="font-size:0.72rem; letter-spacing:0.2em; color:#e10600; font-weight:700;">MODELMOTION ID</div>
@@ -128,7 +126,6 @@
             </form>
           </div>
 
-          <!-- Signed In View -->
           <div id="mmLoggedInView" style="display:none;">
             <div class="mm-profile-header">
               <div class="mm-avatar-lg" id="mmProfileInitials">MM</div>
@@ -191,11 +188,7 @@
           errorBox.textContent = 'An account with this email already exists.';
           return;
         }
-        users[email] = {
-          name: name || email.split('@')[0],
-          email,
-          password
-        };
+        users[email] = { name: name || email.split('@')[0], email, password };
         saveUsers(users);
         setSession(email);
         backdrop.classList.remove('open');
