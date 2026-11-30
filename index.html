@@ -253,30 +253,37 @@
     .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08); }
 
     /* Seamless Car Render */
+    /* Seamless Studio Car Integration */
     .hero-car-stage {
       position: absolute;
-      right: -2%;
+      right: -3%;
       top: 50%;
       transform: translateY(-50%);
-      width: 66%;
-      max-width: 920px;
+      width: 68%;
+      max-width: 960px;
       z-index: 2;
       pointer-events: none;
     }
     .hero-car-blend {
       position: relative;
       width: 100%;
-      /* Expands the mask fade zone and softens the outer boundary so edges are completely invisible */
-      -webkit-mask-image: radial-gradient(ellipse 72% 65% at 55% 52%, #000 35%, rgba(0,0,0,0.7) 60%, transparent 92%);
-      mask-image: radial-gradient(ellipse 72% 65% at 55% 52%, #000 35%, rgba(0,0,0,0.7) 60%, transparent 92%);
+    }
+    /* Creates a dual gradient mask: radial for the outer shape + linear fade for the bottom floor */
+    .hero-car-blend::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, #08090c 90%);
+      pointer-events: none;
     }
     .hero-car-blend img {
       width: 100%;
       height: auto;
       display: block;
-      /* Lighten blend mode merges dark shadow tones directly into the hero gradient */
       mix-blend-mode: lighten;
-      filter: contrast(1.1) brightness(1.02);
+      filter: contrast(1.12) brightness(1.04);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 55% 48%, #000 40%, transparent 88%);
+      mask-image: radial-gradient(ellipse 70% 60% at 55% 48%, #000 40%, transparent 88%);
     }
 
     /* Hero Bottom Controls Hint & Dots */
