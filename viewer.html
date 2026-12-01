@@ -6,12 +6,13 @@
 <style>
 :root{color-scheme:dark;--bg:#060709;--panel:rgba(13, 15, 20, 0.85);--panel2:#121720;--line:rgba(255, 255, 255, 0.08);--muted:#949ba8;--text:#f4f5f7;--red:#e10600;--red2:#ff1e17}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:13px 'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,sans-serif}
-header{height:64px;display:flex;align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid rgba(255, 255, 255, 0.06);background:rgba(8, 9, 12, 0.92);backdrop-filter:blur(14px);z-index:100}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(255, 255, 255, 0.06);background:rgba(8, 9, 12, 0.92);backdrop-filter:blur(14px);z-index:100}
 .brand{display:flex;align-items:center;gap:11px;font-size:1.25rem;font-weight:800;font-style:italic;letter-spacing:-0.02em;color:#fff;text-decoration:none}
 .brand span{color:var(--red)}
-nav{display:flex;gap:32px;margin:auto;font-size:0.88rem;font-weight:600}nav span{color:var(--muted);cursor:pointer;transition:color 0.2s}nav span:hover,nav span.active{color:var(--text)}nav span.active{color:var(--red)}
+nav{display:flex;gap:32px;margin:auto;font-size:0.88rem;font-weight:600}nav a{color:var(--muted);text-decoration:none;transition:color 0.2s}nav a:hover,nav a.active{color:var(--text)}nav a.active{color:var(--red)}
 .headright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;white-space:nowrap}
-.version{letter-spacing:1px;font-family:monospace}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:rgba(255, 255, 255, 0.04);border:1px solid var(--line);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background 0.2s,border-color 0.2s}
+.icon-btn:hover{background:rgba(255, 255, 255, 0.08);border-color:rgba(255, 255, 255, 0.22)}
 main{height:calc(100% - 64px);padding:12px;display:grid;grid-template-columns:280px minmax(300px,1fr) 280px;gap:12px}
 .panel,.viewport{border:1px solid var(--line);border-radius:16px;background:var(--panel);backdrop-filter:blur(16px);min-height:0}
 .panel{padding:18px;overflow:auto}
@@ -67,7 +68,7 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
 </head>
 <body>
 <header>
-  <a href="#" class="brand">
+  <a href="index.html" class="brand">
     <svg width="24" height="26" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
       <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
@@ -75,14 +76,17 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
       <path d="M50 32L63 25L75 31L50 44V32Z" fill="#B90500"/>
       <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="#F4F5F7"/>
       <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="#E10600"/>
-    </svg>
-    Model<span>Motion</span>
+    </svg>ModelMotion
   </a>
-  <nav><span class="active">Models</span><span>Browse</span><span>About</span></nav>
+  <nav><a href="library.html">Browse</a><a href="index.html" class="active">Models</a><a href="resources.html">About</a></nav>
   <div class="headright">
-    <span class="version">v2.0</span>
-    <button class="primary" id="reload">Load full car</button>
     <label class="filebtn"><button>Choose GLB</button><input id="file" type="file" accept=".glb,model/gltf-binary"></label>
+    <button class="icon-btn" aria-label="Settings">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Account">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
   </div>
 </header>
 <main>
