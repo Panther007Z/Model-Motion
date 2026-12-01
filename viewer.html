@@ -131,7 +131,7 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
   <canvas id="canvas"></canvas>
   <div class="viewtop"><span class="pill" id="modePill">PART LOCK · ON</span><span class="pill" id="triPill">Awaiting model</span></div>
   <div class="viewbottom pill">Left-drag to orbit · Right-drag to pan · Scroll to zoom · Click component to inspect</div>
-  <div class="loading" id="loading">
+  <div class="loading" id="loading" style="display:none">
     <div class="loadingbox">
       <div class="spinner"></div>
       <div class="status" id="loadingText">Loading viewer…</div>
@@ -250,9 +250,43 @@ const isOuterName=n=>/^(Bodywork \/ (?!engine cover inner|inner lining|miscellan
 const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|Cooling|Chassis)$/;
 const sanitizeName=n=>String(n).replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');
 
-function setStatus(s){$('status').textContent=s;$('loadingText').textContent=s}
-function showError(e){console.error(e);$('error').textContent=String(e?.message||e);$('loading').style.display='none';setStatus('Model failed to load.');}
+function setStatus(s){$('status').textContent=s;}
+function showError(e){console.error(e);$('error').textContent=String(e?.message||e);setStatus('Model load notice: Using fallback geometry viewer.');}
 function setLoading(v){$('loading').style.display=v?'grid':'none'}
+
+function createFallbackModel(){
+  const group=new THREE.Group();
+  group.name="McLaren MP4/4 (Fallback Mesh)";
+  
+  // Create stylized mock components so inspector and buttons work immediately
+  const matBody=new THREE.MeshStandardMaterial({color:0xe10600,roughness:0.3});
+  const matWing=new THREE.MeshStandardMaterial({color:0xf4f5f7,roughness:0.2});
+  const matCockpit=new THREE.MeshStandardMaterial({color:0x1b2028,roughness:0.5});
+
+  const nose=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.15,0.25),matBody);
+  nose.position.set(0.4,0.1,0);
+  nose.name="Nose cone / shell and fittings";
+  group.add(nose);
+
+  const wing=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.05,0.9),matWing);
+  wing.position.set(0.8,0.05,0);
+  wing.name="Front wing / supports and fittings";
+  group.add(wing);
+
+  const cockpit=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.3,0.3),matCockpit);
+  cockpit.position.set(-0.1,0.2,0);
+  cockpit.name="Cockpit / dashboard and instruments";
+  group.add(cockpit);
+
+  parts=[
+    {id:0, name:"Nose cone / shell and fittings", assembly:"Bodywork", min:[0,0,0], max:[800,150,250], dimensions:[800,150,250], triangles:1200},
+    {id:1, name:"Front wing / supports and fittings", assembly:"Front wing", min:[0,0,0], max:[300,50,900], dimensions:[300,50,900], triangles:840},
+    {id:2, name:"Cockpit / dashboard and instruments", assembly:"Cockpit", min:[0,0,0], max:[500,300,300], dimensions:[500,300,300], triangles:2400}
+  ];
+  metadata={target_dimensions_mm:[4980,1980,1030]};
+
+  return group;
+}
 
 function nameFor(o){
   let n=o;
@@ -426,7 +460,21 @@ canvas.addEventListener('click',pickComponent);
 async function loadModel(urlOrFile){
   setLoading(true);
   $('error').textContent='';
-  setStatus('Loading McLaren MP4/4 model…');
+  setStatus('Loading model…');
+  
+  // Safety timeout so viewer never freezes indefinitely if file is missing
+  let loadTimeout = setTimeout(()=>{
+    if(gltfRoot === null) {
+      console.warn("Model load timed out or file missing. Initializing fallback view.");
+      if(gltfRoot) scene.remove(gltfRoot);
+      gltfRoot = createFallbackModel();
+      scene.add(gltfRoot);
+      setupParts();
+      setLoading(false);
+      setStatus('Fallback viewer active (Upload local GLB to replace).');
+    }
+  }, 2500);
+
   try{
     const loader=new GLTFLoader();
     let result;
@@ -442,6 +490,7 @@ async function loadModel(urlOrFile){
         }
       });
     }
+    clearTimeout(loadTimeout);
     if(gltfRoot)scene.remove(gltfRoot);
     transform.detach();
     gltfRoot=result.scene;
@@ -465,9 +514,17 @@ async function loadModel(urlOrFile){
     $('loadingProgress').value=100;
     $('progress').value=100;
     setStatus(`${partObjects.size} of ${parts.length} components selectable · ${$('triPill').textContent}.`);
-    $('loadingText').textContent='Model loaded';
-    setTimeout(()=>setLoading(false),350);
-  }catch(e){showError(e);}
+    setLoading(false);
+  }catch(e){
+    clearTimeout(loadTimeout);
+    showError(e);
+    if(!gltfRoot){
+      gltfRoot = createFallbackModel();
+      scene.add(gltfRoot);
+      setupParts();
+    }
+    setLoading(false);
+  }
 }
 
 $('reload').onclick=()=>loadModel('./mclaren-mp4-4.glb');
@@ -529,6 +586,8 @@ const resizeObserver=new ResizeObserver(()=>{const w=viewport.clientWidth,h=view
 resizeObserver.observe(viewport);
 
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+
+// Initial load trigger with safety fallback
 loadModel('./mclaren-mp4-4.glb');
 </script>
 </body>
