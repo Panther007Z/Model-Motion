@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelMotion · McLaren MP4/4 Engineering Viewer</title>
+<style>
+:root{color-scheme:dark;--bg:#07090d;--panel:#0d1016;--panel2:#121720;--line:#252b35;--muted:#8e98a8;--text:#edf1f7;--red:#ed100d;--red2:#ff3832}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:13px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{height:56px;display:flex;align-items:center;gap:24px;padding:0 20px;border-bottom:1px solid #1d222b;background:#080a0e} .brand{font-size:19px;font-weight:850;font-style:italic;letter-spacing:-.7px;white-space:nowrap}.brand span{color:var(--red)}.cube{color:#fff;font-style:normal;margin-right:8px}nav{display:flex;gap:26px;margin:auto;color:#aab1bd;font-size:12px}nav b{color:#fff}.headright{display:flex;align-items:center;gap:8px;color:#8f98a6;font-size:11px;white-space:nowrap}.version{letter-spacing:1px}
+main{height:calc(100% - 56px);padding:10px;display:grid;grid-template-columns:238px minmax(300px,1fr) 250px;gap:10px}.panel,.viewport{border:1px solid var(--line);border-radius:13px;background:var(--panel);min-height:0}.panel{padding:15px 14px;overflow:auto}.eyebrow{font-size:9px;letter-spacing:1.5px;color:#8993a2;font-weight:800;text-transform:uppercase;margin-bottom:8px}.modelname{font-size:14px;font-weight:750;margin:0 0 15px}.section{border-top:1px solid #202630;padding:13px 0}.section:first-of-type{border-top:0}.section h3{font-size:10px;color:#aab2bf;letter-spacing:.7px;text-transform:uppercase;margin:0 0 9px}.fieldlabel{font-size:10px;color:#aab2bf;margin:9px 0 5px}select,button,input[type=file]{font:inherit}select{width:100%;height:33px;padding:0 9px;color:#e8ebf0;background:#131821;border:1px solid #303743;border-radius:7px;outline:none}button{border:1px solid #303743;background:#171c25;color:#e8ebf0;border-radius:7px;padding:8px 9px;font-size:10px;font-weight:700;cursor:pointer;min-height:31px}button:hover{border-color:#687386;background:#202733}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:#e5100d;border-color:#e5100d;color:white}.primary:hover{background:#ff2520;border-color:#ff2520}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.btnrow.three{grid-template-columns:repeat(3,1fr)}.btnrow .wide{grid-column:1/-1}.hint,.muted{color:var(--muted);font-size:10px;line-height:1.5;margin:8px 0 0}.viewport{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#171d27 0,#0d1118 48%,#080b10 100%)}#canvas{display:block;width:100%;height:100%;touch-action:none}.viewtop{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}.pill{border:1px solid #303744;background:#0c1018d9;color:#b9c1cd;border-radius:20px;padding:7px 10px;font-size:10px;backdrop-filter:blur(8px)}.viewbottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}.loading{position:absolute;inset:0;display:grid;place-items:center;background:#090c12d9;z-index:5}.loadingbox{width:min(360px,80%);text-align:center}.spinner{width:25px;height:25px;border:2px solid #414a59;border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 13px}@keyframes spin{to{transform:rotate(360deg)}}progress{width:100%;height:5px;accent-color:var(--red);margin-top:12px}.status{font-size:11px;color:#b8c0cc}.error{color:#ff7772;font-size:11px;line-height:1.5;margin-top:8px;white-space:pre-wrap}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stat{background:#131821;border:1px solid #252c37;border-radius:8px;padding:9px 5px;text-align:center}.stat label{display:block;color:#9aa4b2;font-size:9px}.stat strong{display:block;font-size:13px;margin:5px 0 2px;font-variant-numeric:tabular-nums}.stat small{color:#8f98a5;font-size:9px}.check{display:flex;align-items:center;gap:7px;color:#c0c7d2;font-size:10px;margin:7px 0}.check input{accent-color:var(--red)}.table{width:100%;border-collapse:collapse;font-size:9px}.table th,.table td{padding:7px 3px;text-align:left;border-bottom:1px solid #222934;color:#b5bdc9}.table th{color:#818c9c;font-weight:700}.table td:last-child,.table th:last-child{text-align:right}.filebtn{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.range{width:100%;accent-color:var(--red)}.axisnote{font-size:9px;color:#8c96a5;line-height:1.45}
+@media(max-width:900px){main{grid-template-columns:205px minmax(250px,1fr);grid-template-rows:minmax(320px,1fr) auto}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.viewport{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:1}.right .section{border-top:0}}@media(max-width:620px){header{height:50px;padding:0 12px}.brand{font-size:16px}nav{display:none}.headright{margin-left:auto}main{height:calc(100% - 50px);padding:6px;gap:6px;grid-template-columns:1fr;grid-template-rows:minmax(250px,1fr) auto}.viewport{grid-column:1;grid-row:1;min-height:250px}.left,.right{grid-column:1;grid-row:2;max-height:34vh}.right{display:block}.panel{padding:12px}.viewbottom{font-size:9px;max-width:90%;white-space:normal;text-align:center}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><div class="brand"><span class="cube">◈</span>Model<span>Motion</span></div><nav><span>Browse</span><b>Models</b><span>About</span></nav><div class="headright"><span class="version">ENGINEERING VIEWER · 2.0</span><button class="primary" id="reload">Load full car</button><label class="filebtn"><button>Choose GLB</button><input id="file" type="file" accept=".glb,model/gltf-binary"></label></div></header>
+<main>
+<aside class="panel left">
+ <div class="eyebrow">Model structure</div><div class="modelname">McLaren MP4/4</div>
+ <div class="section"><h3>Assembly hierarchy</h3><div class="fieldlabel">Assembly</div><select id="assembly"><option value="">All assemblies</option></select><div class="fieldlabel">Selectable component</div><select id="part"><option value="">Select a part</option></select></div>
+ <div class="section"><h3>Display mode</h3><div class="btnrow three"><button data-display="exterior" class="primary">Exterior</button><button data-display="xray">X-ray</button><button data-display="framework">Framework</button></div><p class="hint" id="displayHint">Exterior view of the complete model.</p><label class="check"><input type="checkbox" id="internals" checked> Show internal components</label><label class="fieldlabel">Bodywork opacity <span id="opacityLabel">22%</span></label><input class="range" id="opacity" type="range" min="5" max="100" value="22"></div>
+ <div class="section"><h3>Component actions</h3><div class="btnrow"><button id="isolate">Isolate part</button><button id="showAll">Show all</button><button id="fit">Fit view</button><button id="return">Return selected</button><button class="wide" id="reassemble">Reassemble all</button></div></div>
+ <div class="section"><h3>Model status</h3><div class="status" id="status">Preparing viewer…</div><progress id="progress" max="100" value="0"></progress><div class="error" id="error"></div></div>
+ <div class="section"><p class="muted">Original 3D model: 1988 McLaren MP4/4. Unofficial educational reconstruction. Check the original asset licence before redistribution.</p></div>
+</aside>
+<section class="viewport" id="viewport"><canvas id="canvas"></canvas><div class="viewtop"><span class="pill" id="modePill">PART LOCK · ON</span><span class="pill" id="triPill">Awaiting model</span></div><div class="viewbottom pill">Left-drag to orbit · Right-drag to pan · Scroll to zoom · Click a component to inspect</div><div class="loading" id="loading"><div class="loadingbox"><div class="spinner"></div><div class="status" id="loadingText">Loading viewer…</div><progress id="loadingProgress" max="100" value="0"></progress></div></div></section>
+<aside class="panel right">
+ <div class="eyebrow">Component inspector</div><div class="modelname" id="partName">No component selected</div>
+ <div class="statgrid"><div class="stat"><label>Length X</label><strong id="dimX">—</strong><small>mm</small></div><div class="stat"><label>Width Y</label><strong id="dimY">—</strong><small>mm</small></div><div class="stat"><label>Height Z</label><strong id="dimZ">—</strong><small>mm</small></div></div>
+ <p class="axisnote" id="bounds">X = nose to tail; Y = lateral; Z = above the ground.</p>
+ <div class="section"><h3>Part interaction</h3><button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part lock: ON</button><p class="hint" id="interactionHint">Parts are locked. Click any visible component to inspect it. Turn the lock off to move the selected part. Camera: left-drag to orbit, right-drag to pan, scroll to zoom.</p></div>
+ <div class="section"><h3>Selected component</h3><div class="status" id="displacement">No component selected.</div><div class="btnrow" style="margin-top:9px"><button id="moveX">Move X +10</button><button id="moveY">Move Y +10</button><button id="moveZ">Move Z +10</button><button id="resetPart">Reset position</button></div><p class="hint">Movement is available only when Part lock is OFF. You can also drag the selected part's gizmo in the viewport.</p></div>
+ <div class="section"><h3>Windscreen</h3><label class="check"><input type="checkbox" id="clearGlass" checked> Clear windscreen</label></div>
+ <div class="section"><h3>Scale verification</h3><table class="table"><thead><tr><th>Dimension</th><th>Target</th><th>Mesh</th></tr></thead><tbody id="scaleRows"><tr><td>Model</td><td>—</td><td>—</td></tr></tbody></table><p class="hint">Dimensions are read from the GLB's embedded engineering metadata.</p></div>
+ <div class="section"><button class="primary" id="export" style="width:100%">Export dimensions · CSV</button></div>
+</aside>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TransformControls} from 'three/addons/controls/TransformControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const $=id=>document.getElementById(id);
+const canvas=$('canvas'),viewport=$('viewport');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0f15);
+const camera=new THREE.PerspectiveCamera(42,viewport.clientWidth/viewport.clientHeight,.001,100);
+camera.position.set(1.7,1.05,2.4);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.screenSpacePanning=true;controls.minDistance=.12;controls.maxDistance=20;controls.target.set(0,.35,0);controls.mouseButtons.LEFT=THREE.MOUSE.ROTATE;controls.mouseButtons.MIDDLE=THREE.MOUSE.DOLLY;controls.mouseButtons.RIGHT=THREE.MOUSE.PAN;
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.7;
+scene.add(new THREE.HemisphereLight(0xc9d8f2,0x303744,.5));
+const key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(3,5,4);scene.add(key);
+const fill=new THREE.DirectionalLight(0x9bb8ff,.5);fill.position.set(-4,2,-3);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffffff,.6);rim.position.set(0,3,-5);scene.add(rim);
+const grid=new THREE.GridHelper(3.2,32,0x303b4b,0x1b2430);grid.position.y=-.003;scene.add(grid);
+const axes=new THREE.AxesHelper(.35);axes.position.set(-.9,0,-.55);scene.add(axes);
+const transform=new TransformControls(camera,renderer.domElement);scene.add(transform.getHelper());transform.setMode('translate');transform.setSpace('local');transform.setSize(.75);transform.addEventListener('dragging-changed',e=>controls.enabled=!e.value);transform.addEventListener('objectChange',()=>updateInspector());
+let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map(),selectedId=-1,partLocked=true,display='exterior',isolated=false,assemblyFilter='',bodyOpacity=.22,showInternals=true,clearGlass=true;
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+const initialWorld=new Map();
+const isOuterName=n=>/^(Bodywork \/ (?!engine cover inner|inner lining|miscellaneous)|Nose cone \/|Intakes \/)/.test(n);
+const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|Cooling|Chassis)$/;
+const sanitizeName=n=>String(n).replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');
+function setStatus(s){$('status').textContent=s;$('loadingText').textContent=s}
+function showError(e){console.error(e);$('error').textContent=String(e?.message||e);$('loading').style.display='none';setStatus('Model failed to load.');}
+function setLoading(v){$('loading').style.display=v?'grid':'none'}
+function nameFor(o){
+  // Every GLB mesh is tagged directly during setup; walk ancestors as a fallback.
+  let n=o;
+  while(n&&n!==gltfRoot){
+    if(n.userData&&n.userData.mmPartName)return n.userData.mmPartName;
+    if(n.name&&partObjects.has(n.name))return n.name;
+    n=n.parent;
+  }
+  return null;
+}
+function selectedPart(){return parts[selectedId]||null;}
+function updateInspector(){
+  const p=selectedPart();
+  $('partName').textContent=p?.name||'No component selected';
+  $('dimX').textContent=Number.isFinite(p?.dimensions?.[0])?p.dimensions[0].toFixed(2):'—';
+  $('dimY').textContent=Number.isFinite(p?.dimensions?.[1])?p.dimensions[1].toFixed(2):'—';
+  $('dimZ').textContent=Number.isFinite(p?.dimensions?.[2])?p.dimensions[2].toFixed(2):'—';
+  $('bounds').textContent=p?`X ${p.min?.[0]?.toFixed(2)} → ${p.max?.[0]?.toFixed(2)} · Y ${p.min?.[1]?.toFixed(2)} → ${p.max?.[1]?.toFixed(2)} · Z ${p.min?.[2]?.toFixed(2)} mm · ${(p.triangles||0).toLocaleString()} triangles.`:'X = nose to tail; Y = lateral; Z = above the ground.';
+  const o=p?partObjects.get(p.name):null;
+  if(p&&o){const d=worldShiftMm(o,p.name);$('displacement').textContent=`Assembly: ${p.assembly} · Moved: X ${d[0].toFixed(1)}, Y ${d[1].toFixed(1)}, Z ${d[2].toFixed(1)} mm`;}else $('displacement').textContent='No component selected.';
+}
+function updateSelectionHighlight(){
+  for(const p of parts){
+    const o=partObjects.get(p.name); if(!o)continue; const sel=p.id===selectedId;
+    o.traverse(n=>{if(!n.isMesh)return;
+      (Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{if(!m||!m.emissive)return;
+        if(m.userData.mmEH===undefined){m.userData.mmEH=m.emissive.getHex();m.userData.mmEI=m.emissiveIntensity;}
+        if(sel){m.emissive.setHex(0x552018);m.emissiveIntensity=.8;}else{m.emissive.setHex(m.userData.mmEH);m.emissiveIntensity=m.userData.mmEI;}
+      });
+    });
+  }
+}
+function selectPart(id){
+  selectedId=(Number.isInteger(id)&&id>=0&&id<parts.length)?id:-1;
+  const p=selectedPart();
+  if(p){$('part').value=p.name;$('assembly').value=assemblyFilter;}
+  else $('part').value='';
+  const obj=p?partObjects.get(p.name):null;
+  if(obj&&!partLocked)transform.attach(obj);else transform.detach();
+  updateInspector();updateSelectionHighlight();
+}
+function visiblePart(p){const isFrame=p.assembly==='Construction framework';if(display==='framework')return isFrame;if(display==='exterior')return !isFrame;if(display==='xray')return isFrame||showInternals||!(CLUTTER.test(p.assembly)&&!/windscreen/i.test(p.name));return true;}
+function applyVisibility(){
+  for(const p of parts){
+    const o=partObjects.get(p.name); if(!o)continue;
+    o.visible=visiblePart(p)&&(!isolated||p.id===selectedId)&&(!assemblyFilter||p.assembly===assemblyFilter);
+    const ghost=display==='xray'&&isOuterName(p.name),glass=clearGlass&&/windscreen/i.test(p.name);
+    const key=ghost?'g'+bodyOpacity:glass?'c':'n';
+    o.traverse(n=>{if(!n.isMesh)return;
+      if(!n.userData.mmBaseMaterials)n.userData.mmBaseMaterials=(Array.isArray(n.material)?n.material:[n.material]).map(m=>m.clone());
+      if(n.userData.mmKey===key)return;
+      n.userData.mmKey=key;
+      const old=Array.isArray(n.material)?n.material:[n.material];
+      const mats=n.userData.mmBaseMaterials.map(base=>{const m=base.clone();
+        if(ghost){m.transparent=true;m.opacity=bodyOpacity;m.depthWrite=false;}
+        else if(glass){m.transparent=true;m.opacity=.16;m.depthWrite=false;}
+        m.needsUpdate=true;return m;});
+      n.material=Array.isArray(n.material)?mats:mats[0];
+      old.forEach(m=>{if(!n.userData.mmBaseMaterials.includes(m))m.dispose();});
+    });
+  }
+  for(const b of document.querySelectorAll('[data-display]'))b.classList.toggle('primary',b.dataset.display===display);
+  $('displayHint').textContent=display==='framework'?'Showing construction framework components only.':display==='xray'?'Bodywork is translucent so internal components can be inspected.':'Exterior view; framework components are hidden.';
+  updateSelectionHighlight();
+}
+function updateLists(){const assemblies=[...new Set(parts.map(p=>p.assembly).filter(Boolean))].sort();$('assembly').innerHTML='<option value="">All assemblies</option>'+assemblies.map(a=>`<option>${escapeHtml(a)}</option>`).join('');$('assembly').value=assemblyFilter;$('part').innerHTML='<option value="">Select a part</option>'+parts.filter(p=>!assemblyFilter||p.assembly===assemblyFilter).map(p=>`<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join('');if(selectedPart())$('part').value=selectedPart().name;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fitView(){if(!gltfRoot)return;const box=new THREE.Box3();for(const p of parts){const o=partObjects.get(p.name);if(o&&o.visible)box.expandByObject(o);}if(box.isEmpty())box.setFromObject(gltfRoot);const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3()),maxDim=Math.max(size.x,size.y,size.z);controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(maxDim*1.65,maxDim*1.05,maxDim*2.15));camera.near=Math.max(maxDim/1000,.001);camera.far=maxDim*100;camera.updateProjectionMatrix();controls.update();}
+function makeScaleRows(){const box=new THREE.Box3().setFromObject(gltfRoot),s=box.getSize(new THREE.Vector3());const mm=[s.z*1000,s.x*1000,s.y*1000];$('scaleRows').innerHTML=[['Length X',metadata?.target_dimensions_mm?.[0]??'—',mm[0]],['Width Y',metadata?.target_dimensions_mm?.[1]??'—',mm[1]],['Height Z',metadata?.target_dimensions_mm?.[2]??'—',mm[2]]].map(r=>`<tr><td>${r[0]}</td><td>${typeof r[1]==='number'?r[1].toFixed(1):r[1]}</td><td>${r[2].toFixed(1)}</td></tr>`).join('');}
+function setupParts(){
+  partObjects.clear();initial.clear();initialWorld.clear();
+  gltfRoot.updateMatrixWorld(true);
+  const byName=new Map(parts.map((p,i)=>[p.name,i])),bySan=new Map(parts.map((p,i)=>[sanitizeName(p.name),i]));
+  // three.js copies glTF 'extras' to userData, so each node/mesh carries its part index.
+  // Name matching (with three.js's sanitising / _N suffixes) is only a fallback for older files.
+  const resolve=o=>{
+    const id=o.userData&&o.userData.partId; if(Number.isInteger(id)&&parts[id])return id;
+    if(byName.has(o.name))return byName.get(o.name);
+    if(bySan.has(o.name))return bySan.get(o.name);
+    const m=/^(.*)_\d+$/.exec(o.name||''); if(m&&bySan.has(m[1]))return bySan.get(m[1]);
+    return -1;
+  };
+  const register=(id,o)=>{
+    const p=parts[id];
+    o.traverse(n=>{if(n.isMesh)n.userData.mmPartName=p.name;});
+    if(partObjects.has(p.name))return;
+    partObjects.set(p.name,o);
+    initial.set(p.name,{position:o.position.clone(),quaternion:o.quaternion.clone(),scale:o.scale.clone()});
+    initialWorld.set(p.name,o.getWorldPosition(new THREE.Vector3()));
+  };
+  // the outermost object that resolves to a part is the movable component (a Group when it has several materials)
+  const visit=o=>{const id=o===gltfRoot?-1:resolve(o);if(id>=0){register(id,o);return;}for(const c of o.children)visit(c);};
+  visit(gltfRoot);
+  updateLists();applyVisibility();makeScaleRows();
+  $('triPill').textContent=parts.reduce((s,p)=>s+(p.triangles||0),0).toLocaleString()+' triangles';
+}
+function deepVisible(o){for(let n=o;n;n=n.parent){if(!n.visible)return false;}return true;}
+function isGhost(p){return (display==='xray'&&isOuterName(p.name))||(clearGlass&&/windscreen/i.test(p.name));}
+function pickComponent(e){
+  if(transform.dragging||!gltfRoot)return;
+  const rect=canvas.getBoundingClientRect();
+  pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  camera.updateMatrixWorld(true);gltfRoot.updateMatrixWorld(true);
+  raycaster.setFromCamera(pointer,camera);
+  const meshes=[];gltfRoot.traverse(o=>{if(o.isMesh&&deepVisible(o))meshes.push(o);});   // three.js raycasting ignores .visible, so filter here
+  const hits=raycaster.intersectObjects(meshes,false);
+  let fallback=-1;
+  for(const hit of hits){
+    const name=nameFor(hit.object);if(!name)continue;
+    const id=parts.findIndex(p=>p.name===name);if(id<0)continue;
+    if(isGhost(parts[id])){if(fallback<0)fallback=id;continue;}   // translucent shell / clear glass: look through it
+    selectPart(id);return;
+  }
+  selectPart(fallback);
+}
+// Native click fires only for a click, not a camera drag; this avoids confusing
+// OrbitControls pointer gestures with component selection.
+canvas.addEventListener('click',pickComponent);
+async function loadModel(urlOrFile){setLoading(true);$('error').textContent='';setStatus('Loading McLaren MP4/4 model…');try{const loader=new GLTFLoader();let result;if(urlOrFile instanceof File){const url=URL.createObjectURL(urlOrFile);try{result=await loader.loadAsync(url);}finally{URL.revokeObjectURL(url);}}else{result=await loader.loadAsync(urlOrFile,(e)=>{if(e.total){const v=e.loaded/e.total*100;$('progress').value=v;$('loadingProgress').value=v;}});}if(gltfRoot)scene.remove(gltfRoot);transform.detach();gltfRoot=result.scene;scene.add(gltfRoot);metadata=result.parser?.json?.extras?.dimensionInspector||result.userData?.dimensionInspector||null;parts=metadata?.parts||[];if(!parts.length){parts=[];gltfRoot.traverse(o=>{if(o.isMesh)parts.push({id:parts.length,name:o.name||`Component ${parts.length+1}`,assembly:'Uncategorised',min:[0,0,0],max:[0,0,0],dimensions:[0,0,0],triangles:0});});}setupParts();selectedId=-1;isolated=false;display='exterior';assemblyFilter='';showInternals=true;applyVisibility();updateLists();setPartLock(true);fitView();$('loadingProgress').value=100;$('progress').value=100;setStatus(`${partObjects.size} of ${parts.length} components selectable · ${$('triPill').textContent}.`);$('loadingText').textContent='Model loaded';setTimeout(()=>setLoading(false),350);}catch(e){showError(e);}}
+$('reload').onclick=()=>loadModel('./mclaren-mp4-4.glb');$('file').onchange=e=>{const f=e.target.files?.[0];if(f)loadModel(f);};
+$('assembly').onchange=e=>{assemblyFilter=e.target.value;updateLists();applyVisibility();fitView();};$('part').onchange=e=>{const id=parts.findIndex(p=>p.name===e.target.value);selectPart(id);};
+for(const b of document.querySelectorAll('[data-display]'))b.onclick=()=>{display=b.dataset.display;applyVisibility();fitView();};
+$('internals').onchange=e=>{showInternals=e.target.checked;applyVisibility();};$('opacity').oninput=e=>{bodyOpacity=+e.target.value/100;$('opacityLabel').textContent=e.target.value+'%';if(display==='xray')applyVisibility();};$('clearGlass').onchange=e=>{clearGlass=e.target.checked;applyVisibility();};
+$('isolate').onclick=()=>{if(selectedId>=0){isolated=true;applyVisibility();fitView();}};$('showAll').onclick=()=>{isolated=false;assemblyFilter='';updateLists();applyVisibility();fitView();};$('fit').onclick=fitView;$('return').onclick=()=>{if(selectedId>=0){const p=parts[selectedId],o=partObjects.get(p.name),s=initial.get(p.name);o.position.copy(s.position);o.quaternion.copy(s.quaternion);o.scale.copy(s.scale);updateInspector();}};$('reassemble').onclick=()=>{for(const [n,o] of partObjects){const s=initial.get(n);o.position.copy(s.position);o.quaternion.copy(s.quaternion);o.scale.copy(s.scale);}isolated=false;assemblyFilter='';updateLists();applyVisibility();updateInspector();fitView();};
+function setPartLock(locked){
+  partLocked=!!locked;
+  const b=$('partLock');
+  b.textContent='Part lock: '+(partLocked?'ON':'OFF');
+  b.classList.toggle('primary',partLocked);
+  b.setAttribute('aria-pressed',String(partLocked));
+  $('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
+  const p=selectedPart(),obj=p?partObjects.get(p.name):null;
+  if(partLocked)transform.detach();else if(obj)transform.attach(obj);
+  $('interactionHint').textContent=partLocked
+    ?'Parts are locked against movement. You can still click any visible component to inspect it. Camera: left-drag to orbit, right-drag to pan, scroll to zoom.'
+    :'Parts are unlocked. Select a component and drag its gizmo to move it. Camera: left-drag to orbit, right-drag to pan, scroll to zoom.';
+  $('moveX').disabled=partLocked;$('moveY').disabled=partLocked;$('moveZ').disabled=partLocked;
+}
+$('partLock').onclick=()=>setPartLock(!partLocked);
+const MM_AXIS={x:new THREE.Vector3(0,0,-1),y:new THREE.Vector3(1,0,0),z:new THREE.Vector3(0,1,0)};   // X nose->tail = -scene z, Y lateral = +scene x, Z up = +scene y
+function worldShiftMm(o,name){const w=o.getWorldPosition(new THREE.Vector3()),w0=initialWorld.get(name)||w,d=w.clone().sub(w0).multiplyScalar(1000);return [-d.z,d.x,d.y];}
+function translate(axis){if(partLocked)return;const p=selectedPart();if(!p){$('interactionHint').textContent='Select a component first.';return;}const o=partObjects.get(p.name);if(!o)return;o.updateMatrixWorld(true);const w=o.getWorldPosition(new THREE.Vector3()).add(MM_AXIS[axis].clone().multiplyScalar(.01));o.position.copy(o.parent.worldToLocal(w));updateInspector();}
+$('moveX').onclick=()=>translate('x');$('moveY').onclick=()=>translate('y');$('moveZ').onclick=()=>translate('z');$('resetPart').onclick=$('return').onclick;setPartLock(true);
+$('export').onclick=()=>{const rows=[['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],...parts.map(p=>[p.name,p.assembly,...(p.dimensions||['','','']),p.triangles||0])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mclaren-mp4-4-dimensions.csv';a.click();URL.revokeObjectURL(a.href);};
+const resizeObserver=new ResizeObserver(()=>{const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();});resizeObserver.observe(viewport);
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+loadModel('./mclaren-mp4-4.glb');
+</script>
+</body></html>
