@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ModelMotion · McLaren MP4/4 Engineering Viewer</title>
+<title>ModelMotion · Engineering Viewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
@@ -237,7 +237,7 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
 <main>
   <aside class="panel left">
     <div class="eyebrow">Model Structure</div>
-    <div class="modelname">McLaren MP4/4</div>
+    <div class="modelname" id="modelTitle">McLaren MP4/4</div>
     <div class="section">
       <h3>Assembly Hierarchy</h3>
       <div class="fieldlabel">Assembly</div>
@@ -286,11 +286,11 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
       <span class="pill" id="modePill">PART LOCK · ON</span>
       <span class="pill" id="triPill">Awaiting model</span>
     </div>
-    <div class="viewbottom pill">Left-drag to orbit · Right-drag to pan · Scroll to zoom · Click component to inspect</div>
+    <div class="viewbottom pill">Shortcuts: H (Isolate) · F (Fit) · L (Lock) · Esc (Deselect)</div>
     <div class="loading" id="loading">
       <div class="loadingbox">
         <div class="spinner"></div>
-        <div class="status" id="loadingText">Loading McLaren MP4/4…</div>
+        <div class="status" id="loadingText">Loading 3D Model…</div>
         <progress id="loadingProgress" max="100" value="0"></progress>
       </div>
     </div>
@@ -311,30 +311,19 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
       <button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON</button>
       <p class="hint" id="interactionHint">Parts are locked. Click any visible component to inspect it. Turn lock off to move selected parts.</p>
     </div>
-    
-    <div class="section">
-      <h3>Selected Component Offset</h3>
-      <div class="status" id="displacement">No component selected.</div>
-      <div class="btnrow" style="margin-top:9px">
-        <button id="moveX">X +10mm</button>
-        <button id="moveY">Y +10mm</button>
-        <button id="moveZ">Z +10mm</button>
-        <button id="resetPart">Reset Pos</button>
-      </div>
-    </div>
 
-    <!-- NEW: Cross-Section Slicing -->
+    <!-- Cross-Section Slicing (Incremental full-model range) -->
     <div class="section">
       <h3>Cross-Section Slicing</h3>
       <div class="fieldlabel">X Axis <span id="clipXVal">Off</span></div>
-      <input class="range" id="clipX" type="range" min="-2" max="2" step="0.05" value="2">
+      <input class="range" id="clipX" type="range" min="-1.5" max="1.5" step="0.01" value="1.5">
       <div class="fieldlabel">Y Axis <span id="clipYVal">Off</span></div>
-      <input class="range" id="clipY" type="range" min="-2" max="2" step="0.05" value="2">
+      <input class="range" id="clipY" type="range" min="-1.5" max="1.5" step="0.01" value="1.5">
       <div class="fieldlabel">Z Axis <span id="clipZVal">Off</span></div>
-      <input class="range" id="clipZ" type="range" min="-2" max="2" step="0.05" value="2">
+      <input class="range" id="clipZ" type="range" min="-1.5" max="1.5" step="0.01" value="1.5">
     </div>
 
-    <!-- NEW: Measurement Tool -->
+    <!-- High-Contrast Measurement Tool -->
     <div class="section">
       <h3>Measurement Tool</h3>
       <button id="measureBtn" style="width:100%; margin-bottom:8px;">Enable Point-to-Point</button>
@@ -434,11 +423,11 @@ const axes=new THREE.AxesHelper(.35);
 axes.position.set(-.9,0,-.55);
 scene.add(axes);
 
-// Clipping Planes Setup (X, Y, Z)
+// Clipping Planes Setup (X, Y, Z initialized far out to cover full model bounds)
 const clipPlanes = [
-  new THREE.Plane(new THREE.Vector3(-1, 0, 0), 2),
-  new THREE.Plane(new THREE.Vector3(0, -1, 0), 2),
-  new THREE.Plane(new THREE.Vector3(0, 0, -1), 2)
+  new THREE.Plane(new THREE.Vector3(-1, 0, 0), 10),
+  new THREE.Plane(new THREE.Vector3(0, -1, 0), 10),
+  new THREE.Plane(new THREE.Vector3(0, 0, -1), 10)
 ];
 
 const transform=new TransformControls(camera,renderer.domElement);
@@ -472,7 +461,7 @@ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const initialWorld=new Map();
 const initialCenters=new Map();
 
-// Measurement Tool State
+// Measurement Tool State (High-contrast small markers)
 let measureMode = false;
 let measurePoints = [];
 let measureMarkers = [];
@@ -489,7 +478,7 @@ function showError(e){
   setLoading(false);
   const isFileProtocol=location.protocol==='file:';
   $('error').textContent=isFileProtocol
-    ?'Browser blocked automatic file loading (file:// CORS policy). Click "Choose GLB" in the top bar to select your mclaren-mp4-4.glb file, or run a local server.'
+    ?'Browser blocked automatic file loading (file:// CORS policy). Click "Choose GLB" in the top bar to select your model file, or run a local server.'
     :`Could not load GLB: ${e?.message||e}. Use "Choose GLB" in the top bar to load a local file.`;
   setStatus('Awaiting local GLB file.');
 }
@@ -513,8 +502,6 @@ function updateInspector(){
   $('dimY').textContent=Number.isFinite(p?.dimensions?.[1])?p.dimensions[1].toFixed(2):'—';
   $('dimZ').textContent=Number.isFinite(p?.dimensions?.[2])?p.dimensions[2].toFixed(2):'—';
   $('bounds').textContent=p?`X ${p.min?.[0]?.toFixed(2)} → ${p.max?.[0]?.toFixed(2)} · Y ${p.min?.[1]?.toFixed(2)} → ${p.max?.[1]?.toFixed(2)} · Z ${p.min?.[2]?.toFixed(2)} mm · ${(p.triangles||0).toLocaleString()} triangles.`:'X = nose to tail; Y = lateral; Z = above the ground.';
-  const o=p?partObjects.get(p.name):null;
-  if(p&&o){const d=worldShiftMm(o,p.name);$('displacement').textContent=`Assembly: ${p.assembly} · Moved: X ${d[0].toFixed(1)}, Y ${d[1].toFixed(1)}, Z ${d[2].toFixed(1)} mm`;}else $('displacement').textContent='No component selected.';
 }
 
 function updateSelectionHighlight(){
@@ -653,6 +640,22 @@ function setupParts(){
   const visit=o=>{const id=o===gltfRoot?-1:resolve(o);if(id>=0){register(id,o);return;}for(const c of o.children)visit(c);};
   visit(gltfRoot);
   cacheInitialCenters();
+
+  // Dynamically set clipping plane slider ranges based on bounding box
+  const box = new THREE.Box3().setFromObject(gltfRoot);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+
+  ['X', 'Y', 'Z'].forEach((axis, i) => {
+    const slider = $('clip' + axis);
+    const halfSize = size.getComponent(i) * 0.75 + Math.abs(center.getComponent(i));
+    slider.min = -halfSize;
+    slider.max = halfSize;
+    slider.step = 0.005;
+    slider.value = halfSize; // default to disabled/off range
+    clipPlanes[i].constant = halfSize;
+  });
+
   updateLists();
   applyVisibility();
   makeScaleRows();
@@ -662,7 +665,7 @@ function setupParts(){
 function deepVisible(o){for(let n=o;n;n=n.parent){if(!n.visible)return false;}return true;}
 function isGhost(p){return (display==='xray'&&isOuterName(p.name))||(clearGlass&&/windscreen/i.test(p.name));}
 
-// Canvas Click Handler (Supports Selection or Measurement)
+// Canvas Click Handler (Supports Selection or High-Contrast Measurement)
 function handleCanvasClick(e){
   if(transform.dragging||!gltfRoot)return;
   const rect=canvas.getBoundingClientRect();
@@ -678,9 +681,9 @@ function handleCanvasClick(e){
       const pt = hits[0].point;
       measurePoints.push(pt);
 
-      // Add visual marker sphere
-      const markerGeo = new THREE.SphereGeometry(0.015, 16, 16);
-      const markerMat = new THREE.MeshBasicMaterial({color: 0xe10600});
+      // Add high-contrast small marker sphere (Cyan #00f0ff)
+      const markerGeo = new THREE.SphereGeometry(0.005, 16, 16);
+      const markerMat = new THREE.MeshBasicMaterial({color: 0x00f0ff});
       const marker = new THREE.Mesh(markerGeo, markerMat);
       marker.position.copy(pt);
       scene.add(marker);
@@ -692,17 +695,16 @@ function handleCanvasClick(e){
         const distMm = measurePoints[0].distanceTo(measurePoints[1]) * 1000;
         $('measureResult').textContent = `Distance: ${distMm.toFixed(1)} mm`;
 
-        // Draw measurement line
+        // Draw crisp white measurement line
         const lineGeo = new THREE.BufferGeometry().setFromPoints(measurePoints);
-        const lineMat = new THREE.LineBasicMaterial({color: 0xffffff, linewidth: 2});
+        const lineMat = new THREE.LineBasicMaterial({color: 0xffffff, linewidth: 3});
         measureLine = new THREE.Line(lineGeo, lineMat);
         scene.add(measureLine);
       } else {
-        // Reset and start new measurement
         clearMeasurements();
         measurePoints.push(pt);
-        const markerGeo = new THREE.SphereGeometry(0.015, 16, 16);
-        const markerMat = new THREE.MeshBasicMaterial({color: 0xe10600});
+        const markerGeo = new THREE.SphereGeometry(0.005, 16, 16);
+        const markerMat = new THREE.MeshBasicMaterial({color: 0x00f0ff});
         const marker = new THREE.Mesh(markerGeo, markerMat);
         marker.position.copy(pt);
         scene.add(marker);
@@ -728,20 +730,20 @@ function handleCanvasClick(e){
 
 canvas.addEventListener('click', handleCanvasClick);
 
-async function loadModel(urlOrFile){
+async function loadModel(modelFileOrUrl){
   setLoading(true);
   $('error').textContent='';
   $('progress').value=0;
   $('loadingProgress').value=0;
-  setStatus('Loading McLaren MP4/4 model…');
+  setStatus('Loading 3D model…');
   try{
     const loader=new GLTFLoader();
     let result;
-    if(urlOrFile instanceof File){
-      const url=URL.createObjectURL(urlOrFile);
+    if(modelFileOrUrl instanceof File){
+      const url=URL.createObjectURL(modelFileOrUrl);
       try{result=await loader.loadAsync(url);}finally{URL.revokeObjectURL(url);}
     }else{
-      result=await loader.loadAsync(urlOrFile,(e)=>{
+      result=await loader.loadAsync(modelFileOrUrl,(e)=>{
         if(e.total){
           const v=e.loaded/e.total*100;
           $('progress').value=v;
@@ -795,8 +797,18 @@ async function loadModel(urlOrFile){
   }
 }
 
+// Check URL parameters for dynamic model loading (e.g. viewer.html?model=v8-engine)
+const urlParams = new URLSearchParams(window.location.search);
+const modelParam = urlParams.get('model');
+let initialModelUrl = './mclaren-mp4-4.glb';
+if (modelParam) {
+  initialModelUrl = `./${modelParam}.glb`;
+  $('modelTitle').textContent = modelParam.replace(/-/g, ' ').toUpperCase();
+}
+loadModel(initialModelUrl);
+
 /* Event Bindings */
-$('reload').onclick=()=>loadModel('./mclaren-mp4-4.glb');
+$('reload').onclick=()=>loadModel(initialModelUrl);
 $('file').onchange=e=>{const f=e.target.files?.[0];if(f)loadModel(f);};
 $('assembly').onchange=e=>{assemblyFilter=e.target.value;updateLists();applyVisibility();fitView();};
 $('part').onchange=e=>{const id=parts.findIndex(p=>p.name===e.target.value);selectPart(id);};
@@ -828,23 +840,26 @@ $('explodeSlider').oninput = (e) => {
     const offset = dir.multiplyScalar(val * 0.6);
     obj.position.copy(initPos.position).add(offset);
   }
-  updateInspector();
 };
 
-// Cross-Section Slicing Handlers
+// Incremental Cross-Section Slicing Handlers
+const maxClipLimit = 5.0; // beyond model bounds = off
 $('clipX').oninput = (e) => {
   const val = +e.target.value;
-  if(val >= 1.95) { clipPlanes[0].constant = 999; $('clipXVal').textContent = 'Off'; }
+  const maxLimit = +e.target.max;
+  if(Math.abs(val) >= maxLimit * 0.98) { clipPlanes[0].constant = 99; $('clipXVal').textContent = 'Off'; }
   else { clipPlanes[0].constant = val; $('clipXVal').textContent = (val).toFixed(2) + 'm'; }
 };
 $('clipY').oninput = (e) => {
   const val = +e.target.value;
-  if(val >= 1.95) { clipPlanes[1].constant = 999; $('clipYVal').textContent = 'Off'; }
+  const maxLimit = +e.target.max;
+  if(Math.abs(val) >= maxLimit * 0.98) { clipPlanes[1].constant = 99; $('clipYVal').textContent = 'Off'; }
   else { clipPlanes[1].constant = val; $('clipYVal').textContent = (val).toFixed(2) + 'm'; }
 };
 $('clipZ').oninput = (e) => {
   const val = +e.target.value;
-  if(val >= 1.95) { clipPlanes[2].constant = 999; $('clipZVal').textContent = 'Off'; }
+  const maxLimit = +e.target.max;
+  if(Math.abs(val) >= maxLimit * 0.98) { clipPlanes[2].constant = 99; $('clipZVal').textContent = 'Off'; }
   else { clipPlanes[2].constant = val; $('clipZVal').textContent = (val).toFixed(2) + 'm'; }
 };
 
@@ -867,18 +882,12 @@ $('measureBtn').onclick = () => {
 $('isolate').onclick=()=>{if(selectedId>=0){isolated=true;applyVisibility();fitView();}};
 $('showAll').onclick=()=>{isolated=false;assemblyFilter='';updateLists();applyVisibility();fitView();};
 $('fit').onclick=fitView;
-$('return').onclick=()=>{
-  if(selectedId>=0){
-    const p=parts[selectedId],o=partObjects.get(p.name),s=initial.get(p.name);
-    if(o&&s){o.position.copy(s.position);o.quaternion.copy(s.quaternion);o.scale.copy(s.scale);updateInspector();}
-  }
-};
 $('reassemble').onclick=()=>{
   for(const [n,o] of partObjects){
     const s=initial.get(n);
     if(s){o.position.copy(s.position);o.quaternion.copy(s.quaternion);o.scale.copy(s.scale);}
   }
-  isolated=false;assemblyFilter='';updateLists();applyVisibility();updateInspector();fitView();
+  isolated=false;assemblyFilter='';updateLists();applyVisibility();fitView();
   $('explodeSlider').value = 0;
   $('explodeLabel').textContent = '0%';
 };
@@ -895,21 +904,31 @@ function setPartLock(locked){
   $('interactionHint').textContent=partLocked
     ?'Parts are locked against movement. You can still click any visible component to inspect it.'
     :'Parts are unlocked. Select a component and drag its gizmo to move it.';
-  $('moveX').disabled=partLocked;$('moveY').disabled=partLocked;$('moveZ').disabled=partLocked;
 }
 $('partLock').onclick=()=>setPartLock(!partLocked);
 
-const MM_AXIS={x:new THREE.Vector3(0,0,-1),y:new THREE.Vector3(1,0,0),z:new THREE.Vector3(0,1,0)};
-function worldShiftMm(o,name){const w=o.getWorldPosition(new THREE.Vector3()),w0=initialWorld.get(name)||w,d=w.clone().sub(w0).multiplyScalar(1000);return [-d.z,d.x,d.y];}
-function translate(axis){if(partLocked)return;const p=selectedPart();if(!p)return;const o=partObjects.get(p.name);if(!o)return;o.updateMatrixWorld(true);const w=o.getWorldPosition(new THREE.Vector3()).add(MM_AXIS[axis].clone().multiplyScalar(.01));o.position.copy(o.parent.worldToLocal(w));updateInspector();}
-
-$('moveX').onclick=()=>translate('x');
-$('moveY').onclick=()=>translate('y');
-$('moveZ').onclick=()=>translate('z');
-$('resetPart').onclick=$('return').onclick;
-setPartLock(true);
-
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
+
+// Keyboard Shortcuts (H: Isolate/ShowAll, F: Fit, L: Lock, Esc: Deselect)
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const key = e.key.toLowerCase();
+  if (key === 'h') {
+    if (selectedId >= 0) {
+      isolated = !isolated;
+      applyVisibility();
+      fitView();
+    }
+  } else if (key === 'f') {
+    fitView();
+  } else if (key === 'l') {
+    setPartLock(!partLocked);
+  } else if (e.key === 'Escape') {
+    selectPart(-1);
+    clearMeasurements();
+    if (measureMode) $('measureBtn').click();
+  }
+});
 
 // Camera Presets Handlers
 function setCameraPosition(pos, target) {
@@ -940,7 +959,7 @@ $('saveLayout').onclick = () => {
       rot: [obj.quaternion.x, obj.quaternion.y, obj.quaternion.z, obj.quaternion.w]
     };
   }
-  localStorage.setItem(`mm_layout_${email}`, JSON.stringify(layoutData));
+  localStorage.setItem(`mm_layout_${email}_${modelParam || 'mp4-4'}`, JSON.stringify(layoutData));
   $('layoutStatus').textContent = 'Layout saved successfully!';
 };
 
@@ -950,7 +969,7 @@ $('loadLayout').onclick = () => {
     $('layoutStatus').textContent = 'Please sign in to load layouts.';
     return;
   }
-  const saved = localStorage.getItem(`mm_layout_${email}`);
+  const saved = localStorage.getItem(`mm_layout_${email}_${modelParam || 'mp4-4'}`);
   if (!saved) {
     $('layoutStatus').textContent = 'No saved layout found.';
     return;
@@ -977,7 +996,7 @@ $('loadLayout').onclick = () => {
 $('export').onclick=()=>{
   const rows=[['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],...parts.map(p=>[p.name,p.assembly,...(p.dimensions||['','','']),p.triangles||0])];
   const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mclaren-mp4-4-dimensions.csv';a.click();URL.revokeObjectURL(a.href);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='model-dimensions.csv';a.click();URL.revokeObjectURL(a.href);
 };
 
 const resizeObserver=new ResizeObserver(()=>{
@@ -990,9 +1009,6 @@ const resizeObserver=new ResizeObserver(()=>{
 resizeObserver.observe(viewport);
 
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
-
-// Start initial load
-loadModel('./mclaren-mp4-4.glb');
 </script>
 </body>
 </html>
