@@ -22,7 +22,6 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:13px 'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,sans-serif}
 
-/* Header */
 header{
   height:64px;
   display:flex;
@@ -68,7 +67,6 @@ nav a.active{color:var(--red)}
 }
 .icon-btn:hover{background:rgba(255, 255, 255, 0.08);border-color:var(--line-hover)}
 
-/* Layout */
 main{
   height:calc(100% - 64px);
   padding:12px;
@@ -91,7 +89,6 @@ main{
 .section h3{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin:0 0 10px}
 .fieldlabel{font-size:10px;color:var(--muted);margin:10px 0 5px}
 
-/* Controls & Buttons */
 select,button{font:inherit}
 select{
   width:100%;
@@ -123,6 +120,7 @@ button,.file-trigger{
   min-height:34px;
   transition:background 0.2s,border-color 0.2s,box-shadow 0.2s;
   user-select:none;
+  position:relative;
 }
 button:hover,.file-trigger:hover{
   border-color:var(--line-hover);
@@ -143,12 +141,21 @@ button.primary:hover{
   border-color:var(--red2);
 }
 
+.kbd-badge {
+  font-size: 9px;
+  background: rgba(255,255,255,0.12);
+  color: #f4f5f7;
+  padding: 1px 4px;
+  border-radius: 4px;
+  margin-left: 4px;
+  font-family: monospace;
+}
+
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .btnrow.three{grid-template-columns:repeat(3,1fr)}
 .btnrow .wide{grid-column:1/-1}
 .hint,.muted{color:var(--muted);font-size:11px;line-height:1.5;margin:8px 0 0}
 
-/* Viewport */
 .viewport{
   position:relative;
   overflow:hidden;
@@ -167,7 +174,6 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
 .status{font-size:11px;color:var(--muted)}
 .error{color:#ff7772;font-size:11px;line-height:1.5;margin-top:8px;white-space:pre-wrap}
 
-/* Stats & Tables */
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .stat{background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:8px;padding:10px 6px;text-align:center}
 .stat label{display:block;color:var(--muted);font-size:9px}
@@ -181,6 +187,25 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
 .table td:last-child,.table th:last-child{text-align:right}
 .range{width:100%;accent-color:var(--red);margin-top:6px;cursor:pointer}
 .axisnote{font-size:10px;color:var(--muted);line-height:1.45}
+
+/* Keybind Modal Styling */
+.kb-modal-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(4, 5, 8, 0.78); backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.kb-modal-backdrop.open { display: flex; }
+.kb-modal {
+  width: 100%; max-width: 450px;
+  background: #101218; border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px; padding: 24px; color: #f4f5f7;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  max-height: 80vh; overflow-y: auto;
+}
+.kb-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.kb-key-input { background: #08090d; border: 1px solid var(--line); color: #fff; padding: 4px 10px; border-radius: 6px; width: 60px; text-align: center; font-family: monospace; cursor: pointer; }
+.kb-key-input:focus { border-color: var(--red); outline: none; }
 
 @media(max-width:900px){
   main{grid-template-columns:240px minmax(250px,1fr);grid-template-rows:minmax(320px,1fr) auto}
@@ -225,6 +250,9 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
     <button class="primary" id="reload">Load full car</button>
     <label for="file" class="file-trigger">Choose GLB</label>
     <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
+    <button class="icon-btn" id="keybindsBtn" aria-label="Keybinds" title="Configure Keybindings (Ctrl+Shift+K)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+    </button>
     <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Viewport Settings">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
@@ -248,9 +276,9 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
     <div class="section">
       <h3>Display Mode</h3>
       <div class="btnrow three">
-        <button data-display="exterior" class="primary" aria-pressed="true">Exterior</button>
-        <button data-display="xray" aria-pressed="false">X-Ray</button>
-        <button data-display="framework" aria-pressed="false">Framework</button>
+        <button data-display="exterior" class="primary" aria-pressed="true">Exterior <span class="kbd-badge" data-action="mode_exterior">1</span></button>
+        <button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
+        <button data-display="framework" aria-pressed="false">Framework <span class="kbd-badge" data-action="mode_framework">3</span></button>
       </div>
       <p class="hint" id="displayHint">Exterior view of the complete model.</p>
       <label class="check"><input type="checkbox" id="internals" checked> Show internal components</label>
@@ -265,11 +293,11 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
     <div class="section">
       <h3>Component Actions</h3>
       <div class="btnrow">
-        <button id="isolate">Isolate Part</button>
+        <button id="isolate">Isolate <span class="kbd-badge" data-action="isolate">H</span></button>
         <button id="showAll">Show All</button>
-        <button id="fit">Fit View</button>
+        <button id="fit">Fit View <span class="kbd-badge" data-action="fit">F</span></button>
         <button id="return">Return Selected</button>
-        <button class="wide" id="reassemble">Reassemble All</button>
+        <button class="wide" id="reassemble">Reassemble All <span class="kbd-badge" data-action="reassemble">R</span></button>
       </div>
     </div>
     <div class="section">
@@ -286,7 +314,7 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
       <span class="pill" id="modePill">PART LOCK · ON</span>
       <span class="pill" id="triPill">Awaiting model</span>
     </div>
-    <div class="viewbottom pill">Shortcuts: H (Isolate) · F (Fit) · L (Lock) · Esc (Deselect)</div>
+    <div class="viewbottom pill">Press Ctrl+Shift+K to configure keybindings</div>
     <div class="loading" id="loading">
       <div class="loadingbox">
         <div class="spinner"></div>
@@ -308,25 +336,25 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
     
     <div class="section">
       <h3>Part Interaction</h3>
-      <button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON</button>
-      <p class="hint" id="interactionHint">Parts are locked. Click any visible component to inspect it. Turn lock off to move selected parts.</p>
+      <button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON <span class="kbd-badge" data-action="toggle_lock">L</span></button>
+      <p class="hint" id="interactionHint">Parts are locked. Click any visible component to inspect it.</p>
     </div>
 
-    <!-- Cross-Section Slicing (Incremental full-model range) -->
+    <!-- Cross-Section Slicing -->
     <div class="section">
       <h3>Cross-Section Slicing</h3>
       <div class="fieldlabel">X Axis <span id="clipXVal">Off</span></div>
-      <input class="range" id="clipX" type="range" min="-1.5" max="1.5" step="0.01" value="1.5">
+      <input class="range" id="clipX" type="range" min="-1" max="1" step="0.005" value="1">
       <div class="fieldlabel">Y Axis <span id="clipYVal">Off</span></div>
-      <input class="range" id="clipY" type="range" min="-1.5" max="1.5" step="0.01" value="1.5">
+      <input class="range" id="clipY" type="range" min="-1" max="1" step="0.005" value="1">
       <div class="fieldlabel">Z Axis <span id="clipZVal">Off</span></div>
-      <input class="range" id="clipZ" type="range" min="-1.5" max="1.5" step="0.01" value="1.5">
+      <input class="range" id="clipZ" type="range" min="-1" max="1" step="0.005" value="1">
     </div>
 
-    <!-- High-Contrast Measurement Tool -->
+    <!-- Measurement Tool -->
     <div class="section">
       <h3>Measurement Tool</h3>
-      <button id="measureBtn" style="width:100%; margin-bottom:8px;">Enable Point-to-Point</button>
+      <button id="measureBtn" style="width:100%; margin-bottom:8px;">Enable Point-to-Point <span class="kbd-badge" data-action="measure">M</span></button>
       <div class="status" id="measureResult">Click two surface points to measure distance.</div>
     </div>
 
@@ -368,10 +396,20 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
   </aside>
 </main>
 
-<!-- Load auth.js script -->
+<!-- Keybindings Modal -->
+<div class="kb-modal-backdrop" id="kbModal" role="dialog">
+  <div class="kb-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h3 style="margin:0; font-size:1.1rem;">Keyboard Shortcuts</h3>
+      <button id="kbClose" style="padding:4px 10px;">✕</button>
+    </div>
+    <div id="kbList"></div>
+    <p class="hint" style="margin-top:14px;">Signed-in users can remap keys. Changes save to your account automatically.</p>
+  </div>
+</div>
+
 <script src="./auth.js"></script>
 
-<!-- Main Viewer Module Script -->
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -402,9 +440,6 @@ controls.screenSpacePanning=true;
 controls.minDistance=.12;
 controls.maxDistance=20;
 controls.target.set(0,.35,0);
-controls.mouseButtons.LEFT=THREE.MOUSE.ROTATE;
-controls.mouseButtons.MIDDLE=THREE.MOUSE.DOLLY;
-controls.mouseButtons.RIGHT=THREE.MOUSE.PAN;
 
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
@@ -423,49 +458,107 @@ const axes=new THREE.AxesHelper(.35);
 axes.position.set(-.9,0,-.55);
 scene.add(axes);
 
-// Clipping Planes Setup (X, Y, Z initialized far out to cover full model bounds)
 const clipPlanes = [
   new THREE.Plane(new THREE.Vector3(-1, 0, 0), 10),
   new THREE.Plane(new THREE.Vector3(0, -1, 0), 10),
   new THREE.Plane(new THREE.Vector3(0, 0, -1), 10)
 ];
 
-const transform=new TransformControls(camera,renderer.domElement);
-scene.add(transform.getHelper());
-transform.setMode('translate');
-transform.setSpace('local');
-transform.setSize(.75);
-transform.addEventListener('dragging-changed',e=>{
-  controls.enabled=!e.value;
-  if(!e.value && transform.object){
-    const activeObj = transform.object;
-    const partName = activeObj.userData.mmPartName;
-    const initialTransform = initial.get(partName);
-    const initialWPos = initialWorld.get(partName);
-    
-    if(initialTransform && initialWPos){
-      const currentWPos = activeObj.getWorldPosition(new THREE.Vector3());
-      if(currentWPos.distanceTo(initialWPos) < 0.015){
-        activeObj.position.copy(initialTransform.position);
-        activeObj.quaternion.copy(initialTransform.quaternion);
-        activeObj.scale.copy(initialTransform.scale);
-        updateInspector();
-      }
-    }
-  }
-});
-transform.addEventListener('objectChange',()=>updateInspector());
-
 let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map(),selectedId=-1,partLocked=true,display='exterior',isolated=false,assemblyFilter='',bodyOpacity=.22,showInternals=true,clearGlass=true;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const initialWorld=new Map();
 const initialCenters=new Map();
 
-// Measurement Tool State (High-contrast small markers)
 let measureMode = false;
 let measurePoints = [];
 let measureMarkers = [];
 let measureLine = null;
+
+// Default Keybindings & Account Storage
+const DEFAULT_KEYBINDS = {
+  isolate: 'h',
+  fit: 'f',
+  toggle_lock: 'l',
+  reassemble: 'r',
+  measure: 'm',
+  mode_exterior: '1',
+  mode_xray: '2',
+  mode_framework: '3'
+};
+
+function getLoggedInUserEmail() {
+  return localStorage.getItem('mm_session_v1');
+}
+
+function loadKeybinds() {
+  const email = getLoggedInUserEmail();
+  if (email) {
+    const saved = localStorage.getItem(`mm_keybinds_${email}`);
+    if (saved) {
+      try { return JSON.parse(saved); } catch(e){}
+    }
+  }
+  return {...DEFAULT_KEYBINDS};
+}
+
+let userKeybinds = loadKeybinds();
+
+function saveKeybinds() {
+  const email = getLoggedInUserEmail();
+  if (email) {
+    localStorage.setItem(`mm_keybinds_${email}`, JSON.stringify(userKeybinds));
+  }
+  updateKeybindBadges();
+}
+
+function updateKeybindBadges() {
+  document.querySelectorAll('.kbd-badge').forEach(badge => {
+    const action = badge.getAttribute('data-action');
+    if (userKeybinds[action]) {
+      badge.textContent = userKeybinds[action].toUpperCase();
+    }
+  });
+}
+
+function renderKeybindsModalList() {
+  const list = $('kbList');
+  list.innerHTML = '';
+  const labels = {
+    isolate: 'Isolate Part',
+    fit: 'Fit View',
+    toggle_lock: 'Toggle Part Lock',
+    reassemble: 'Reassemble All',
+    measure: 'Measurement Tool',
+    mode_exterior: 'Exterior Mode',
+    mode_xray: 'X-Ray Mode',
+    mode_framework: 'Framework Mode'
+  };
+  
+  for (const [action, key] of Object.entries(userKeybinds)) {
+    const row = document.createElement('div');
+    row.className = 'kb-row';
+    row.innerHTML = `<span>${labels[action] || action}</span><input type="text" class="kb-key-input" value="${key.toUpperCase()}" maxlength="1" data-action="${action}">`;
+    list.appendChild(row);
+  }
+
+  list.querySelectorAll('.kb-key-input').forEach(input => {
+    input.onkeydown = (e) => {
+      e.preventDefault();
+      const newKey = e.key.toLowerCase();
+      if (newKey && newKey.length === 1) {
+        userKeybinds[input.dataset.action] = newKey;
+        input.value = newKey.toUpperCase();
+        saveKeybinds();
+      }
+    };
+  });
+}
+
+$('keybindsBtn').onclick = () => {
+  renderKeybindsModalList();
+  $('kbModal').classList.add('open');
+};
+$('kbClose').onclick = () => $('kbModal').classList.remove('open');
 
 const isOuterName=n=>/^(Bodywork \/ (?!engine cover inner|inner lining|miscellaneous)|Nose cone \/|Intakes \/)/.test(n);
 const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|Cooling|Chassis)$/;
@@ -476,11 +569,8 @@ function setLoading(v){$('loading').style.display=v?'grid':'none';}
 function showError(e){
   console.error(e);
   setLoading(false);
-  const isFileProtocol=location.protocol==='file:';
-  $('error').textContent=isFileProtocol
-    ?'Browser blocked automatic file loading (file:// CORS policy). Click "Choose GLB" in the top bar to select your model file, or run a local server.'
-    :`Could not load GLB: ${e?.message||e}. Use "Choose GLB" in the top bar to load a local file.`;
-  setStatus('Awaiting local GLB file.');
+  $('error').textContent=`Could not load model: ${e?.message||e}.`;
+  setStatus('Awaiting model file.');
 }
 
 function nameFor(o){
@@ -521,8 +611,6 @@ function selectPart(id){
   const p=selectedPart();
   if(p){$('part').value=p.name;$('assembly').value=assemblyFilter;}
   else $('part').value='';
-  const obj=p?partObjects.get(p.name):null;
-  if(obj&&!partLocked)transform.attach(obj);else transform.detach();
   updateInspector();
   updateSelectionHighlight();
 }
@@ -641,20 +729,34 @@ function setupParts(){
   visit(gltfRoot);
   cacheInitialCenters();
 
-  // Dynamically set clipping plane slider ranges based on bounding box
+  // Perfect Bounding-Box accurate Clipping Slicing Ranges
   const box = new THREE.Box3().setFromObject(gltfRoot);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
+  const min = box.min;
+  const max = box.max;
 
-  ['X', 'Y', 'Z'].forEach((axis, i) => {
-    const slider = $('clip' + axis);
-    const halfSize = size.getComponent(i) * 0.75 + Math.abs(center.getComponent(i));
-    slider.min = -halfSize;
-    slider.max = halfSize;
-    slider.step = 0.005;
-    slider.value = halfSize; // default to disabled/off range
-    clipPlanes[i].constant = halfSize;
-  });
+  // X Axis Range (min.x to max.x)
+  const sliderX = $('clipX');
+  sliderX.min = min.x;
+  sliderX.max = max.x;
+  sliderX.step = (max.x - min.x) / 200;
+  sliderX.value = max.x;
+  clipPlanes[0].set(new THREE.Vector3(-1, 0, 0), max.x);
+
+  // Y Axis Range (min.y to max.y)
+  const sliderY = $('clipY');
+  sliderY.min = min.y;
+  sliderY.max = max.y;
+  sliderY.step = (max.y - min.y) / 200;
+  sliderY.value = max.y;
+  clipPlanes[1].set(new THREE.Vector3(0, -1, 0), max.y);
+
+  // Z Axis Range (min.z to max.z)
+  const sliderZ = $('clipZ');
+  sliderZ.min = min.z;
+  sliderZ.max = max.z;
+  sliderZ.step = (max.z - min.z) / 200;
+  sliderZ.value = max.z;
+  clipPlanes[2].set(new THREE.Vector3(0, 0, -1), max.z);
 
   updateLists();
   applyVisibility();
@@ -665,9 +767,16 @@ function setupParts(){
 function deepVisible(o){for(let n=o;n;n=n.parent){if(!n.visible)return false;}return true;}
 function isGhost(p){return (display==='xray'&&isOuterName(p.name))||(clearGlass&&/windscreen/i.test(p.name));}
 
-// Canvas Click Handler (Supports Selection or High-Contrast Measurement)
+function clearMeasurements() {
+  measurePoints = [];
+  measureMarkers.forEach(m => scene.remove(m));
+  measureMarkers = [];
+  if (measureLine) { scene.remove(measureLine); measureLine = null; }
+  $('measureResult').textContent = 'Click two surface points to measure distance.';
+}
+
 function handleCanvasClick(e){
-  if(transform.dragging||!gltfRoot)return;
+  if(!gltfRoot)return;
   const rect=canvas.getBoundingClientRect();
   pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
   pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
@@ -681,7 +790,6 @@ function handleCanvasClick(e){
       const pt = hits[0].point;
       measurePoints.push(pt);
 
-      // Add high-contrast small marker sphere (Cyan #00f0ff)
       const markerGeo = new THREE.SphereGeometry(0.005, 16, 16);
       const markerMat = new THREE.MeshBasicMaterial({color: 0x00f0ff});
       const marker = new THREE.Mesh(markerGeo, markerMat);
@@ -695,7 +803,6 @@ function handleCanvasClick(e){
         const distMm = measurePoints[0].distanceTo(measurePoints[1]) * 1000;
         $('measureResult').textContent = `Distance: ${distMm.toFixed(1)} mm`;
 
-        // Draw crisp white measurement line
         const lineGeo = new THREE.BufferGeometry().setFromPoints(measurePoints);
         const lineMat = new THREE.LineBasicMaterial({color: 0xffffff, linewidth: 3});
         measureLine = new THREE.Line(lineGeo, lineMat);
@@ -715,7 +822,6 @@ function handleCanvasClick(e){
     return;
   }
 
-  // Standard part selection click
   const meshes=[];gltfRoot.traverse(o=>{if(o.isMesh&&deepVisible(o))meshes.push(o);});
   const hits=raycaster.intersectObjects(meshes,false);
   let fallback=-1;
@@ -752,7 +858,6 @@ async function loadModel(modelFileOrUrl){
       });
     }
     if(gltfRoot)scene.remove(gltfRoot);
-    transform.detach();
     gltfRoot=result.scene;
     scene.add(gltfRoot);
     metadata=result.parser?.json?.extras?.dimensionInspector||result.userData?.dimensionInspector||null;
@@ -784,7 +889,6 @@ async function loadModel(modelFileOrUrl){
     showInternals=true;
     applyVisibility();
     updateLists();
-    setPartLock(true);
     fitView();
     $('explodeSlider').value = 0;
     $('explodeLabel').textContent = '0%';
@@ -797,7 +901,6 @@ async function loadModel(modelFileOrUrl){
   }
 }
 
-// Check URL parameters for dynamic model loading (e.g. viewer.html?model=v8-engine)
 const urlParams = new URLSearchParams(window.location.search);
 const modelParam = urlParams.get('model');
 let initialModelUrl = './mclaren-mp4-4.glb';
@@ -807,7 +910,6 @@ if (modelParam) {
 }
 loadModel(initialModelUrl);
 
-/* Event Bindings */
 $('reload').onclick=()=>loadModel(initialModelUrl);
 $('file').onchange=e=>{const f=e.target.files?.[0];if(f)loadModel(f);};
 $('assembly').onchange=e=>{assemblyFilter=e.target.value;updateLists();applyVisibility();fitView();};
@@ -825,7 +927,6 @@ $('internals').onchange=e=>{showInternals=e.target.checked;applyVisibility();};
 $('opacity').oninput=e=>{bodyOpacity=+e.target.value/100;$('opacityLabel').textContent=e.target.value+'%';if(display==='xray')applyVisibility();};
 $('clearGlass').onchange=e=>{clearGlass=e.target.checked;applyVisibility();};
 
-// Global Exploded View Slider Handler
 $('explodeSlider').oninput = (e) => {
   const val = +e.target.value / 100;
   $('explodeLabel').textContent = e.target.value + '%';
@@ -842,39 +943,27 @@ $('explodeSlider').oninput = (e) => {
   }
 };
 
-// Incremental Cross-Section Slicing Handlers
-const maxClipLimit = 5.0; // beyond model bounds = off
+// Precise incremental slicing handlers
+const boxMaxLimit = 10.0;
 $('clipX').oninput = (e) => {
   const val = +e.target.value;
-  const maxLimit = +e.target.max;
-  if(Math.abs(val) >= maxLimit * 0.98) { clipPlanes[0].constant = 99; $('clipXVal').textContent = 'Off'; }
-  else { clipPlanes[0].constant = val; $('clipXVal').textContent = (val).toFixed(2) + 'm'; }
+  clipPlanes[0].constant = val;
+  $('clipXVal').textContent = val >= boxMaxLimit * 0.95 ? 'Off' : val.toFixed(2) + 'm';
 };
 $('clipY').oninput = (e) => {
   const val = +e.target.value;
-  const maxLimit = +e.target.max;
-  if(Math.abs(val) >= maxLimit * 0.98) { clipPlanes[1].constant = 99; $('clipYVal').textContent = 'Off'; }
-  else { clipPlanes[1].constant = val; $('clipYVal').textContent = (val).toFixed(2) + 'm'; }
+  clipPlanes[1].constant = val;
+  $('clipYVal').textContent = val >= boxMaxLimit * 0.95 ? 'Off' : val.toFixed(2) + 'm';
 };
 $('clipZ').oninput = (e) => {
   const val = +e.target.value;
-  const maxLimit = +e.target.max;
-  if(Math.abs(val) >= maxLimit * 0.98) { clipPlanes[2].constant = 99; $('clipZVal').textContent = 'Off'; }
-  else { clipPlanes[2].constant = val; $('clipZVal').textContent = (val).toFixed(2) + 'm'; }
+  clipPlanes[2].constant = val;
+  $('clipZVal').textContent = val >= boxMaxLimit * 0.95 ? 'Off' : val.toFixed(2) + 'm';
 };
-
-// Measurement Tool Toggle Handler
-function clearMeasurements() {
-  measurePoints = [];
-  measureMarkers.forEach(m => scene.remove(m));
-  measureMarkers = [];
-  if (measureLine) { scene.remove(measureLine); measureLine = null; }
-  $('measureResult').textContent = 'Click two surface points to measure distance.';
-}
 
 $('measureBtn').onclick = () => {
   measureMode = !measureMode;
-  $('measureBtn').textContent = measureMode ? 'Disable Measurement' : 'Enable Point-to-Point';
+  $('measureBtn').textContent = (measureMode ? 'Disable Measurement' : 'Enable Point-to-Point');
   $('measureBtn').classList.toggle('primary', measureMode);
   clearMeasurements();
 };
@@ -899,30 +988,41 @@ function setPartLock(locked){
   b.classList.toggle('primary',partLocked);
   b.setAttribute('aria-pressed',String(partLocked));
   $('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
-  const p=selectedPart(),obj=p?partObjects.get(p.name):null;
-  if(partLocked)transform.detach();else if(obj)transform.attach(obj);
-  $('interactionHint').textContent=partLocked
-    ?'Parts are locked against movement. You can still click any visible component to inspect it.'
-    :'Parts are unlocked. Select a component and drag its gizmo to move it.';
 }
 $('partLock').onclick=()=>setPartLock(!partLocked);
 
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
 
-// Keyboard Shortcuts (H: Isolate/ShowAll, F: Fit, L: Lock, Esc: Deselect)
+// Dynamic Action Keybind listener
 window.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('keybindsBtn').click();
+    return;
+  }
+
   const key = e.key.toLowerCase();
-  if (key === 'h') {
-    if (selectedId >= 0) {
-      isolated = !isolated;
-      applyVisibility();
-      fitView();
-    }
-  } else if (key === 'f') {
+  
+  if (key === userKeybinds.isolate && selectedId >= 0) {
+    isolated = !isolated;
+    applyVisibility();
     fitView();
-  } else if (key === 'l') {
+  } else if (key === userKeybinds.fit) {
+    fitView();
+  } else if (key === userKeybinds.toggle_lock) {
     setPartLock(!partLocked);
+  } else if (key === userKeybinds.reassemble) {
+    $('reassemble').click();
+  } else if (key === userKeybinds.measure) {
+    $('measureBtn').click();
+  } else if (key === userKeybinds.mode_exterior) {
+    document.querySelector('[data-display="exterior"]').click();
+  } else if (key === userKeybinds.mode_xray) {
+    document.querySelector('[data-display="xray"]').click();
+  } else if (key === userKeybinds.mode_framework) {
+    document.querySelector('[data-display="framework"]').click();
   } else if (e.key === 'Escape') {
     selectPart(-1);
     clearMeasurements();
@@ -930,7 +1030,6 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Camera Presets Handlers
 function setCameraPosition(pos, target) {
   camera.position.copy(pos);
   controls.target.copy(target);
@@ -941,17 +1040,9 @@ $('camSide').onclick  = () => setCameraPosition(new THREE.Vector3(2.5, 0.4, 0), 
 $('camTop').onclick   = () => setCameraPosition(new THREE.Vector3(0, 3.0, 0.01), new THREE.Vector3(0, 0.35, 0));
 $('camIso').onclick   = () => setCameraPosition(new THREE.Vector3(1.7, 1.05, 2.4), new THREE.Vector3(0, 0.35, 0));
 
-// User Layout Saving / Loading Handlers
-function getLoggedInUserEmail() {
-  return localStorage.getItem('mm_session_v1');
-}
-
 $('saveLayout').onclick = () => {
   const email = getLoggedInUserEmail();
-  if (!email) {
-    $('layoutStatus').textContent = 'Please sign in to save layouts.';
-    return;
-  }
+  if (!email) { $('layoutStatus').textContent = 'Please sign in to save layouts.'; return; }
   const layoutData = {};
   for (const [name, obj] of partObjects) {
     layoutData[name] = {
@@ -965,15 +1056,9 @@ $('saveLayout').onclick = () => {
 
 $('loadLayout').onclick = () => {
   const email = getLoggedInUserEmail();
-  if (!email) {
-    $('layoutStatus').textContent = 'Please sign in to load layouts.';
-    return;
-  }
+  if (!email) { $('layoutStatus').textContent = 'Please sign in to load layouts.'; return; }
   const saved = localStorage.getItem(`mm_layout_${email}_${modelParam || 'mp4-4'}`);
-  if (!saved) {
-    $('layoutStatus').textContent = 'No saved layout found.';
-    return;
-  }
+  if (!saved) { $('layoutStatus').textContent = 'No saved layout found.'; return; }
   try {
     const layoutData = JSON.parse(saved);
     for (const [name, data] of Object.entries(layoutData)) {
@@ -987,10 +1072,7 @@ $('loadLayout').onclick = () => {
     $('explodeLabel').textContent = '0%';
     updateInspector();
     $('layoutStatus').textContent = 'Layout loaded!';
-  } catch (err) {
-    console.error(err);
-    $('layoutStatus').textContent = 'Error loading layout.';
-  }
+  } catch (err) { $('layoutStatus').textContent = 'Error loading layout.'; }
 };
 
 $('export').onclick=()=>{
@@ -1009,6 +1091,7 @@ const resizeObserver=new ResizeObserver(()=>{
 resizeObserver.observe(viewport);
 
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+updateKeybindBadges();
 </script>
 </body>
 </html>
