@@ -6,7 +6,7 @@
 <title>ModelMotion · McLaren MP4/4 Engineering Viewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -345,7 +345,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-// Import auth.js module logic directly
+// Import auth.js module logic directly like index.html
 import * as auth from './auth.js';
 
 const $=id=>document.getElementById(id);
@@ -735,14 +735,17 @@ setPartLock(true);
 
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
 
-// Account button dispatches custom event for auth.js to handle
-$('accountBtn').onclick = () => {
-  const event = new CustomEvent('auth:click', { detail: { button: $('accountBtn') } });
-  document.dispatchEvent(event);
-  if (typeof auth.handleAccountClick === 'function') {
-    auth.handleAccountClick();
-  }
-};
+// Account button event matching index.html integration with auth.js
+const accountBtn = $('accountBtn');
+if (accountBtn) {
+  accountBtn.addEventListener('click', () => {
+    const event = new CustomEvent('auth:click', { detail: { button: accountBtn } });
+    document.dispatchEvent(event);
+    if (typeof auth.handleAccountClick === 'function') {
+      auth.handleAccountClick();
+    }
+  });
+}
 
 $('export').onclick=()=>{
   const rows=[['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],...parts.map(p=>[p.name,p.assembly,...(p.dimensions||['','','']),p.triangles||0])];
