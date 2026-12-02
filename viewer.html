@@ -323,6 +323,24 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
       </div>
     </div>
 
+    <!-- NEW: Cross-Section Slicing -->
+    <div class="section">
+      <h3>Cross-Section Slicing</h3>
+      <div class="fieldlabel">X Axis <span id="clipXVal">Off</span></div>
+      <input class="range" id="clipX" type="range" min="-2" max="2" step="0.05" value="2">
+      <div class="fieldlabel">Y Axis <span id="clipYVal">Off</span></div>
+      <input class="range" id="clipY" type="range" min="-2" max="2" step="0.05" value="2">
+      <div class="fieldlabel">Z Axis <span id="clipZVal">Off</span></div>
+      <input class="range" id="clipZ" type="range" min="-2" max="2" step="0.05" value="2">
+    </div>
+
+    <!-- NEW: Measurement Tool -->
+    <div class="section">
+      <h3>Measurement Tool</h3>
+      <button id="measureBtn" style="width:100%; margin-bottom:8px;">Enable Point-to-Point</button>
+      <div class="status" id="measureResult">Click two surface points to measure distance.</div>
+    </div>
+
     <div class="section">
       <h3>Camera Presets</h3>
       <div class="btnrow two" style="grid-template-columns: 1fr 1fr;">
@@ -380,6 +398,7 @@ renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=.9;
+renderer.localClippingEnabled = true;
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x060709);
@@ -415,6 +434,13 @@ const axes=new THREE.AxesHelper(.35);
 axes.position.set(-.9,0,-.55);
 scene.add(axes);
 
+// Clipping Planes Setup (X, Y, Z)
+const clipPlanes = [
+  new THREE.Plane(new THREE.Vector3(-1, 0, 0), 2),
+  new THREE.Plane(new THREE.Vector3(0, -1, 0), 2),
+  new THREE.Plane(new THREE.Vector3(0, 0, -1), 2)
+];
+
 const transform=new TransformControls(camera,renderer.domElement);
 scene.add(transform.getHelper());
 transform.setMode('translate');
@@ -445,6 +471,12 @@ let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map()
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const initialWorld=new Map();
 const initialCenters=new Map();
+
+// Measurement Tool State
+let measureMode = false;
+let measurePoints = [];
+let measureMarkers = [];
+let measureLine = null;
 
 const isOuterName=n=>/^(Bodywork \/ (?!engine cover inner|inner lining|miscellaneous)|Nose cone \/|Intakes \/)/.test(n);
 const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|Cooling|Chassis)$/;
@@ -523,11 +555,18 @@ function applyVisibility(){
     const ghost=display==='xray'&&isOuterName(p.name),glass=clearGlass&&/windscreen/i.test(p.name);
     const key=ghost?'g'+bodyOpacity:glass?'c':'n';
     o.traverse(n=>{if(!n.isMesh)return;
-      if(!n.userData.mmBaseMaterials)n.userData.mmBaseMaterials=(Array.isArray(n.material)?n.material:[n.material]).map(m=>m.clone());
+      if(!n.userData.mmBaseMaterials)n.userData.mmBaseMaterials=(Array.isArray(n.material)?n.material:[n.material]).map(m=>{
+        const clone = m.clone();
+        clone.clippingPlanes = clipPlanes;
+        clone.clipShadows = true;
+        return clone;
+      });
       if(n.userData.mmKey===key)return;
       n.userData.mmKey=key;
       const old=Array.isArray(n.material)?n.material:[n.material];
       const mats=n.userData.mmBaseMaterials.map(base=>{const m=base.clone();
+        m.clippingPlanes = clipPlanes;
+        m.clipShadows = true;
         if(ghost){m.transparent=true;m.opacity=bodyOpacity;m.depthWrite=false;}
         else if(glass){m.transparent=true;m.opacity=.16;m.depthWrite=false;}
         m.needsUpdate=true;return m;});
@@ -623,13 +662,58 @@ function setupParts(){
 function deepVisible(o){for(let n=o;n;n=n.parent){if(!n.visible)return false;}return true;}
 function isGhost(p){return (display==='xray'&&isOuterName(p.name))||(clearGlass&&/windscreen/i.test(p.name));}
 
-function pickComponent(e){
+// Canvas Click Handler (Supports Selection or Measurement)
+function handleCanvasClick(e){
   if(transform.dragging||!gltfRoot)return;
   const rect=canvas.getBoundingClientRect();
   pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
   pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
   camera.updateMatrixWorld(true);gltfRoot.updateMatrixWorld(true);
   raycaster.setFromCamera(pointer,camera);
+
+  if (measureMode) {
+    const meshes=[];gltfRoot.traverse(o=>{if(o.isMesh&&deepVisible(o))meshes.push(o);});
+    const hits=raycaster.intersectObjects(meshes,false);
+    if(hits.length > 0){
+      const pt = hits[0].point;
+      measurePoints.push(pt);
+
+      // Add visual marker sphere
+      const markerGeo = new THREE.SphereGeometry(0.015, 16, 16);
+      const markerMat = new THREE.MeshBasicMaterial({color: 0xe10600});
+      const marker = new THREE.Mesh(markerGeo, markerMat);
+      marker.position.copy(pt);
+      scene.add(marker);
+      measureMarkers.push(marker);
+
+      if(measurePoints.length === 1){
+        $('measureResult').textContent = 'Point 1 set. Click second point.';
+      } else if(measurePoints.length === 2){
+        const distMm = measurePoints[0].distanceTo(measurePoints[1]) * 1000;
+        $('measureResult').textContent = `Distance: ${distMm.toFixed(1)} mm`;
+
+        // Draw measurement line
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(measurePoints);
+        const lineMat = new THREE.LineBasicMaterial({color: 0xffffff, linewidth: 2});
+        measureLine = new THREE.Line(lineGeo, lineMat);
+        scene.add(measureLine);
+      } else {
+        // Reset and start new measurement
+        clearMeasurements();
+        measurePoints.push(pt);
+        const markerGeo = new THREE.SphereGeometry(0.015, 16, 16);
+        const markerMat = new THREE.MeshBasicMaterial({color: 0xe10600});
+        const marker = new THREE.Mesh(markerGeo, markerMat);
+        marker.position.copy(pt);
+        scene.add(marker);
+        measureMarkers.push(marker);
+        $('measureResult').textContent = 'Point 1 set. Click second point.';
+      }
+    }
+    return;
+  }
+
+  // Standard part selection click
   const meshes=[];gltfRoot.traverse(o=>{if(o.isMesh&&deepVisible(o))meshes.push(o);});
   const hits=raycaster.intersectObjects(meshes,false);
   let fallback=-1;
@@ -642,7 +726,7 @@ function pickComponent(e){
   selectPart(fallback);
 }
 
-canvas.addEventListener('click',pickComponent);
+canvas.addEventListener('click', handleCanvasClick);
 
 async function loadModel(urlOrFile){
   setLoading(true);
@@ -745,6 +829,39 @@ $('explodeSlider').oninput = (e) => {
     obj.position.copy(initPos.position).add(offset);
   }
   updateInspector();
+};
+
+// Cross-Section Slicing Handlers
+$('clipX').oninput = (e) => {
+  const val = +e.target.value;
+  if(val >= 1.95) { clipPlanes[0].constant = 999; $('clipXVal').textContent = 'Off'; }
+  else { clipPlanes[0].constant = val; $('clipXVal').textContent = (val).toFixed(2) + 'm'; }
+};
+$('clipY').oninput = (e) => {
+  const val = +e.target.value;
+  if(val >= 1.95) { clipPlanes[1].constant = 999; $('clipYVal').textContent = 'Off'; }
+  else { clipPlanes[1].constant = val; $('clipYVal').textContent = (val).toFixed(2) + 'm'; }
+};
+$('clipZ').oninput = (e) => {
+  const val = +e.target.value;
+  if(val >= 1.95) { clipPlanes[2].constant = 999; $('clipZVal').textContent = 'Off'; }
+  else { clipPlanes[2].constant = val; $('clipZVal').textContent = (val).toFixed(2) + 'm'; }
+};
+
+// Measurement Tool Toggle Handler
+function clearMeasurements() {
+  measurePoints = [];
+  measureMarkers.forEach(m => scene.remove(m));
+  measureMarkers = [];
+  if (measureLine) { scene.remove(measureLine); measureLine = null; }
+  $('measureResult').textContent = 'Click two surface points to measure distance.';
+}
+
+$('measureBtn').onclick = () => {
+  measureMode = !measureMode;
+  $('measureBtn').textContent = measureMode ? 'Disable Measurement' : 'Enable Point-to-Point';
+  $('measureBtn').classList.toggle('primary', measureMode);
+  clearMeasurements();
 };
 
 $('isolate').onclick=()=>{if(selectedId>=0){isolated=true;applyVisibility();fitView();}};
