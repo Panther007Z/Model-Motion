@@ -178,6 +178,7 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
     </div>
     <div class="section">
       <h3>Exploded View</h3>
+      <div class="fieldlabel">Expansion Factor <span id="explodeLabel">0%</span></div>
       <input class="range" id="explodeSlider" type="range" min="0" max="100" value="0">
     </div>
     <div class="section">
@@ -227,6 +228,7 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
     <div class="section">
       <h3>Interaction</h3>
       <button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON <span class="kbd-badge" data-action="toggle_lock">L</span></button>
+      <div class="status" id="displacement" style="margin-top:6px;">No component selected.</div>
     </div>
 
     <div class="section">
@@ -452,6 +454,8 @@ function updateInspector(){
   if(p&&obj){
     const w=obj.getWorldPosition(new THREE.Vector3()), w0=initialWorld.get(p.name)||w, d=w.clone().sub(w0).multiplyScalar(1000);
     $('displacement').textContent=`Moved: X ${d.x.toFixed(1)}, Y ${d.y.toFixed(1)}, Z ${d.z.toFixed(1)} mm`;
+  } else {
+    $('displacement').textContent='No component selected.';
   }
 }
 
@@ -760,6 +764,7 @@ function setPartLock(locked){
   partLocked=!!locked;
   const b=$('partLock'); b.textContent='Part Lock: '+(partLocked?'ON':'OFF');
   b.classList.toggle('primary',partLocked); b.setAttribute('aria-pressed',String(partLocked));
+  $('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
   
   const p = selectedPart(), obj = p ? partObjects.get(p.name) : null;
   if(partLocked) transform.detach(); else if(obj) transform.attach(obj);
