@@ -228,7 +228,6 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
     <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Viewport Settings">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
-    <!-- Fixed ID to match auth.js expectation: accountTriggerBtn -->
     <button class="icon-btn" id="accountTriggerBtn" aria-label="Account" title="Account / Profile">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </button>
@@ -257,6 +256,11 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
       <label class="check"><input type="checkbox" id="internals" checked> Show internal components</label>
       <div class="fieldlabel">Bodywork Opacity <span id="opacityLabel">22%</span></div>
       <input class="range" id="opacity" type="range" min="5" max="100" value="22">
+    </div>
+    <div class="section">
+      <h3>Global Exploded View</h3>
+      <div class="fieldlabel">Expansion Factor <span id="explodeLabel">0%</span></div>
+      <input class="range" id="explodeSlider" type="range" min="0" max="100" value="0">
     </div>
     <div class="section">
       <h3>Component Actions</h3>
@@ -320,6 +324,25 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
     </div>
 
     <div class="section">
+      <h3>Camera Presets</h3>
+      <div class="btnrow two" style="grid-template-columns: 1fr 1fr;">
+        <button id="camFront">Front</button>
+        <button id="camSide">Side</button>
+        <button id="camTop">Top</button>
+        <button id="camIso">Isometric</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>User Layouts</h3>
+      <div class="btnrow" style="margin-bottom:8px;">
+        <button id="saveLayout" class="primary">Save Layout</button>
+        <button id="loadLayout">Load Layout</button>
+      </div>
+      <p class="hint" id="layoutStatus">Saves custom positions to your account.</p>
+    </div>
+
+    <div class="section">
       <h3>Windscreen</h3>
       <label class="check"><input type="checkbox" id="clearGlass" checked> Clear windscreen</label>
     </div>
@@ -338,7 +361,7 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
   </aside>
 </main>
 
-<!-- Load auth.js script so it runs and detects #accountTriggerBtn -->
+<!-- Load auth.js script -->
 <script src="./auth.js"></script>
 
 <!-- Main Viewer Module Script -->
@@ -399,7 +422,6 @@ transform.setSpace('local');
 transform.setSize(.75);
 transform.addEventListener('dragging-changed',e=>{
   controls.enabled=!e.value;
-  // Snap threshold set to 0.015 (~15mm)
   if(!e.value && transform.object){
     const activeObj = transform.object;
     const partName = activeObj.userData.mmPartName;
@@ -422,6 +444,8 @@ transform.addEventListener('objectChange',()=>updateInspector());
 let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map(),selectedId=-1,partLocked=true,display='exterior',isolated=false,assemblyFilter='',bodyOpacity=.22,showInternals=true,clearGlass=true;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const initialWorld=new Map();
+const initialCenters=new Map();
+
 const isOuterName=n=>/^(Bodywork \/ (?!engine cover inner|inner lining|miscellaneous)|Nose cone \/|Intakes \/)/.test(n);
 const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|Cooling|Chassis)$/;
 const sanitizeName=n=>String(n).replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');
@@ -557,6 +581,17 @@ function makeScaleRows(){
   ].map(r=>`<tr><td>${r[0]}</td><td>${typeof r[1]==='number'?r[1].toFixed(1):r[1]}</td><td>${r[2].toFixed(1)}</td></tr>`).join('');
 }
 
+function cacheInitialCenters() {
+  initialCenters.clear();
+  if (!gltfRoot) return;
+  gltfRoot.updateMatrixWorld(true);
+  for (const [name, obj] of partObjects) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const center = box.getCenter(new THREE.Vector3());
+    initialCenters.set(name, center);
+  }
+}
+
 function setupParts(){
   partObjects.clear();initial.clear();initialWorld.clear();
   gltfRoot.updateMatrixWorld(true);
@@ -578,6 +613,7 @@ function setupParts(){
   };
   const visit=o=>{const id=o===gltfRoot?-1:resolve(o);if(id>=0){register(id,o);return;}for(const c of o.children)visit(c);};
   visit(gltfRoot);
+  cacheInitialCenters();
   updateLists();
   applyVisibility();
   makeScaleRows();
@@ -664,6 +700,8 @@ async function loadModel(urlOrFile){
     updateLists();
     setPartLock(true);
     fitView();
+    $('explodeSlider').value = 0;
+    $('explodeLabel').textContent = '0%';
     $('loadingProgress').value=100;
     $('progress').value=100;
     setStatus(`${partObjects.size} of ${parts.length} components selectable · ${parts.reduce((s,p)=>s+(p.triangles||0),0).toLocaleString()} triangles.`);
@@ -691,6 +729,24 @@ $('internals').onchange=e=>{showInternals=e.target.checked;applyVisibility();};
 $('opacity').oninput=e=>{bodyOpacity=+e.target.value/100;$('opacityLabel').textContent=e.target.value+'%';if(display==='xray')applyVisibility();};
 $('clearGlass').onchange=e=>{clearGlass=e.target.checked;applyVisibility();};
 
+// Global Exploded View Slider Handler
+$('explodeSlider').oninput = (e) => {
+  const val = +e.target.value / 100;
+  $('explodeLabel').textContent = e.target.value + '%';
+  if (initialCenters.size === 0) cacheInitialCenters();
+  const modelCenter = new THREE.Vector3(0, 0.35, 0);
+  for (const [name, obj] of partObjects) {
+    const initPos = initial.get(name);
+    const initCenter = initialCenters.get(name);
+    if (!initPos || !initCenter) continue;
+    const dir = initCenter.clone().sub(modelCenter).normalize();
+    if (dir.lengthSq() === 0) dir.set(0, 0, 1);
+    const offset = dir.multiplyScalar(val * 0.6);
+    obj.position.copy(initPos.position).add(offset);
+  }
+  updateInspector();
+};
+
 $('isolate').onclick=()=>{if(selectedId>=0){isolated=true;applyVisibility();fitView();}};
 $('showAll').onclick=()=>{isolated=false;assemblyFilter='';updateLists();applyVisibility();fitView();};
 $('fit').onclick=fitView;
@@ -706,6 +762,8 @@ $('reassemble').onclick=()=>{
     if(s){o.position.copy(s.position);o.quaternion.copy(s.quaternion);o.scale.copy(s.scale);}
   }
   isolated=false;assemblyFilter='';updateLists();applyVisibility();updateInspector();fitView();
+  $('explodeSlider').value = 0;
+  $('explodeLabel').textContent = '0%';
 };
 
 function setPartLock(locked){
@@ -735,6 +793,69 @@ $('resetPart').onclick=$('return').onclick;
 setPartLock(true);
 
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
+
+// Camera Presets Handlers
+function setCameraPosition(pos, target) {
+  camera.position.copy(pos);
+  controls.target.copy(target);
+  controls.update();
+}
+$('camFront').onclick = () => setCameraPosition(new THREE.Vector3(0, 0.4, 2.5), new THREE.Vector3(0, 0.35, 0));
+$('camSide').onclick  = () => setCameraPosition(new THREE.Vector3(2.5, 0.4, 0),  new THREE.Vector3(0, 0.35, 0));
+$('camTop').onclick   = () => setCameraPosition(new THREE.Vector3(0, 3.0, 0.01), new THREE.Vector3(0, 0.35, 0));
+$('camIso').onclick   = () => setCameraPosition(new THREE.Vector3(1.7, 1.05, 2.4), new THREE.Vector3(0, 0.35, 0));
+
+// User Layout Saving / Loading Handlers
+function getLoggedInUserEmail() {
+  return localStorage.getItem('mm_session_v1');
+}
+
+$('saveLayout').onclick = () => {
+  const email = getLoggedInUserEmail();
+  if (!email) {
+    $('layoutStatus').textContent = 'Please sign in to save layouts.';
+    return;
+  }
+  const layoutData = {};
+  for (const [name, obj] of partObjects) {
+    layoutData[name] = {
+      pos: [obj.position.x, obj.position.y, obj.position.z],
+      rot: [obj.quaternion.x, obj.quaternion.y, obj.quaternion.z, obj.quaternion.w]
+    };
+  }
+  localStorage.setItem(`mm_layout_${email}`, JSON.stringify(layoutData));
+  $('layoutStatus').textContent = 'Layout saved successfully!';
+};
+
+$('loadLayout').onclick = () => {
+  const email = getLoggedInUserEmail();
+  if (!email) {
+    $('layoutStatus').textContent = 'Please sign in to load layouts.';
+    return;
+  }
+  const saved = localStorage.getItem(`mm_layout_${email}`);
+  if (!saved) {
+    $('layoutStatus').textContent = 'No saved layout found.';
+    return;
+  }
+  try {
+    const layoutData = JSON.parse(saved);
+    for (const [name, data] of Object.entries(layoutData)) {
+      const obj = partObjects.get(name);
+      if (obj) {
+        obj.position.fromArray(data.pos);
+        obj.quaternion.fromArray(data.rot);
+      }
+    }
+    $('explodeSlider').value = 0;
+    $('explodeLabel').textContent = '0%';
+    updateInspector();
+    $('layoutStatus').textContent = 'Layout loaded!';
+  } catch (err) {
+    console.error(err);
+    $('layoutStatus').textContent = 'Error loading layout.';
+  }
+};
 
 $('export').onclick=()=>{
   const rows=[['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],...parts.map(p=>[p.name,p.assembly,...(p.dimensions||['','','']),p.triangles||0])];
