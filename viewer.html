@@ -36,7 +36,7 @@ nav a.active{color:var(--red)}
 .headright{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .icon-btn{
   width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.04);border:1px solid var(--line);
-  color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;transition:background 0.2s,border-color 0.2s;
+  color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;transition:background 0.2s,border-color 0.2s;text-decoration:none;
 }
 .icon-btn:hover{background:rgba(255,255,255,0.08);border-color:var(--line-hover)}
 
@@ -70,10 +70,11 @@ button:hover,.file-trigger:hover{border-color:var(--line-hover);background:rgba(
 button.primary{background:var(--red);border-color:var(--red);color:#fff;}
 button.primary:hover{background:var(--red2);}
 
-.kbd-badge{font-size:8.5px;background:rgba(255,255,255,0.12);color:#f4f5f7;padding:1px 3px;border-radius:3px;margin-left:3px;font-family:monospace;}
+.kbd-badge{font-size:8px;background:rgba(255,255,255,0.12);color:#f4f5f7;padding:1px 3px;border-radius:3px;margin-left:3px;font-family:monospace;}
 
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .btnrow.three{grid-template-columns:repeat(3,1fr)}
+.btnrow.four{grid-template-columns:repeat(4,1fr)}
 .btnrow .wide{grid-column:1/-1}
 .hint{color:var(--muted);font-size:10px;line-height:1.4;margin:6px 0 0}
 
@@ -108,7 +109,6 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
 .range{width:100%;accent-color:var(--red);margin-top:4px;cursor:pointer}
 .axisnote{font-size:9.5px;color:var(--muted);line-height:1.4}
 
-/* Popup Modal for Layout Picker */
 .modal-backdrop{
   position:fixed;inset:0;z-index:200;background:rgba(4,5,8,0.8);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;padding:20px;
@@ -149,9 +149,9 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
     <button class="primary" id="reload">Load full car</button>
     <label for="file" class="file-trigger">Choose GLB</label>
     <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
-    <button class="icon-btn" id="accountTriggerBtn" aria-label="Account" title="Account / Settings">
+    <a href="account.html" class="icon-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    </button>
+    </a>
   </div>
 </header>
 
@@ -169,11 +169,10 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
     <div class="section">
       <h3>Display Mode</h3>
       <div class="btnrow three">
-        <button data-display="exterior" class="primary" aria-pressed="true">Ext <span class="kbd-badge" data-action="mode_exterior">1</span></button>
+        <button data-display="exterior" class="primary" aria-pressed="true">Exterior <span class="kbd-badge" data-action="mode_exterior">1</span></button>
         <button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
-        <button data-display="framework" aria-pressed="false">Frame <span class="kbd-badge" data-action="mode_framework">3</span></button>
+        <button data-display="framework" aria-pressed="false">Framework <span class="kbd-badge" data-action="mode_framework">3</span></button>
       </div>
-      <label class="check"><input type="checkbox" id="internals" checked> Show internals <span class="kbd-badge" data-action="toggle_internals">N</span></label>
       <div class="fieldlabel">Body Opacity <span id="opacityLabel">22%</span></div>
       <input class="range" id="opacity" type="range" min="5" max="100" value="22">
     </div>
@@ -186,7 +185,7 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
       <div class="btnrow">
         <button id="isolate">Isolate <span class="kbd-badge" data-action="isolate">H</span></button>
         <button id="showAll">Show All</button>
-        <button id="fit">Fit View <span class="kbd-badge" data-action="fit">F</span></button>
+        <button id="fit">Fit <span class="kbd-badge" data-action="fit">F</span></button>
         <button id="return">Return</button>
         <button class="wide" id="reassemble">Reassemble <span class="kbd-badge" data-action="reassemble">R</span></button>
       </div>
@@ -248,11 +247,11 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
 
     <div class="section">
       <h3>Camera Presets</h3>
-      <div class="btnrow two" style="grid-template-columns: 1fr 1fr;">
-        <button id="camFront">Front <span class="kbd-badge" data-action="view_front">F</span></button>
-        <button id="camSide">Side <span class="kbd-badge" data-action="view_side">S</span></button>
-        <button id="camTop">Top <span class="kbd-badge" data-action="view_top">T</span></button>
-        <button id="camIso">Iso <span class="kbd-badge" data-action="view_iso">I</span></button>
+      <div class="btnrow four" style="grid-template-columns: repeat(4, 1fr);">
+        <button id="camFront">Front</button>
+        <button id="camSide">Side</button>
+        <button id="camTop">Top</button>
+        <button id="camIso">Iso</button>
       </div>
     </div>
 
@@ -284,7 +283,6 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
   </aside>
 </main>
 
-<!-- Layout Picker Modal Popup -->
 <div class="modal-backdrop" id="layoutModal">
   <div class="modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -345,13 +343,39 @@ const axes=new THREE.AxesHelper(.35);
 axes.position.set(-.9,0,-.55);
 scene.add(axes);
 
+const transform=new TransformControls(camera,renderer.domElement);
+scene.add(transform.getHelper());
+transform.setMode('translate');
+transform.setSpace('local');
+transform.setSize(.75);
+transform.addEventListener('dragging-changed',e=>{
+  controls.enabled=!e.value;
+  if(!e.value && transform.object){
+    const activeObj = transform.object;
+    const partName = activeObj.userData.mmPartName;
+    const initialTransform = initial.get(partName);
+    const initialWPos = initialWorld.get(partName);
+    
+    if(initialTransform && initialWPos){
+      const currentWPos = activeObj.getWorldPosition(new THREE.Vector3());
+      if(currentWPos.distanceTo(initialWPos) < 0.015){
+        activeObj.position.copy(initialTransform.position);
+        activeObj.quaternion.copy(initialTransform.quaternion);
+        activeObj.scale.copy(initialTransform.scale);
+        updateInspector();
+      }
+    }
+  }
+});
+transform.addEventListener('objectChange',()=>updateInspector());
+
 const clipPlanes = [
   new THREE.Plane(new THREE.Vector3(-1, 0, 0), 10),
   new THREE.Plane(new THREE.Vector3(0, -1, 0), 10),
   new THREE.Plane(new THREE.Vector3(0, 0, -1), 10)
 ];
 
-let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map(),selectedId=-1,partLocked=true,display='exterior',isolated=false,assemblyFilter='',bodyOpacity=.22,showInternals=true,clearGlass=true;
+let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map(),selectedId=-1,partLocked=true,display='exterior',isolated=false,assemblyFilter='',bodyOpacity=.22,clearGlass=true;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const initialWorld=new Map();
 const initialCenters=new Map();
@@ -365,7 +389,7 @@ const DEFAULT_KEYBINDS = {
   isolate: 'h', fit: 'f', toggle_lock: 'l', reassemble: 'r', measure: 'm',
   mode_exterior: '1', mode_xray: '2', mode_framework: '3',
   view_front: 'f', view_side: 's', view_top: 't', view_iso: 'i',
-  toggle_internals: 'n', toggle_glass: 'g'
+  toggle_glass: 'g'
 };
 
 function getLoggedInUserEmail() {
@@ -423,6 +447,12 @@ function updateInspector(){
   $('dimY').textContent=Number.isFinite(p?.dimensions?.[1])?p.dimensions[1].toFixed(2):'—';
   $('dimZ').textContent=Number.isFinite(p?.dimensions?.[2])?p.dimensions[2].toFixed(2):'—';
   $('bounds').textContent=p?`X ${p.min?.[0]?.toFixed(2)} → ${p.max?.[0]?.toFixed(2)} · Y ${p.min?.[1]?.toFixed(2)} → ${p.max?.[1]?.toFixed(2)} · Z ${p.min?.[2]?.toFixed(2)} mm · ${(p.triangles||0).toLocaleString()} triangles.`:'X = nose-tail; Y = lateral; Z = vertical.';
+  
+  const obj=p?partObjects.get(p.name):null;
+  if(p&&obj){
+    const w=obj.getWorldPosition(new THREE.Vector3()), w0=initialWorld.get(p.name)||w, d=w.clone().sub(w0).multiplyScalar(1000);
+    $('displacement').textContent=`Moved: X ${d.x.toFixed(1)}, Y ${d.y.toFixed(1)}, Z ${d.z.toFixed(1)} mm`;
+  }
 }
 
 function updateSelectionHighlight(){
@@ -442,6 +472,10 @@ function selectPart(id){
   const p=selectedPart();
   if(p){$('part').value=p.name;$('assembly').value=assemblyFilter;}
   else $('part').value='';
+  
+  const obj=p?partObjects.get(p.name):null;
+  if(obj&&!partLocked) transform.attach(obj); else transform.detach();
+  
   updateInspector();updateSelectionHighlight();
 }
 
@@ -449,7 +483,7 @@ function visiblePart(p){
   const isFrame=p.assembly==='Construction framework';
   if(display==='framework')return isFrame;
   if(display==='exterior')return !isFrame;
-  if(display==='xray')return isFrame||showInternals||!(CLUTTER.test(p.assembly)&&!/windscreen/i.test(p.name));
+  if(display==='xray')return isFrame||!(CLUTTER.test(p.assembly)&&!/windscreen/i.test(p.name));
   return true;
 }
 
@@ -556,7 +590,7 @@ function setupParts(){
     const maxVal = max.getComponent(i);
     slider.min = minVal; slider.max = maxVal;
     slider.step = (maxVal - minVal) / 200;
-    slider.value = maxVal; // Default off (fully extended)
+    slider.value = maxVal;
     clipPlanes[i].constant = maxVal;
   });
 
@@ -636,6 +670,7 @@ async function loadModel(modelFileOrUrl){
       });
     }
     if(gltfRoot)scene.remove(gltfRoot);
+    transform.detach();
     gltfRoot=result.scene; scene.add(gltfRoot);
     metadata=result.parser?.json?.extras?.dimensionInspector||result.userData?.dimensionInspector||null;
     parts=metadata?.parts||[];
@@ -654,7 +689,7 @@ async function loadModel(modelFileOrUrl){
         }
       });
     }
-    setupParts(); selectedId=-1; isolated=false; display='exterior'; assemblyFilter=''; showInternals=true;
+    setupParts(); selectedId=-1; isolated=false; display='exterior'; assemblyFilter='';
     applyVisibility(); updateLists(); fitView();
     $('explodeSlider').value = 0; $('explodeLabel').textContent = '0%';
     $('loadingProgress').value=100; $('progress').value=100;
@@ -681,7 +716,6 @@ document.querySelectorAll('[data-display]').forEach(b=>{
   b.onclick=()=>{ display=b.dataset.display; applyVisibility(); fitView(); };
 });
 
-$('internals').onchange=e=>{showInternals=e.target.checked;applyVisibility();};
 $('opacity').oninput=e=>{bodyOpacity=+e.target.value/100;$('opacityLabel').textContent=e.target.value+'%';if(display==='xray')applyVisibility();};
 $('clearGlass').onchange=e=>{clearGlass=e.target.checked;applyVisibility();};
 
@@ -726,10 +760,12 @@ function setPartLock(locked){
   partLocked=!!locked;
   const b=$('partLock'); b.textContent='Part Lock: '+(partLocked?'ON':'OFF');
   b.classList.toggle('primary',partLocked); b.setAttribute('aria-pressed',String(partLocked));
+  
+  const p = selectedPart(), obj = p ? partObjects.get(p.name) : null;
+  if(partLocked) transform.detach(); else if(obj) transform.attach(obj);
 }
 $('partLock').onclick=()=>setPartLock(!partLocked);
 
-// Interactive Layout Picker Modal Logic
 $('saveLayout').onclick = () => {
   const email = getLoggedInUserEmail();
   if (!email) { alert('Please sign in to save layouts.'); return; }
@@ -795,7 +831,6 @@ window.addEventListener('keydown', (e) => {
   else if (key === userKeybinds.view_side) { $('camSide').click(); }
   else if (key === userKeybinds.view_top) { $('camTop').click(); }
   else if (key === userKeybinds.view_iso) { $('camIso').click(); }
-  else if (key === userKeybinds.toggle_internals) { $('internals').click(); }
   else if (key === userKeybinds.toggle_glass) { $('clearGlass').click(); }
   else if (e.key === 'Escape') { selectPart(-1); clearMeasurements(); if (measureMode) $('measureBtn').click(); }
 });
