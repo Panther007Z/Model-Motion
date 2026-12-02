@@ -392,7 +392,22 @@ scene.add(transform.getHelper());
 transform.setMode('translate');
 transform.setSpace('local');
 transform.setSize(.75);
-transform.addEventListener('dragging-changed',e=>controls.enabled=!e.value);
+transform.addEventListener('dragging-changed',e=>{
+  controls.enabled=!e.value;
+  // Snap feature: when dragging stops, check if part is close to its original home position
+  if(!e.value && transform.object){
+    const activeObj = transform.object;
+    const partName = activeObj.userData.mmPartName;
+    const homePos = initial.get(partName)?.position;
+    if(homePos){
+      // Check distance in local coordinates (threshold = 0.015 units or ~15mm)
+      if(activeObj.position.distanceTo(homePos) < 0.015){
+        activeObj.position.copy(homePos);
+        updateInspector();
+      }
+    }
+  }
+});
 transform.addEventListener('objectChange',()=>updateInspector());
 
 let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map(),selectedId=-1,partLocked=true,display='exterior',isolated=false,assemblyFilter='',bodyOpacity=.22,showInternals=true,clearGlass=true;
