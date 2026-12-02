@@ -345,7 +345,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-// Import auth.js module logic directly like index.html
+// Import auth.js module logic
 import * as auth from './auth.js';
 
 const $=id=>document.getElementById(id);
@@ -398,7 +398,7 @@ transform.setSpace('local');
 transform.setSize(.75);
 transform.addEventListener('dragging-changed',e=>{
   controls.enabled=!e.value;
-  // Reduced snap threshold to 0.015 (~15mm) so it only snaps when placed right back near home
+  // Snap threshold set to 0.015 (~15mm)
   if(!e.value && transform.object){
     const activeObj = transform.object;
     const partName = activeObj.userData.mmPartName;
@@ -735,14 +735,22 @@ setPartLock(true);
 
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
 
-// Account button event matching index.html integration with auth.js
+/* Robust Account Button Integration */
 const accountBtn = $('accountBtn');
 if (accountBtn) {
-  accountBtn.addEventListener('click', () => {
-    const event = new CustomEvent('auth:click', { detail: { button: accountBtn } });
-    document.dispatchEvent(event);
+  accountBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    // 1. Try invoking auth.js methods directly if exported
     if (typeof auth.handleAccountClick === 'function') {
       auth.handleAccountClick();
+    } else if (typeof auth.openAuthModal === 'function') {
+      auth.openAuthModal();
+    } else if (typeof auth.toggleAuth === 'function') {
+      auth.toggleAuth();
+    } else {
+      // 2. Fallback to custom event trigger used across pages
+      const event = new CustomEvent('auth:click', { detail: { button: accountBtn } });
+      document.dispatchEvent(event);
     }
   });
 }
