@@ -337,15 +337,22 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
   </aside>
 </main>
 
-<!-- Load auth.js module -->
-<script type="module" src="./auth.js"></script>
-
+<!-- Main Viewer and Auth Script Logic -->
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+// Import auth.js logic dynamically if present
+import('./auth.js').then(auth => {
+  if (auth && typeof auth.initAuth === 'function') {
+    auth.initAuth();
+  }
+}).catch(() => {
+  // auth.js optional fallback handler if not structured as an explicit default export
+});
 
 const $=id=>document.getElementById(id);
 const canvas=$('canvas'),viewport=$('viewport');
@@ -397,7 +404,7 @@ transform.setSpace('local');
 transform.setSize(.75);
 transform.addEventListener('dragging-changed',e=>{
   controls.enabled=!e.value;
-  // Robust World-Space Snap feature: when dragging stops, snap back if within 0.15 units (approx 150mm) of home world position
+  // Snap feature: when dragging stops, snap back if within world proximity threshold (0.15 units / ~150mm)
   if(!e.value && transform.object){
     const activeObj = transform.object;
     const partName = activeObj.userData.mmPartName;
@@ -664,7 +671,7 @@ async function loadModel(urlOrFile){
     fitView();
     $('loadingProgress').value=100;
     $('progress').value=100;
-    setStatus(`${partObjects.size} of ${parts.length} components selectable · ${$('triPill}.textContent}.`);
+    setStatus(`${partObjects.size} of ${parts.length} components selectable · ${parts.reduce((s,p)=>s+(p.triangles||0),0).toLocaleString()} triangles.`);
     setLoading(false);
   }catch(e){
     showError(e);
@@ -734,9 +741,13 @@ setPartLock(true);
 
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
 
-// Account button delegated hook compatible with auth.js event binding
+// Account button direct handler for auth.js / account workflow
 $('accountBtn').onclick = () => {
-  document.dispatchEvent(new CustomEvent('auth:toggle') || new CustomEvent('openAuthModal'));
+  // Dispatches event handled by auth.js or falls back to redirecting to account page if present
+  const handled = document.dispatchEvent(new CustomEvent('auth:open', { cancelable: true }));
+  if (handled) {
+    window.location.href = 'account.html';
+  }
 };
 
 $('export').onclick=()=>{
