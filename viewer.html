@@ -228,7 +228,8 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
     <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Viewport Settings">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
-    <button class="icon-btn" id="accountBtn" aria-label="Account" title="Account / Profile">
+    <!-- Fixed ID to match auth.js expectation: accountTriggerBtn -->
+    <button class="icon-btn" id="accountTriggerBtn" aria-label="Account" title="Account / Profile">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </button>
   </div>
@@ -337,16 +338,16 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
   </aside>
 </main>
 
-<!-- Main Module Script -->
+<!-- Load auth.js script so it runs and detects #accountTriggerBtn -->
+<script src="./auth.js"></script>
+
+<!-- Main Viewer Module Script -->
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-
-// Import auth.js module logic
-import * as auth from './auth.js';
 
 const $=id=>document.getElementById(id);
 const canvas=$('canvas'),viewport=$('viewport');
@@ -734,26 +735,6 @@ $('resetPart').onclick=$('return').onclick;
 setPartLock(true);
 
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
-
-/* Robust Account Button Integration */
-const accountBtn = $('accountBtn');
-if (accountBtn) {
-  accountBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    // 1. Try invoking auth.js methods directly if exported
-    if (typeof auth.handleAccountClick === 'function') {
-      auth.handleAccountClick();
-    } else if (typeof auth.openAuthModal === 'function') {
-      auth.openAuthModal();
-    } else if (typeof auth.toggleAuth === 'function') {
-      auth.toggleAuth();
-    } else {
-      // 2. Fallback to custom event trigger used across pages
-      const event = new CustomEvent('auth:click', { detail: { button: accountBtn } });
-      document.dispatchEvent(event);
-    }
-  });
-}
 
 $('export').onclick=()=>{
   const rows=[['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],...parts.map(p=>[p.name,p.assembly,...(p.dimensions||['','','']),p.triangles||0])];
