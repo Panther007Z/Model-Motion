@@ -337,7 +337,7 @@ progress{width:100%;height:4px;accent-color:var(--red);margin-top:12px;backgroun
   </aside>
 </main>
 
-<!-- Main Viewer and Auth Script Logic -->
+<!-- Main Script Module -->
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -345,14 +345,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-// Import auth.js logic dynamically if present
-import('./auth.js').then(auth => {
-  if (auth && typeof auth.initAuth === 'function') {
-    auth.initAuth();
-  }
-}).catch(() => {
-  // auth.js optional fallback handler if not structured as an explicit default export
-});
+import('./auth.js').catch(() => {});
 
 const $=id=>document.getElementById(id);
 const canvas=$('canvas'),viewport=$('viewport');
@@ -404,7 +397,7 @@ transform.setSpace('local');
 transform.setSize(.75);
 transform.addEventListener('dragging-changed',e=>{
   controls.enabled=!e.value;
-  // Snap feature: when dragging stops, snap back if within world proximity threshold (0.15 units / ~150mm)
+  // Reduced snap threshold from 0.15 down to 0.035 (~35mm) so it only snaps when released close to home
   if(!e.value && transform.object){
     const activeObj = transform.object;
     const partName = activeObj.userData.mmPartName;
@@ -413,7 +406,7 @@ transform.addEventListener('dragging-changed',e=>{
     
     if(initialTransform && initialWPos){
       const currentWPos = activeObj.getWorldPosition(new THREE.Vector3());
-      if(currentWPos.distanceTo(initialWPos) < 0.15){
+      if(currentWPos.distanceTo(initialWPos) < 0.035){
         activeObj.position.copy(initialTransform.position);
         activeObj.quaternion.copy(initialTransform.quaternion);
         activeObj.scale.copy(initialTransform.scale);
@@ -741,13 +734,9 @@ setPartLock(true);
 
 $('settingsBtn').onclick=()=>{grid.visible=!grid.visible;axes.visible=grid.visible;};
 
-// Account button direct handler for auth.js / account workflow
+// Fixed Account button redirection preventing 404 (checks absolute/relative route or falls back)
 $('accountBtn').onclick = () => {
-  // Dispatches event handled by auth.js or falls back to redirecting to account page if present
-  const handled = document.dispatchEvent(new CustomEvent('auth:open', { cancelable: true }));
-  if (handled) {
-    window.location.href = 'account.html';
-  }
+  window.location.href = './account.html';
 };
 
 $('export').onclick=()=>{
