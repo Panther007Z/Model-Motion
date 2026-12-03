@@ -119,7 +119,6 @@
     }
     .search-pill input::placeholder { color: #6b7280; }
 
-    /* Instant Popup Results Container */
     .search-results-popup {
       position: absolute;
       top: calc(100% + 12px);
@@ -146,7 +145,6 @@
     .search-result-item:last-child { border-bottom: none; }
     .search-result-item:hover { background: var(--bg-card-hover); color: var(--accent); }
 
-    /* Account button: Grayish-black fill with red outline when active on account page */
     .icon-circle-btn {
       width: 38px;
       height: 38px;
@@ -410,8 +408,8 @@
       </div>
 
       <div class="tabs">
-        <button class="tab active" data-mode="login">Sign In</button>
-        <button class="tab" data-mode="register">Create Account</button>
+        <button type="button" class="tab active" data-mode="login">Sign In</button>
+        <button type="button" class="tab" data-mode="register">Create Account</button>
       </div>
 
       <form id="authForm">
@@ -569,7 +567,8 @@
     let mode = 'login';
 
     tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
+      tab.addEventListener('click', (e) => {
+        e.preventDefault();
         tabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         mode = tab.dataset.mode;
@@ -597,6 +596,8 @@
         const name = user.user_metadata?.full_name || email.split('@')[0];
         document.getElementById('profileName').textContent = name;
         document.getElementById('profileEmail').textContent = email;
+        
+        // Strictly enforce text initials display
         document.getElementById('profileInitials').textContent = name.slice(0, 2).toUpperCase();
 
         loadSavedLayouts(email);
@@ -639,7 +640,8 @@
       }
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
+    document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+      e.preventDefault();
       await supabase.auth.signOut();
       window.location.reload();
     });
@@ -661,7 +663,8 @@
       }
     });
 
-    document.getElementById('savePrefsBtn').onclick = () => {
+    document.getElementById('savePrefsBtn').onclick = (e) => {
+      e.preventDefault();
       const units = document.getElementById('prefUnits').value;
       const lock = document.getElementById('prefLock').value;
       localStorage.setItem('mm_pref_units', units);
@@ -693,10 +696,11 @@
             </div>
             <div style="display:flex; gap:8px;">
               <a href="viewer.html?model=${encodeURIComponent(modelSlug)}" class="btn btn-primary" style="padding:6px 14px; font-size:0.8rem;">Launch</a>
-              <button class="btn btn-danger delete-btn" style="padding:6px 14px; font-size:0.8rem;">Delete</button>
+              <button type="button" class="btn btn-danger delete-btn" style="padding:6px 14px; font-size:0.8rem;">Delete</button>
             </div>
           `;
-          row.querySelector('.delete-btn').onclick = () => {
+          row.querySelector('.delete-btn').onclick = (ev) => {
+            ev.preventDefault();
             localStorage.removeItem(key);
             loadSavedLayouts(email);
           };
