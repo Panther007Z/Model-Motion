@@ -206,7 +206,7 @@
         </div>
         <div class="search-results-popup" id="headerSearchPopup"></div>
 
-        <a href="account.html" class="icon-circle-btn active-account" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
+        <a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
@@ -387,7 +387,7 @@
   </main>
 
   <script type="module">
-    import { supabase, getSessionUser, getLoggedInUserEmail, getLoggedInUserName } from './auth.js';
+    import { supabase, getSessionUser, getLoggedInUserEmail, getLoggedInUserName, updateAccountUI } from './auth.js';
 
     const modelCatalog = [
       { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
@@ -456,14 +456,14 @@
     });
 
     async function initAccountPage() {
-      const accountBtn = document.getElementById('accountTriggerBtn');
+      await updateAccountUI();
       const email = await getLoggedInUserEmail();
       const name = await getLoggedInUserName();
       const user = await getSessionUser();
 
       if (user || email) {
-        loggedOutCard.style.display = 'none';
-        loggedInDashboard.style.display = 'block';
+        if (loggedOutCard) loggedOutCard.style.display = 'none';
+        if (loggedInDashboard) loggedInDashboard.style.display = 'block';
         
         const userEmail = email || user?.email || 'user@example.com';
         const savedName = localStorage.getItem(`mm_displayname_${userEmail}`) || name || user?.user_metadata?.full_name || userEmail.split('@')[0];
@@ -476,19 +476,12 @@
         const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
         document.getElementById('customTheme').value = savedTheme;
 
-        if (accountBtn) {
-          const initials = savedName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
-          accountBtn.classList.add('active-account');
-          accountBtn.innerHTML = initials;
-          accountBtn.title = `Signed in as ${userEmail}`;
-        }
-
         loadKeybinds(userEmail);
         loadSavedLayouts(userEmail);
         loadPreferences();
       } else {
-        loggedOutCard.style.display = 'block';
-        loggedInDashboard.style.display = 'none';
+        if (loggedOutCard) loggedOutCard.style.display = 'block';
+        if (loggedInDashboard) loggedInDashboard.style.display = 'none';
       }
     }
 
@@ -511,10 +504,7 @@
       document.getElementById('profileName').textContent = newName;
       document.getElementById('profileInitials').textContent = newName.slice(0, 2).toUpperCase();
 
-      const accountBtn = document.getElementById('accountTriggerBtn');
-      if (accountBtn) {
-        accountBtn.innerHTML = newName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
-      }
+      await updateAccountUI();
 
       const status = document.getElementById('customStatus');
       status.textContent = 'Customization saved globally!';
@@ -570,15 +560,20 @@
         if (error) {
           authError.textContent = error.message;
         } else {
-          authSuccess.textContent = 'Account created successfully! Redirecting...';
-          setTimeout(() => window.location.href = 'viewer.html', 1000);
+          authSuccess.textContent = 'Account created successfully! Loading dashboard...';
+          setTimeout(async () => {
+            await initAccountPage();
+          }, 600);
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) {
           authError.textContent = error.message;
         } else {
-          window.location.href = 'viewer.html';
+          authSuccess.textContent = 'Signed in successfully!';
+          setTimeout(async () => {
+            await initAccountPage();
+          }, 400);
         }
       }
     });
