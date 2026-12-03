@@ -166,6 +166,14 @@
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
     }
+    .icon-circle-btn.active-account {
+      background: var(--accent);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
 
     /* Hero Showroom */
     .hero-outer {
@@ -1033,15 +1041,12 @@
       const accountBtn = document.getElementById('accountTriggerBtn');
       if (!accountBtn) return;
 
-      if (window.location.pathname.includes('account.html')) {
-        const initials = name ? name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2) : (email ? email[0].toUpperCase() : 'U');
-        accountBtn.style.background = 'color-mix(in srgb, var(--accent) 12%, transparent)';
-        accountBtn.style.border = '1.5px solid var(--accent)';
-        accountBtn.style.color = 'var(--accent)';
-        accountBtn.style.fontWeight = '700';
-        accountBtn.style.fontSize = '0.75rem';
+      if (email || name) {
+        const displayName = name || email.split('@')[0];
+        const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        accountBtn.classList.add('active-account');
         accountBtn.innerHTML = initials;
-        accountBtn.title = email ? `Signed in as ${email}` : 'Account Settings';
+        accountBtn.title = `Signed in as ${email || displayName}`;
       }
     }
     checkAccountButton();
