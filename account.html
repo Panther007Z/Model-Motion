@@ -73,10 +73,6 @@
       text-decoration: none;
     }
 
-    .brand svg path {
-      transition: fill 0.2s;
-    }
-
     .brand-wordmark {
       font-weight: 800;
       font-style: italic;
@@ -180,26 +176,6 @@
       display: none;
     }
 
-    .search-result-item {
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background 0.15s;
-    }
-
-    .search-result-item:last-child {
-      border-bottom: none;
-    }
-
-    .search-result-item:hover {
-      background: rgba(255,255,255,0.05);
-      color: var(--accent);
-    }
-
     .icon-circle-btn {
       width: 40px;
       height: 40px;
@@ -221,11 +197,11 @@
     }
 
     .icon-circle-btn.active-account {
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      background: rgba(255,255,255,0.06);
       border: 1.5px solid var(--accent);
       color: var(--accent);
-      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
-      font-weight: 700;
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 25%, transparent);
+      font-weight: 800;
       font-size: 0.75rem;
     }
 
@@ -279,6 +255,8 @@
       margin-bottom: 24px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .card-header h2 {
@@ -370,6 +348,7 @@
       border: 1px solid var(--border);
       padding: 12px 16px;
       border-radius: 10px;
+      gap: 8px;
     }
 
     .keybind-row label {
@@ -554,23 +533,33 @@
       .page-header h1 {
         font-size: 1.8rem;
       }
+
+      .profile-info {
+        gap: 12px;
+      }
+
+      .layout-row {
+        align-items: flex-start;
+      }
     }
   </style>
+
+  <script>
+    (function () {
+      try {
+        const savedTheme =
+          localStorage.getItem('mm_global_theme') || '#e10600';
+
+        document.documentElement.style.setProperty('--accent', savedTheme);
+      } catch (error) {
+        console.warn('Could not load saved theme:', error);
+      }
+    })();
+  </script>
 </head>
 
 <body>
 
-  <!-- THEME INITIALIZATION -->
-  <script>
-    (function () {
-      const savedTheme =
-        localStorage.getItem('mm_global_theme') || '#e10600';
-
-      document.documentElement.style.setProperty('--accent', savedTheme);
-    })();
-  </script>
-
-  <!-- HEADER -->
   <header>
     <div class="nav-container">
 
@@ -638,7 +627,6 @@
 
   <main>
 
-    <!-- PAGE HEADER -->
     <div class="page-header">
       <div>
         <h1>Account &amp; Workspace</h1>
@@ -671,7 +659,7 @@
       <form id="authForm">
 
         <div class="field" id="nameGroup" style="display:none;">
-          <label>Full Name / Team Name</label>
+          <label for="nameInput">Full Name / Team Name</label>
           <input
             type="text"
             id="nameInput"
@@ -681,7 +669,7 @@
         </div>
 
         <div class="field">
-          <label>Email Address</label>
+          <label for="emailInput">Email Address</label>
           <input
             type="email"
             id="emailInput"
@@ -692,7 +680,7 @@
         </div>
 
         <div class="field">
-          <label>Password</label>
+          <label for="passInput">Password</label>
           <input
             type="password"
             id="passInput"
@@ -719,7 +707,6 @@
     <!-- LOGGED IN DASHBOARD -->
     <div id="loggedInDashboard" style="display:none;">
 
-      <!-- PROFILE -->
       <div class="card">
 
         <div class="profile-header">
@@ -763,7 +750,7 @@
           <div class="grid-2">
 
             <div class="field">
-              <label>Display Name</label>
+              <label for="customDisplayName">Display Name</label>
               <input
                 type="text"
                 id="customDisplayName"
@@ -772,7 +759,7 @@
             </div>
 
             <div class="field">
-              <label>Global Color Theme</label>
+              <label for="customTheme">Global Color Theme</label>
 
               <select id="customTheme">
                 <option value="#e10600">Motorsport Red (Default)</option>
@@ -792,7 +779,8 @@
           </button>
 
           <span id="customStatus"
-            style="font-size:0.8rem; color:var(--text-muted); margin-left:12px;">
+            style="font-size:0.8rem; color:var(--text-muted); margin-left:12px;"
+            role="status">
           </span>
 
         </form>
@@ -812,48 +800,48 @@
         <div class="keybind-grid" id="keybindForm">
 
           <div class="keybind-row">
-            <label>Isolate Part</label>
-            <input type="text" maxlength="1" data-action="isolate" value="H">
+            <label for="key-isolate">Isolate Part</label>
+            <input id="key-isolate" type="text" maxlength="1" data-action="isolate" value="H">
           </div>
 
           <div class="keybind-row">
-            <label>Fit / Reset View</label>
-            <input type="text" maxlength="1" data-action="fit" value="F">
+            <label for="key-fit">Fit / Reset View</label>
+            <input id="key-fit" type="text" maxlength="1" data-action="fit" value="F">
           </div>
 
           <div class="keybind-row">
-            <label>Toggle Lock</label>
-            <input type="text" maxlength="1" data-action="toggle_lock" value="L">
+            <label for="key-lock">Toggle Lock</label>
+            <input id="key-lock" type="text" maxlength="1" data-action="toggle_lock" value="L">
           </div>
 
           <div class="keybind-row">
-            <label>Reassemble</label>
-            <input type="text" maxlength="1" data-action="reassemble" value="R">
+            <label for="key-reassemble">Reassemble</label>
+            <input id="key-reassemble" type="text" maxlength="1" data-action="reassemble" value="R">
           </div>
 
           <div class="keybind-row">
-            <label>Measure Tool</label>
-            <input type="text" maxlength="1" data-action="measure" value="M">
+            <label for="key-measure">Measure Tool</label>
+            <input id="key-measure" type="text" maxlength="1" data-action="measure" value="M">
           </div>
 
           <div class="keybind-row">
-            <label>Exterior Mode</label>
-            <input type="text" maxlength="1" data-action="mode_exterior" value="1">
+            <label for="key-exterior">Exterior Mode</label>
+            <input id="key-exterior" type="text" maxlength="1" data-action="mode_exterior" value="1">
           </div>
 
           <div class="keybind-row">
-            <label>X-Ray Mode</label>
-            <input type="text" maxlength="1" data-action="mode_xray" value="2">
+            <label for="key-xray">X-Ray Mode</label>
+            <input id="key-xray" type="text" maxlength="1" data-action="mode_xray" value="2">
           </div>
 
           <div class="keybind-row">
-            <label>Framework Mode</label>
-            <input type="text" maxlength="1" data-action="mode_framework" value="3">
+            <label for="key-framework">Framework Mode</label>
+            <input id="key-framework" type="text" maxlength="1" data-action="mode_framework" value="3">
           </div>
 
           <div class="keybind-row">
-            <label>Toggle Glass</label>
-            <input type="text" maxlength="1" data-action="toggle_glass" value="G">
+            <label for="key-glass">Toggle Glass</label>
+            <input id="key-glass" type="text" maxlength="1" data-action="toggle_glass" value="G">
           </div>
 
         </div>
@@ -866,7 +854,8 @@
           </button>
 
           <span id="keybindMsg"
-            style="font-size:0.8rem; color:var(--text-muted);">
+            style="font-size:0.8rem; color:var(--text-muted);"
+            role="status">
           </span>
         </div>
 
@@ -882,7 +871,7 @@
         <form id="updatePassForm">
 
           <div class="field">
-            <label>New Password</label>
+            <label for="newPassInput">New Password</label>
             <input
               type="password"
               id="newPassInput"
@@ -893,8 +882,8 @@
             />
           </div>
 
-          <div class="msg error" id="passError"></div>
-          <div class="msg success" id="passSuccess"></div>
+          <div class="msg error" id="passError" role="alert"></div>
+          <div class="msg success" id="passSuccess" role="status"></div>
 
           <button type="submit" class="btn">
             Update Password
@@ -913,7 +902,7 @@
         <div class="grid-2">
 
           <div class="field">
-            <label>Default Measurement Units</label>
+            <label for="prefUnits">Default Measurement Units</label>
 
             <select id="prefUnits">
               <option value="mm">Millimeters (mm)</option>
@@ -923,7 +912,7 @@
           </div>
 
           <div class="field">
-            <label>Default Part Lock Behavior</label>
+            <label for="prefLock">Default Part Lock Behavior</label>
 
             <select id="prefLock">
               <option value="on">Part Lock ON (Recommended)</option>
@@ -949,7 +938,8 @@
           </button>
 
           <span id="prefsStatus"
-            style="font-size:0.8rem; color:var(--text-muted);">
+            style="font-size:0.8rem; color:var(--text-muted);"
+            role="status">
           </span>
 
         </div>
@@ -979,82 +969,192 @@
 
   </main>
 
-  <!-- MAIN ACCOUNT SCRIPT -->
   <script type="module">
 
     import {
       supabase,
       getSessionUser,
-      getLoggedInUserEmail,
-      getLoggedInUserName,
       updateAccountUI
     } from './auth.js';
 
     // ==========================================
-    // MODEL CATALOG
+    // GENERAL HELPERS
     // ==========================================
 
-    const modelCatalog = [
-      { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
-      { name: "Rolls-Royce RB211", category: "Aviation", file: "rolls-royce-rb211" },
-      { name: "BMW S14 Engine", category: "Engineering", file: "bmw-s14" },
-      { name: "Space Shuttle", category: "Aerospace", file: "space-shuttle" },
-      { name: "1955 Mercedes 300SL", category: "Automotive", file: "mercedes-300sl" }
-    ];
+    const $ = (id) => document.getElementById(id);
+
+    function safeGet(key, fallback = null) {
+      try {
+        return localStorage.getItem(key) ?? fallback;
+      } catch (error) {
+        console.warn(`Could not read ${key}:`, error);
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (error) {
+        console.error(`Could not save ${key}:`, error);
+        return false;
+      }
+    }
+
+    function safeRemove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (error) {
+        console.error(`Could not remove ${key}:`, error);
+      }
+    }
+
+    function getAccent() {
+      return safeGet('mm_global_theme', '#e10600');
+    }
+
+    function applyTheme(theme = getAccent()) {
+      document.documentElement.style.setProperty('--accent', theme);
+    }
+
+    function normalizeUser(result) {
+      if (!result) return null;
+
+      // Raw Supabase user.
+      if (result.email || result.id && result.user_metadata) {
+        return result;
+      }
+
+      // Supabase session.
+      if (result.user) {
+        return result.user;
+      }
+
+      // Wrapped helper responses.
+      if (result.data?.user) {
+        return result.data.user;
+      }
+
+      if (result.data?.session?.user) {
+        return result.data.session.user;
+      }
+
+      if (result.session?.user) {
+        return result.session.user;
+      }
+
+      return null;
+    }
+
+    function getDisplayName(user) {
+      const metadata = user?.user_metadata || {};
+
+      return (
+        metadata.full_name ||
+        metadata.name ||
+        user?.email?.split('@')[0] ||
+        'ModelMotion User'
+      );
+    }
+
+    function getInitials(name) {
+      const parts = String(name || '')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      if (!parts.length) return 'U';
+
+      if (parts.length > 1) {
+        return (
+          parts[0][0] +
+          parts[parts.length - 1][0]
+        ).toUpperCase();
+      }
+
+      return parts[0].slice(0, 2).toUpperCase();
+    }
+
+    function setStatus(id, message, type = '') {
+      const element = $(id);
+      if (!element) return;
+
+      element.textContent = message;
+      element.className = type ? `msg ${type}` : 'msg';
+    }
 
     // ==========================================
-    // ELEMENT REFERENCES
+    // ACCOUNT ICON
     // ==========================================
 
-    const searchInput =
-      document.getElementById('headerSearchInput');
+    const accountButton = $('accountTriggerBtn');
 
-    const searchPopup =
-      document.getElementById('headerSearchPopup');
+    function updateAccountButton(user) {
+      if (!accountButton) return;
 
-    const loggedOutCard =
-      document.getElementById('loggedOutCard');
+      const normalizedUser = normalizeUser(user);
 
-    const loggedInDashboard =
-      document.getElementById('loggedInDashboard');
+      if (!normalizedUser) {
+        accountButton.classList.remove('active-account');
+        accountButton.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        `;
+        accountButton.setAttribute('aria-label', 'Account Settings');
+        accountButton.title = 'Account Settings';
+        return;
+      }
 
-    const tabs =
-      document.querySelectorAll('.tab');
+      const displayName = getDisplayName(normalizedUser);
+      const email = normalizedUser.email || '';
 
-    const authForm =
-      document.getElementById('authForm');
-
-    const nameGroup =
-      document.getElementById('nameGroup');
-
-    const authCardTitle =
-      document.getElementById('authCardTitle');
-
-    const submitBtn =
-      document.getElementById('submitBtn');
-
-    const authError =
-      document.getElementById('authError');
-
-    const authSuccess =
-      document.getElementById('authSuccess');
-
-    let mode = 'login';
-    let currentUser = null;
+      accountButton.classList.add('active-account');
+      accountButton.textContent = getInitials(displayName);
+      accountButton.setAttribute(
+        'aria-label',
+        `Account settings. Signed in as ${email || displayName}`
+      );
+      accountButton.title = `Signed in as ${email || displayName}`;
+    }
 
     // ==========================================
     // MODEL SEARCH
     // ==========================================
 
+    const searchInput = $('headerSearchInput');
+    const searchPopup = $('headerSearchPopup');
+
+    const modelCatalog = [
+      {
+        name: 'McLaren MP4/4',
+        category: 'Motorsport',
+        file: 'mclaren-mp4-4'
+      }
+    ];
+
+    function closeSearch() {
+      if (searchPopup) {
+        searchPopup.style.display = 'none';
+        searchPopup.replaceChildren();
+      }
+    }
+
     if (searchInput && searchPopup) {
 
-      searchInput.addEventListener('input', (e) => {
+      searchInput.addEventListener('input', () => {
 
-        const query = e.target.value.trim().toLowerCase();
+        const query = searchInput.value.trim().toLowerCase();
+
+        searchPopup.replaceChildren();
 
         if (!query) {
-          searchPopup.style.display = 'none';
-          searchPopup.innerHTML = '';
+          closeSearch();
           return;
         }
 
@@ -1063,64 +1163,166 @@
           model.category.toLowerCase().includes(query)
         );
 
-        if (filtered.length > 0) {
+        if (!filtered.length) {
+          const message = document.createElement('div');
 
-          searchPopup.innerHTML = filtered.map(model => `
-            <div class="search-result-item"
-              data-model="${model.file}">
+          message.style.cssText =
+            'padding:10px 14px;color:var(--text-muted);font-size:0.82rem;';
 
-              <span>
-                <strong>${model.name}</strong>
-                <small style="color:var(--text-muted); margin-left:4px;">
-                  (${model.category})
-                </small>
-              </span>
+          message.textContent =
+            'No matching available models. More models are coming soon.';
 
-              <span style="color:var(--accent); font-size:0.7rem; font-weight:700;">
-                &rarr;
-              </span>
-
-            </div>
-          `).join('');
-
-          searchPopup.querySelectorAll('.search-result-item')
-            .forEach(item => {
-
-              item.addEventListener('click', () => {
-                const model = item.dataset.model;
-
-                window.location.href =
-                  `viewer.html?model=${encodeURIComponent(model)}`;
-              });
-
-            });
-
+          searchPopup.appendChild(message);
           searchPopup.style.display = 'block';
-
-        } else {
-
-          searchPopup.innerHTML = `
-            <div style="padding:10px 14px; color:var(--text-muted); font-size:0.82rem;">
-              No matching models
-            </div>
-          `;
-
-          searchPopup.style.display = 'block';
+          return;
         }
+
+        filtered.forEach(model => {
+
+          const result = document.createElement('a');
+
+          result.className = 'search-result-item';
+          result.href =
+            `viewer.html?model=${encodeURIComponent(model.file)}`;
+
+          const details = document.createElement('span');
+
+          const name = document.createElement('strong');
+          name.textContent = model.name;
+
+          const category = document.createElement('small');
+          category.style.cssText =
+            'color:var(--text-muted);margin-left:4px;';
+
+          category.textContent = `(${model.category})`;
+
+          details.append(name, category);
+
+          const arrow = document.createElement('span');
+          arrow.style.cssText =
+            'color:var(--accent);font-size:0.7rem;font-weight:700;';
+
+          arrow.textContent = '→';
+
+          result.append(details, arrow);
+          searchPopup.appendChild(result);
+
+        });
+
+        searchPopup.style.display = 'block';
 
       });
 
-      document.addEventListener('click', (e) => {
-
+      document.addEventListener('click', event => {
         if (
-          !searchInput.contains(e.target) &&
-          !searchPopup.contains(e.target)
+          !searchInput.contains(event.target) &&
+          !searchPopup.contains(event.target)
         ) {
-          searchPopup.style.display = 'none';
+          closeSearch();
         }
-
       });
 
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeSearch();
+          searchInput.blur();
+        }
+      });
+
+    }
+
+    // ==========================================
+    // THEME SYNCHRONISATION
+    // ==========================================
+
+    applyTheme();
+
+    window.addEventListener('storage', event => {
+
+      if (event.key === 'mm_global_theme') {
+        applyTheme(event.newValue || '#e10600');
+      }
+
+      if (event.key === null) {
+        applyTheme();
+      }
+
+    });
+
+    // ==========================================
+    // PAGE ELEMENTS
+    // ==========================================
+
+    const loggedOutCard = $('loggedOutCard');
+    const loggedInDashboard = $('loggedInDashboard');
+
+    const tabs = document.querySelectorAll('.tab');
+    const authForm = $('authForm');
+    const nameGroup = $('nameGroup');
+    const authCardTitle = $('authCardTitle');
+    const submitBtn = $('submitBtn');
+
+    let mode = 'login';
+    let currentUser = null;
+    let authRequestInProgress = false;
+
+    // ==========================================
+    // DASHBOARD RENDERING
+    // ==========================================
+
+    function showLoggedOut() {
+
+      currentUser = null;
+
+      loggedOutCard.style.display = 'block';
+      loggedInDashboard.style.display = 'none';
+
+      updateAccountButton(null);
+
+      $('profileName').textContent = 'User Name';
+      $('profileEmail').textContent = 'user@example.com';
+      $('profileInitials').textContent = 'MM';
+
+    }
+
+    function showLoggedIn(user) {
+
+      const normalizedUser = normalizeUser(user);
+
+      if (!normalizedUser || !normalizedUser.email) {
+        showLoggedOut();
+        return;
+      }
+
+      currentUser = normalizedUser;
+
+      loggedOutCard.style.display = 'none';
+      loggedInDashboard.style.display = 'block';
+
+      const email = normalizedUser.email;
+
+      const metadataName = getDisplayName(normalizedUser);
+
+      const savedName =
+        safeGet(`mm_displayname_${email}`, metadataName) ||
+        metadataName;
+
+      $('profileName').textContent = savedName;
+      $('profileEmail').textContent = email;
+      $('profileInitials').textContent = getInitials(savedName);
+
+      $('customDisplayName').value = savedName;
+
+      const savedTheme = getAccent();
+
+      $('customTheme').value = savedTheme;
+      applyTheme(savedTheme);
+
+      loadKeybinds(email);
+      loadSavedLayouts(email);
+      loadPreferences(email);
+
+      updateAccountButton(normalizedUser);
     }
 
     // ==========================================
@@ -1129,44 +1331,37 @@
 
     tabs.forEach(tab => {
 
-      tab.addEventListener('click', (e) => {
+      tab.addEventListener('click', () => {
 
-        e.preventDefault();
-
-        tabs.forEach(t => t.classList.remove('active'));
+        tabs.forEach(item => item.classList.remove('active'));
 
         tab.classList.add('active');
 
         mode = tab.dataset.mode;
 
-        authError.textContent = '';
-        authSuccess.textContent = '';
+        setStatus('authError', '');
+        setStatus('authSuccess', '');
 
         if (mode === 'register') {
 
           nameGroup.style.display = 'block';
 
-          authCardTitle.textContent =
-            'Create your account';
+          authCardTitle.textContent = 'Create your account';
+          submitBtn.textContent = 'Create Account';
 
-          submitBtn.textContent =
-            'Create Account';
-
-          document.getElementById('passInput').autocomplete =
-            'new-password';
+          $('nameInput').required = true;
+          $('passInput').autocomplete = 'new-password';
 
         } else {
 
           nameGroup.style.display = 'none';
 
-          authCardTitle.textContent =
-            'Sign in to your account';
+          authCardTitle.textContent = 'Sign in to your account';
+          submitBtn.textContent = 'Sign In';
 
-          submitBtn.textContent =
-            'Sign In';
+          $('nameInput').required = false;
+          $('passInput').autocomplete = 'current-password';
 
-          document.getElementById('passInput').autocomplete =
-            'current-password';
         }
 
       });
@@ -1174,90 +1369,74 @@
     });
 
     // ==========================================
-    // INITIALIZE ACCOUNT DASHBOARD
+    // INITIALIZE ACCOUNT PAGE
     // ==========================================
 
     async function initAccountPage() {
 
       try {
 
-        const user = await getSessionUser();
-
-        currentUser = user;
-
-        await updateAccountUI(user);
+        const result = await getSessionUser();
+        const user = normalizeUser(result);
 
         if (!user) {
-
-          loggedOutCard.style.display = 'block';
-          loggedInDashboard.style.display = 'none';
-
-          return;
+          showLoggedOut();
+          return null;
         }
 
-        loggedOutCard.style.display = 'none';
-        loggedInDashboard.style.display = 'block';
+        showLoggedIn(user);
 
-        const email = user.email;
+        try {
+          await updateAccountUI(user);
+        } catch (error) {
+          console.warn('Account icon helper could not update:', error);
+        }
 
-        const metadataName =
-          user.user_metadata?.full_name ||
-          user.user_metadata?.name ||
-          email.split('@')[0];
-
-        const savedName =
-          localStorage.getItem(`mm_displayname_${email}`) ||
-          metadataName;
-
-        // Profile
-        document.getElementById('profileName').textContent =
-          savedName;
-
-        document.getElementById('profileEmail').textContent =
-          email;
-
-        document.getElementById('profileInitials').textContent =
-          savedName
-            .split(' ')
-            .filter(Boolean)
-            .map(part => part[0])
-            .join('')
-            .toUpperCase()
-            .slice(0, 2);
-
-        document.getElementById('customDisplayName').value =
-          savedName;
-
-        // Theme
-        const savedTheme =
-          localStorage.getItem('mm_global_theme') || '#e10600';
-
-        document.getElementById('customTheme').value =
-          savedTheme;
-
-        document.documentElement.style.setProperty(
-          '--accent',
-          savedTheme
-        );
-
-        // Load workspace settings
-        loadKeybinds(email);
-        loadSavedLayouts(email);
-        loadPreferences(email);
+        return user;
 
       } catch (error) {
 
         console.error('Account initialization error:', error);
 
-        loggedOutCard.style.display = 'block';
-        loggedInDashboard.style.display = 'none';
+        showLoggedOut();
 
-        authError.textContent =
-          'Unable to load your account. Please refresh the page.';
+        setStatus(
+          'authError',
+          'Unable to load your account. Please refresh the page.',
+          'error'
+        );
 
+        return null;
       }
 
     }
+
+    // ==========================================
+    // AUTH STATE LISTENER
+    // ==========================================
+
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((event, session) => {
+
+      const user = normalizeUser(session?.user);
+
+      currentUser = user;
+
+      if (user) {
+        showLoggedIn(user);
+      } else {
+        showLoggedOut();
+      }
+
+      // Keep the shared auth helper in sync.
+      Promise.resolve(updateAccountUI(user)).catch(error => {
+        console.warn('Could not update shared account UI:', error);
+      });
+
+      console.log('ModelMotion authentication event:', event);
+
+    });
 
     // ==========================================
     // INITIAL PAGE LOAD
@@ -1269,22 +1448,30 @@
     // AUTHENTICATION FORM
     // ==========================================
 
-    authForm.addEventListener('submit', async (e) => {
+    authForm.addEventListener('submit', async event => {
 
-      e.preventDefault();
+      event.preventDefault();
 
-      authError.textContent = '';
-      authSuccess.textContent = '';
+      if (authRequestInProgress) return;
 
-      const email =
-        document.getElementById('emailInput').value.trim();
+      setStatus('authError', '');
+      setStatus('authSuccess', '');
 
-      const password =
-        document.getElementById('passInput').value;
+      const email = $('emailInput').value.trim().toLowerCase();
+      const password = $('passInput').value;
+      const fullName = $('nameInput').value.trim();
 
-      const fullName =
-        document.getElementById('nameInput').value.trim();
+      if (!email || !password) {
+        setStatus('authError', 'Please enter your email and password.', 'error');
+        return;
+      }
 
+      if (mode === 'register' && !fullName) {
+        setStatus('authError', 'Please enter your name.', 'error');
+        return;
+      }
+
+      authRequestInProgress = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Please wait...';
 
@@ -1292,33 +1479,43 @@
 
         if (mode === 'register') {
 
-          const { data, error } =
-            await supabase.auth.signUp({
+          const { data, error } = await supabase.auth.signUp({
 
-              email,
-              password,
+            email,
+            password,
 
-              options: {
-                data: {
-                  full_name: fullName || email.split('@')[0]
-                }
-              }
+            options: {
+              data: {
+                full_name: fullName
+              },
 
-            });
+              // This must match a URL permitted in Supabase
+              // Authentication > URL Configuration.
+              emailRedirectTo: window.location.origin + '/account.html'
+
+            }
+
+          });
 
           if (error) throw error;
 
-          if (data.session) {
+          if (data.session && data.user) {
 
-            authSuccess.textContent =
-              'Account created successfully!';
+            setStatus(
+              'authSuccess',
+              'Account created successfully!',
+              'success'
+            );
 
-            await initAccountPage();
+            showLoggedIn(data.user);
 
           } else {
 
-            authSuccess.textContent =
-              'Account created! Please check your email to confirm your account before signing in.';
+            setStatus(
+              'authSuccess',
+              'Account created! Check your email and confirm your address before signing in.',
+              'success'
+            );
 
           }
 
@@ -1326,26 +1523,23 @@
 
           const { data, error } =
             await supabase.auth.signInWithPassword({
-
               email,
               password
-
             });
 
           if (error) throw error;
 
-          if (!data.session) {
-
-            throw new Error(
-              'Login succeeded but no active session was returned.'
-            );
-
+          if (!data.user) {
+            throw new Error('No user was returned after signing in.');
           }
 
-          authSuccess.textContent =
-            'Signed in successfully!';
+          setStatus(
+            'authSuccess',
+            'Signed in successfully!',
+            'success'
+          );
 
-          await initAccountPage();
+          showLoggedIn(data.user);
 
         }
 
@@ -1353,11 +1547,15 @@
 
         console.error('Authentication error:', error);
 
-        authError.textContent =
-          error.message || 'Authentication failed. Please try again.';
+        setStatus(
+          'authError',
+          error.message || 'Authentication failed. Please try again.',
+          'error'
+        );
 
       } finally {
 
+        authRequestInProgress = false;
         submitBtn.disabled = false;
 
         submitBtn.textContent =
@@ -1368,193 +1566,165 @@
     });
 
     // ==========================================
-    // AUTHENTICATION STATE CHANGES
-    // ==========================================
-
-    supabase.auth.onAuthStateChange((event, session) => {
-
-      // Update the account icon without requesting another session.
-      updateAccountUI(session?.user ?? null);
-
-      currentUser = session?.user ?? null;
-
-      console.log('ModelMotion authentication event:', event);
-
-    });
-
-    // ==========================================
     // LOGOUT
     // ==========================================
 
-    document.getElementById('logoutBtn')
-      .addEventListener('click', async (e) => {
+    $('logoutBtn').addEventListener('click', async event => {
 
-        e.preventDefault();
+      event.preventDefault();
 
-        const button = e.currentTarget;
+      const button = event.currentTarget;
 
-        button.disabled = true;
-        button.textContent = 'Signing out...';
+      button.disabled = true;
+      button.textContent = 'Signing out...';
 
-        try {
+      try {
 
-          const { error } = await supabase.auth.signOut();
+        const { error } = await supabase.auth.signOut();
 
-          if (error) throw error;
+        if (error) throw error;
 
-          currentUser = null;
+        currentUser = null;
+        showLoggedOut();
 
-          window.location.reload();
+        setStatus('authSuccess', 'You have signed out successfully.', 'success');
 
-        } catch (error) {
+      } catch (error) {
 
-          console.error('Logout error:', error);
+        console.error('Logout error:', error);
 
-          button.disabled = false;
-          button.textContent = 'Sign Out of Workspace';
+        button.disabled = false;
+        button.textContent = 'Sign Out of Workspace';
 
-          alert('Unable to sign out: ' + error.message);
+        alert('Unable to sign out: ' + error.message);
 
-        }
+      }
 
-      });
+    });
 
     // ==========================================
     // WORKSPACE CUSTOMIZATION
     // ==========================================
 
-    document.getElementById('customizationForm')
-      .addEventListener('submit', async (e) => {
+    $('customizationForm').addEventListener('submit', async event => {
 
-        e.preventDefault();
+      event.preventDefault();
 
-        if (!currentUser) return;
+      if (!currentUser) {
+        $('customStatus').textContent = 'Please sign in first.';
+        return;
+      }
 
-        const email = currentUser.email;
+      const email = currentUser.email;
 
-        const newName =
-          document.getElementById('customDisplayName')
-            .value.trim() || email.split('@')[0];
+      const newName =
+        $('customDisplayName').value.trim() ||
+        email.split('@')[0];
 
-        const newTheme =
-          document.getElementById('customTheme').value;
+      const newTheme = $('customTheme').value;
 
-        try {
+      const status = $('customStatus');
 
-          // Save display name locally
-          localStorage.setItem(
-            `mm_displayname_${email}`,
-            newName
-          );
+      status.textContent = 'Saving...';
 
-          // Update Supabase user metadata
-          const { error } = await supabase.auth.updateUser({
+      try {
 
-            data: {
-              full_name: newName
-            }
+        // Save the display name locally for this browser.
+        if (!safeSet(`mm_displayname_${email}`, newName)) {
+          throw new Error('Could not save the display name locally.');
+        }
 
-          });
+        // Save the display name to Supabase user metadata.
+        const { data, error } = await supabase.auth.updateUser({
 
-          if (error) throw error;
+          data: {
+            full_name: newName
+          }
 
-          // Save theme locally
-          localStorage.setItem(
-            'mm_global_theme',
-            newTheme
-          );
+        });
 
-          document.documentElement.style.setProperty(
-            '--accent',
-            newTheme
-          );
+        if (error) throw error;
 
-          document.getElementById('profileName').textContent =
-            newName;
+        if (data?.user) {
+          currentUser = data.user;
+        }
 
-          document.getElementById('profileInitials').textContent =
-            newName
-              .split(' ')
-              .filter(Boolean)
-              .map(part => part[0])
-              .join('')
-              .toUpperCase()
-              .slice(0, 2);
+        // Save the theme locally.
+        if (!safeSet('mm_global_theme', newTheme)) {
+          throw new Error('Could not save the theme locally.');
+        }
 
-          await updateAccountUI({
+        applyTheme(newTheme);
+
+        $('profileName').textContent = newName;
+        $('profileInitials').textContent = getInitials(newName);
+
+        if (currentUser) {
+          currentUser = {
             ...currentUser,
             user_metadata: {
               ...currentUser.user_metadata,
               full_name: newName
             }
-          });
+          };
 
-          const status =
-            document.getElementById('customStatus');
+          updateAccountButton(currentUser);
 
-          status.textContent =
-            'Customization saved successfully!';
-
-          setTimeout(() => {
-            status.textContent = '';
-          }, 2500);
-
-        } catch (error) {
-
-          console.error('Customization error:', error);
-
-          document.getElementById('customStatus').textContent =
-            'Error saving customization: ' + error.message;
-
+          try {
+            await updateAccountUI(currentUser);
+          } catch (error) {
+            console.warn('Could not refresh account icon:', error);
+          }
         }
 
-      });
+        status.textContent = 'Customization saved successfully!';
+
+      } catch (error) {
+
+        console.error('Customization error:', error);
+
+        status.textContent =
+          'Error saving customization: ' + error.message;
+
+      }
+
+    });
 
     // ==========================================
     // KEYBINDINGS
     // ==========================================
 
-    document.getElementById('saveKeybindsBtn')
-      .addEventListener('click', (e) => {
+    $('saveKeybindsBtn').addEventListener('click', event => {
 
-        e.preventDefault();
+      event.preventDefault();
 
-        if (!currentUser) return;
+      if (!currentUser) return;
 
-        const email = currentUser.email;
+      const email = currentUser.email;
+      const keybinds = {};
 
-        const keybinds = {};
+      document.querySelectorAll('#keybindForm input').forEach(input => {
 
-        document.querySelectorAll('#keybindForm input')
-          .forEach(input => {
-
-            keybinds[input.dataset.action] =
-              input.value.trim().toUpperCase() ||
-              input.defaultValue;
-
-          });
-
-        localStorage.setItem(
-          `mm_keybinds_${email}`,
-          JSON.stringify(keybinds)
-        );
-
-        const msg =
-          document.getElementById('keybindMsg');
-
-        msg.textContent =
-          'Keybindings saved successfully!';
-
-        setTimeout(() => {
-          msg.textContent = '';
-        }, 2500);
+        keybinds[input.dataset.action] =
+          input.value.trim().toUpperCase() ||
+          input.defaultValue;
 
       });
 
+      const saved = safeSet(
+        `mm_keybinds_${email}`,
+        JSON.stringify(keybinds)
+      );
+
+      $('keybindMsg').textContent = saved
+        ? 'Keybindings saved successfully!'
+        : 'Could not save keybindings.';
+
+    });
+
     function loadKeybinds(email) {
 
-      const savedBinds =
-        localStorage.getItem(`mm_keybinds_${email}`);
+      const savedBinds = safeGet(`mm_keybinds_${email}`);
 
       if (!savedBinds) return;
 
@@ -1567,8 +1737,8 @@
 
             const action = input.dataset.action;
 
-            if (parsed[action]) {
-              input.value = parsed[action];
+            if (typeof parsed[action] === 'string') {
+              input.value = parsed[action].slice(0, 1).toUpperCase();
             }
 
           });
@@ -1588,89 +1758,70 @@
     function loadPreferences(email) {
 
       const units =
-        localStorage.getItem(`mm_pref_units_${email}`) ||
-        localStorage.getItem('mm_pref_units') ||
+        safeGet(`mm_pref_units_${email}`) ||
+        safeGet('mm_pref_units') ||
         'mm';
 
       const lock =
-        localStorage.getItem(`mm_pref_lock_${email}`) ||
-        localStorage.getItem('mm_pref_lock') ||
+        safeGet(`mm_pref_lock_${email}`) ||
+        safeGet('mm_pref_lock') ||
         'on';
 
-      document.getElementById('prefUnits').value = units;
-      document.getElementById('prefLock').value = lock;
+      $('prefUnits').value = ['mm', 'in', 'm'].includes(units)
+        ? units
+        : 'mm';
+
+      $('prefLock').value = ['on', 'off'].includes(lock)
+        ? lock
+        : 'on';
 
     }
 
-    document.getElementById('savePrefsBtn')
-      .addEventListener('click', (e) => {
+    $('savePrefsBtn').addEventListener('click', event => {
 
-        e.preventDefault();
+      event.preventDefault();
 
-        if (!currentUser) return;
+      if (!currentUser) return;
 
-        const email = currentUser.email;
+      const email = currentUser.email;
 
-        const units =
-          document.getElementById('prefUnits').value;
+      const units = $('prefUnits').value;
+      const lock = $('prefLock').value;
 
-        const lock =
-          document.getElementById('prefLock').value;
+      const savedAccountSettings =
+        safeSet(`mm_pref_units_${email}`, units) &&
+        safeSet(`mm_pref_lock_${email}`, lock);
 
-        localStorage.setItem(
-          `mm_pref_units_${email}`,
-          units
-        );
+      // Keep legacy keys for compatibility with existing pages.
+      safeSet('mm_pref_units', units);
+      safeSet('mm_pref_lock', lock);
 
-        localStorage.setItem(
-          `mm_pref_lock_${email}`,
-          lock
-        );
+      $('prefsStatus').textContent = savedAccountSettings
+        ? 'Preferences saved!'
+        : 'Could not save preferences.';
 
-        // Keep legacy keys for compatibility with existing pages.
-        localStorage.setItem('mm_pref_units', units);
-        localStorage.setItem('mm_pref_lock', lock);
+    });
 
-        const status =
-          document.getElementById('prefsStatus');
+    $('resetDefaultsBtn').addEventListener('click', event => {
 
-        status.textContent = 'Preferences saved!';
+      event.preventDefault();
 
-        setTimeout(() => {
-          status.textContent = '';
-        }, 2500);
+      if (!currentUser) return;
 
-      });
+      const email = currentUser.email;
 
-    document.getElementById('resetDefaultsBtn')
-      .addEventListener('click', (e) => {
+      safeRemove(`mm_pref_units_${email}`);
+      safeRemove(`mm_pref_lock_${email}`);
 
-        e.preventDefault();
+      $('prefUnits').value = 'mm';
+      $('prefLock').value = 'on';
 
-        if (!currentUser) return;
+      safeSet('mm_pref_units', 'mm');
+      safeSet('mm_pref_lock', 'on');
 
-        const email = currentUser.email;
+      $('prefsStatus').textContent = 'Preferences reset to default.';
 
-        localStorage.removeItem(`mm_pref_units_${email}`);
-        localStorage.removeItem(`mm_pref_lock_${email}`);
-
-        document.getElementById('prefUnits').value = 'mm';
-        document.getElementById('prefLock').value = 'on';
-
-        localStorage.setItem('mm_pref_units', 'mm');
-        localStorage.setItem('mm_pref_lock', 'on');
-
-        const status =
-          document.getElementById('prefsStatus');
-
-        status.textContent =
-          'Preferences reset to default.';
-
-        setTimeout(() => {
-          status.textContent = '';
-        }, 2500);
-
-      });
+    });
 
     // ==========================================
     // SAVED LAYOUTS
@@ -1678,50 +1829,46 @@
 
     function loadSavedLayouts(email) {
 
-      const container =
-        document.getElementById('savedLayoutsContainer');
+      const container = $('savedLayoutsContainer');
 
-      container.innerHTML = '';
+      container.replaceChildren();
 
       let count = 0;
 
-      for (let i = 0; i < localStorage.length; i++) {
+      try {
 
-        const key = localStorage.key(i);
+        for (let i = 0; i < localStorage.length; i++) {
 
-        if (key && key.startsWith(`mm_layout_${email}_`)) {
+          const key = localStorage.key(i);
+
+          if (!key || !key.startsWith(`mm_layout_${email}_`)) {
+            continue;
+          }
 
           count++;
 
-          const parts =
-            key.replace(`mm_layout_${email}_`, '').split('_');
+          const suffix = key.replace(`mm_layout_${email}_`, '');
+          const parts = suffix.split('_');
 
           const modelSlug = parts[0] || 'mp4-4';
-
-          const label =
-            parts.slice(1).join(' ') || 'Saved Layout';
+          const label = parts.slice(1).join(' ') || 'Saved Layout';
 
           const row = document.createElement('div');
-
           row.className = 'layout-row';
 
           const info = document.createElement('div');
 
           const strong = document.createElement('strong');
-
           strong.textContent = modelSlug.toUpperCase();
 
           const labelElement = document.createElement('span');
-
           labelElement.style.color = 'var(--text-muted)';
           labelElement.style.marginLeft = '8px';
           labelElement.textContent = label;
 
-          info.appendChild(strong);
-          info.appendChild(labelElement);
+          info.append(strong, labelElement);
 
           const actions = document.createElement('div');
-
           actions.style.display = 'flex';
           actions.style.gap = '8px';
 
@@ -1745,31 +1892,35 @@
 
           deleteBtn.addEventListener('click', () => {
 
-            localStorage.removeItem(key);
-
+            safeRemove(key);
             loadSavedLayouts(email);
 
           });
 
-          actions.appendChild(launch);
-          actions.appendChild(deleteBtn);
-
-          row.appendChild(info);
-          row.appendChild(actions);
+          actions.append(launch, deleteBtn);
+          row.append(info, actions);
 
           container.appendChild(row);
 
         }
 
+      } catch (error) {
+
+        console.error('Saved layouts loading error:', error);
+
       }
 
       if (count === 0) {
 
-        container.innerHTML = `
-          <p style="color:var(--text-muted); font-size:0.88rem;">
-            No custom layout configurations saved yet.
-          </p>
-        `;
+        const message = document.createElement('p');
+
+        message.style.cssText =
+          'color:var(--text-muted);font-size:0.88rem;';
+
+        message.textContent =
+          'No custom layout configurations saved yet.';
+
+        container.appendChild(message);
 
       }
 
@@ -1779,49 +1930,80 @@
     // PASSWORD UPDATE
     // ==========================================
 
-    document.getElementById('updatePassForm')
-      .addEventListener('submit', async (e) => {
+    $('updatePassForm').addEventListener('submit', async event => {
 
-        e.preventDefault();
+      event.preventDefault();
 
-        const newPassword =
-          document.getElementById('newPassInput').value;
+      if (!currentUser) {
+        setStatus('passError', 'Please sign in first.', 'error');
+        return;
+      }
 
-        const passError =
-          document.getElementById('passError');
+      const newPassword = $('newPassInput').value;
 
-        const passSuccess =
-          document.getElementById('passSuccess');
+      setStatus('passError', '');
+      setStatus('passSuccess', '');
 
-        passError.textContent = '';
-        passSuccess.textContent = '';
+      if (newPassword.length < 6) {
+        setStatus(
+          'passError',
+          'Your password must contain at least 6 characters.',
+          'error'
+        );
+        return;
+      }
 
-        try {
+      const button = event.submitter;
 
-          const { error } =
-            await supabase.auth.updateUser({
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Updating...';
+      }
 
-              password: newPassword
+      try {
 
-            });
+        const { error } = await supabase.auth.updateUser({
+          password: newPassword
+        });
 
-          if (error) throw error;
+        if (error) throw error;
 
-          passSuccess.textContent =
-            'Password updated successfully.';
+        setStatus(
+          'passSuccess',
+          'Password updated successfully.',
+          'success'
+        );
 
-          document.getElementById('newPassInput').value = '';
+        $('newPassInput').value = '';
 
-        } catch (error) {
+      } catch (error) {
 
-          console.error('Password update error:', error);
+        console.error('Password update error:', error);
 
-          passError.textContent =
-            error.message || 'Unable to update password.';
+        setStatus(
+          'passError',
+          error.message || 'Unable to update password.',
+          'error'
+        );
 
+      } finally {
+
+        if (button) {
+          button.disabled = false;
+          button.textContent = 'Update Password';
         }
 
-      });
+      }
+
+    });
+
+    // ==========================================
+    // CLEANUP
+    // ==========================================
+
+    window.addEventListener('pagehide', () => {
+      subscription?.unsubscribe();
+    });
 
   </script>
 
