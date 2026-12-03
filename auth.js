@@ -8,26 +8,11 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 export async function getSessionUser() {
   try {
     const { data: { session }, error } = await supabase.auth.getSession();
-    if (error) {
-      console.error('Error fetching session:', error.message);
-      return null;
-    }
+    if (error) return null;
     return session?.user || null;
   } catch (err) {
-    console.error('Session fetch failed:', err);
     return null;
   }
-}
-
-export async function getLoggedInUserEmail() {
-  const user = await getSessionUser();
-  return user?.email || null;
-}
-
-export async function getLoggedInUserName() {
-  const user = await getSessionUser();
-  if (!user) return null;
-  return user.user_metadata?.full_name || user.user_metadata?.name || null;
 }
 
 export async function updateAccountUI() {
@@ -37,7 +22,7 @@ export async function updateAccountUI() {
   const user = await getSessionUser();
 
   if (user) {
-    const displayName = user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0];
+    const displayName = user.user_metadata?.full_name || user.email.split('@')[0];
     const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
     const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e10600';
 
@@ -72,11 +57,3 @@ if (document.readyState === 'loading') {
 } else {
   updateAccountUI();
 }
-
-window.mmAuth = {
-  supabase,
-  getSessionUser,
-  getLoggedInUserEmail,
-  getLoggedInUserName,
-  updateAccountUI
-};
