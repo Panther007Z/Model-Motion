@@ -1057,35 +1057,37 @@
     const searchInput = document.getElementById('headerSearchInput');
     const searchPopup = document.getElementById('headerSearchPopup');
 
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.trim().toLowerCase();
-      if (!query) {
-        searchPopup.style.display = 'none';
-        searchPopup.innerHTML = '';
-        return;
-      }
-      const filtered = modelCatalog.filter(m => 
-        m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query)
-      );
-      if (filtered.length > 0) {
-        searchPopup.innerHTML = filtered.map(m => `
-          <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
-            <span><strong>${m.name}</strong> <small style="color:var(--text-muted); margin-left:4px;">(${m.category})</small></span>
-            <span style="color:var(--accent); font-size:0.7rem; font-weight:700;">&rarr;</span>
-          </div>
-        `).join('');
-        searchPopup.style.display = 'block';
-      } else {
-        searchPopup.innerHTML = `<div style="padding:10px 14px; color:var(--text-muted); font-size:0.82rem;">No matching models</div>`;
-        searchPopup.style.display = 'block';
-      }
-    });
+    if (searchInput && searchPopup) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        if (!query) {
+          searchPopup.style.display = 'none';
+          searchPopup.innerHTML = '';
+          return;
+        }
+        const filtered = modelCatalog.filter(m => 
+          m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query)
+        );
+        if (filtered.length > 0) {
+          searchPopup.innerHTML = filtered.map(m => `
+            <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
+              <span><strong>${m.name}</strong> <small style="color:var(--text-muted); margin-left:4px;">(${m.category})</small></span>
+              <span style="color:var(--accent); font-size:0.7rem; font-weight:700;">&rarr;</span>
+            </div>
+          `).join('');
+          searchPopup.style.display = 'block';
+        } else {
+          searchPopup.innerHTML = `<div style="padding:10px 14px; color:var(--text-muted); font-size:0.82rem;">No matching models</div>`;
+          searchPopup.style.display = 'block';
+        }
+      });
 
-    document.addEventListener('click', (e) => {
-      if (!searchInput.contains(e.target) && !searchPopup.contains(e.target)) {
-        searchPopup.style.display = 'none';
-      }
-    });
+      document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !searchPopup.contains(e.target)) {
+          searchPopup.style.display = 'none';
+        }
+      });
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       const slides = document.querySelectorAll('.hero-slide');
@@ -1111,7 +1113,8 @@
 
         currentSlide.classList.remove('active-slide');
         tracks[currentIndex].classList.remove('active');
-        tracks[currentIndex].querySelector('.indicator-fill').style.width = '0%';
+        const oldFill = tracks[currentIndex].querySelector('.indicator-fill');
+        if (oldFill) oldFill.style.width = '0%';
 
         if (direction === 'next') {
           currentSlide.className = 'hero-slide previous-slide';
@@ -1121,12 +1124,14 @@
           nextSlide.className = 'hero-slide active-slide';
         }
 
-        eyebrow.textContent = nextSlide.dataset.eyebrow;
-        title.innerHTML = nextSlide.dataset.title;
-        sub.textContent = nextSlide.dataset.sub;
-        desc.textContent = nextSlide.dataset.desc;
-        actionBtn.innerHTML = nextSlide.dataset.btnText;
-        actionBtn.setAttribute('href', nextSlide.dataset.btnLink);
+        if (eyebrow) eyebrow.textContent = nextSlide.dataset.eyebrow;
+        if (title) title.innerHTML = nextSlide.dataset.title;
+        if (sub) sub.textContent = nextSlide.dataset.sub;
+        if (desc) desc.textContent = nextSlide.dataset.desc;
+        if (actionBtn) {
+          actionBtn.innerHTML = nextSlide.dataset.btnText;
+          actionBtn.setAttribute('href', nextSlide.dataset.btnLink);
+        }
 
         tracks[newIndex].classList.add('active');
         currentIndex = newIndex;
