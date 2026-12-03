@@ -30,7 +30,6 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Top Navigation */
     header {
       position: sticky;
       top: 0;
@@ -95,30 +94,6 @@
       align-items: center;
       gap: 12px;
     }
-    .search-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 8px 16px;
-      width: 220px;
-      transition: border-color 0.2s;
-    }
-    .search-pill:focus-within { border-color: rgba(225, 6, 0, 0.55); }
-    .search-pill svg { width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0; }
-    .search-pill input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.84rem;
-      width: 100%;
-    }
-    .search-pill input::placeholder { color: #6b7280; }
-
     .icon-circle-btn {
       width: 38px;
       height: 38px;
@@ -129,166 +104,146 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
       text-decoration: none;
     }
 
-    /* Main Content */
     main {
-      max-width: 960px;
+      max-width: 600px;
       margin: 0 auto;
-      padding: 40px 36px 80px;
+      padding: 50px 24px 80px;
     }
-    .page-header {
-      margin-bottom: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .page-header h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      font-style: italic;
-      margin-bottom: 4px;
-    }
-    .page-header p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
     }
     .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
     }
-    .card-header h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
+    .card-header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .card-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
-    .profile-row {
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab.active {
+      background: #1c202b;
+      color: #fff;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: #08090d;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .field input:focus { border-color: var(--accent); }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--accent-hover); }
+
+    .auth-error {
+      color: #ff4d4d;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+    .auth-success {
+      color: #4ade80;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+
+    .profile-view {
+      display: none;
+    }
+    .profile-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
     }
-    .profile-info {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .avatar-circle {
-      width: 52px;
-      height: 52px;
+    .avatar-lg {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: var(--accent);
       color: #fff;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       display: grid;
       place-items: center;
     }
-    .profile-meta h3 { font-size: 1.1rem; font-weight: 700; }
-    .profile-meta span { font-size: 0.85rem; color: var(--text-muted); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+    .btn-outline {
+      width: 100%;
+      padding: 11px;
+      border-radius: 99px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--text-main);
       font-weight: 600;
       cursor: pointer;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-      transition: background 0.2s, border-color 0.2s;
+      transition: border-color 0.2s, color 0.2s;
     }
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: var(--border-hover);
-    }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-
-    /* Keybinds Grid */
-    .keybind-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .keybind-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-    .key-btn {
-      min-width: 44px;
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text-main);
-      font-family: monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-    .key-btn.listening {
-      border-color: var(--accent);
-      background: rgba(225, 6, 0, 0.2);
-      color: #fff;
-    }
-
-    /* Saved Layouts */
-    .layout-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .layout-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-    .layout-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .btn-outline:hover { border-color: var(--accent); color: #fff; }
 
     @media (max-width: 768px) {
-      .keybind-grid { grid-template-columns: 1fr; }
       .nav-links, .search-pill { display: none; }
     }
   </style>
@@ -298,7 +253,7 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
           <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
           <path d="M50 4L88 24L75 31L50 18V4Z" fill="#E10600"/>
@@ -318,12 +273,7 @@
       </nav>
 
       <div class="nav-actions">
-        <form action="library.html" method="GET" class="search-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" name="q" placeholder="Search models..." aria-label="Search models" />
-        </form>
-
-        <a href="account.html" class="icon-circle-btn" aria-label="Account Settings" title="Account Settings">
+        <a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
@@ -334,199 +284,148 @@
   </header>
 
   <main>
-    <div class="page-header">
-      <div>
-        <h1>Account Settings</h1>
-        <p>Manage your workspace profile, custom viewer keybinds, and saved assembly layouts.</p>
-      </div>
-      <a href="viewer.html" class="btn btn-primary">Back to Viewer &rarr;</a>
-    </div>
-
-    <!-- Profile Card -->
     <div class="card">
-      <div class="card-header">
-        <h2>Workspace Profile</h2>
+      <!-- Logged Out View (Sign In / Register) -->
+      <div id="loggedOutView">
+        <div class="card-header">
+          <h1 id="modalTitle">Sign in to your account</h1>
+          <p>Access your models, keybinds, and saved layouts from any device.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-mode="login">Sign In</button>
+          <button class="tab" data-mode="register">Create Account</button>
+        </div>
+
+        <form id="authForm">
+          <div class="field" id="nameGroup" style="display:none;">
+            <label>Full Name</label>
+            <input type="text" id="nameInput" placeholder="Ayrton Senna" />
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="emailInput" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="passInput" required minlength="6" placeholder="••••••••" />
+          </div>
+          <div class="auth-error" id="authError"></div>
+          <div class="auth-success" id="authSuccess"></div>
+          <button type="submit" class="btn-submit" id="submitBtn">Sign In</button>
+        </form>
       </div>
-      <div class="profile-row" id="profileSection">
-        <div class="profile-info">
-          <div class="avatar-circle" id="userInitials">G</div>
-          <div class="profile-meta">
-            <h3 id="userName">Guest User</h3>
-            <span id="userEmail">Not signed in · Local workspace mode</span>
+
+      <!-- Logged In View (Profile) -->
+      <div id="loggedInView" class="profile-view">
+        <div class="profile-header">
+          <div class="avatar-lg" id="profileInitials">MM</div>
+          <div>
+            <h2 style="font-size:1.2rem; margin-bottom:2px;" id="profileEmail">user@example.com</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Supabase Cloud Workspace · Active Session</p>
           </div>
         </div>
-        <div id="authActionArea">
-          <button class="btn" id="signOutBtn" style="display:none;">Sign Out</button>
+        <div style="background:#08090d; border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:16px; margin-bottom:20px; font-size:0.88rem;">
+          <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Cross-Device Sync</div>
+          <div>Your account is securely authenticated. You can now log in on any device to access your ModelMotion workspace.</div>
         </div>
-      </div>
-    </div>
-
-    <!-- Keybinds Card -->
-    <div class="card">
-      <div class="card-header">
-        <h2>3D Viewer Keybinds</h2>
-        <button class="btn" id="resetKeybindsBtn">Reset Defaults</button>
-      </div>
-      <div class="keybind-grid" id="keybindGrid"></div>
-    </div>
-
-    <!-- Saved Layouts Card -->
-    <div class="card">
-      <div class="card-header">
-        <h2>Saved Assembly Layouts</h2>
-      </div>
-      <div class="layout-list" id="savedLayoutsList">
-        <p style="color:var(--text-muted); font-size:0.88rem;">No saved layouts found.</p>
+        <button type="button" class="btn-outline" id="logoutBtn">Sign Out</button>
       </div>
     </div>
   </main>
 
-  <script src="auth.js"></script>
-  <script>
-    const DEFAULT_KEYBINDS = {
-      isolate: 'h',
-      fit: 'f',
-      toggle_lock: 'l',
-      reassemble: 'r',
-      measure: 'm',
-      mode_exterior: '1',
-      mode_xray: '2',
-      mode_framework: '3',
-      view_front: 'f',
-      view_side: 's',
-      view_top: 't',
-      view_iso: 'i',
-      toggle_glass: 'g'
-    };
+  <script type="module">
+    import { supabase, getSessionUser } from './auth.js';
 
-    const KEYBIND_LABELS = {
-      isolate: 'Isolate Selected Part',
-      fit: 'Fit Model to View',
-      toggle_lock: 'Toggle Part Lock',
-      reassemble: 'Reassemble Model',
-      measure: 'Point-to-Point Measure',
-      mode_exterior: 'Display: Exterior',
-      mode_xray: 'Display: X-Ray',
-      mode_framework: 'Display: Framework',
-      view_front: 'Camera: Front',
-      view_side: 'Camera: Side',
-      view_top: 'Camera: Top',
-      view_iso: 'Camera: Isometric',
-      toggle_glass: 'Toggle Clear Windscreen'
-    };
+    const loggedOutView = document.getElementById('loggedOutView');
+    const loggedInView = document.getElementById('loggedInView');
+    const tabs = document.querySelectorAll('.tab');
+    const authForm = document.getElementById('authForm');
+    const nameGroup = document.getElementById('nameGroup');
+    const modalTitle = document.getElementById('modalTitle');
+    const submitBtn = document.getElementById('submitBtn');
+    const authError = document.getElementById('authError');
+    const authSuccess = document.getElementById('authSuccess');
+    let mode = 'login';
 
-    const email = localStorage.getItem('mm_session_v1');
-    const storageKey = email ? `mm_keybinds_${email}` : 'mm_keybinds_guest';
-
-    function getKeybinds() {
-      try {
-        const saved = localStorage.getItem(storageKey);
-        return saved ? { ...DEFAULT_KEYBINDS, ...JSON.parse(saved) } : { ...DEFAULT_KEYBINDS };
-      } catch (e) {
-        return { ...DEFAULT_KEYBINDS };
-      }
-    }
-
-    function saveKeybinds(binds) {
-      localStorage.setItem(storageKey, JSON.stringify(binds));
-    }
-
-    let currentKeybinds = getKeybinds();
-    let listeningAction = null;
-
-    function renderProfile() {
-      if (!email) return;
-      const namePart = email.split('@')[0];
-      document.getElementById('userName').textContent = namePart;
-      document.getElementById('userEmail').textContent = email;
-      document.getElementById('userInitials').textContent = namePart.slice(0, 2).toUpperCase();
-      const signOutBtn = document.getElementById('signOutBtn');
-      signOutBtn.style.display = 'inline-flex';
-      signOutBtn.onclick = () => {
-        localStorage.removeItem('mm_session_v1');
-        window.location.href = 'index.html';
-      };
-    }
-
-    function renderKeybinds() {
-      const grid = document.getElementById('keybindGrid');
-      grid.innerHTML = '';
-      for (const [action, label] of Object.entries(KEYBIND_LABELS)) {
-        const item = document.createElement('div');
-        item.className = 'keybind-item';
-        const btn = document.createElement('button');
-        btn.className = 'key-btn' + (listeningAction === action ? ' listening' : '');
-        btn.textContent = listeningAction === action ? 'Press key...' : currentKeybinds[action];
-        btn.onclick = () => {
-          listeningAction = action;
-          renderKeybinds();
-        };
-        item.innerHTML = `<span>${label}</span>`;
-        item.appendChild(btn);
-        grid.appendChild(item);
-      }
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (!listeningAction) return;
-      e.preventDefault();
-      if (e.key !== 'Escape') {
-        currentKeybinds[listeningAction] = e.key.toLowerCase();
-        saveKeybinds(currentKeybinds);
-      }
-      listeningAction = null;
-      renderKeybinds();
+    // Tab switching
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        mode = tab.dataset.mode;
+        authError.textContent = '';
+        authSuccess.textContent = '';
+        if (mode === 'register') {
+          nameGroup.style.display = 'block';
+          modalTitle.textContent = 'Create your account';
+          submitBtn.textContent = 'Create Account';
+        } else {
+          nameGroup.style.display = 'none';
+          modalTitle.textContent = 'Sign in to your account';
+          submitBtn.textContent = 'Sign In';
+        }
+      });
     });
 
-    document.getElementById('resetKeybindsBtn').onclick = () => {
-      currentKeybinds = { ...DEFAULT_KEYBINDS };
-      saveKeybinds(currentKeybinds);
-      listeningAction = null;
-      renderKeybinds();
-    };
-
-    function renderLayouts() {
-      const list = document.getElementById('savedLayoutsList');
-      list.innerHTML = '';
-      const prefix = email ? `mm_layout_${email}_` : 'mm_layout_';
-      let count = 0;
-
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith(prefix)) {
-          count++;
-          const parts = key.replace(prefix, '').split('_');
-          const modelSlug = parts[0] || 'mp4-4';
-          const label = parts.slice(1).join(' ') || 'Saved Layout';
-
-          const row = document.createElement('div');
-          row.className = 'layout-row';
-          row.innerHTML = `
-            <div>
-              <strong>${modelSlug.toUpperCase()}</strong>
-              <span style="color:var(--text-muted); margin-left:8px;">${label}</span>
-            </div>
-            <div class="layout-actions">
-              <a href="viewer.html?model=${encodeURIComponent(modelSlug)}" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem;">Open</a>
-              <button class="btn delete-layout-btn" style="padding:6px 12px; font-size:0.8rem;">Delete</button>
-            </div>
-          `;
-          row.querySelector('.delete-layout-btn').onclick = () => {
-            localStorage.removeItem(key);
-            renderLayouts();
-          };
-          list.appendChild(row);
-        }
-      }
-
-      if (count === 0) {
-        list.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">No saved layouts found for your account.</p>';
+    // Check existing session on load
+    async function checkSession() {
+      const user = await getSessionUser();
+      if (user) {
+        loggedOutView.style.display = 'none';
+        loggedInView.style.display = 'block';
+        const email = user.email;
+        const name = user.user_metadata?.full_name || email.split('@')[0];
+        document.getElementById('profileEmail').textContent = email;
+        document.getElementById('profileInitials').textContent = name.slice(0, 2).toUpperCase();
+      } else {
+        loggedOutView.style.display = 'block';
+        loggedInView.style.display = 'none';
       }
     }
 
-    renderProfile();
-    renderKeybinds();
-    renderLayouts();
+    checkSession();
+
+    // Form submission
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.textContent = '';
+      authSuccess.textContent = '';
+      
+      const email = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('passInput').value;
+      const fullName = document.getElementById('nameInput').value.trim();
+
+      if (mode === 'register') {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: fullName || email.split('@')[0] } }
+        });
+        if (error) {
+          authError.textContent = error.message;
+        } else {
+          authSuccess.textContent = 'Account created successfully! You are now signed in.';
+          setTimeout(() => window.location.href = 'viewer.html', 1200);
+        }
+      } else {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+        if (error) {
+          authError.textContent = error.message;
+        } else {
+          window.location.href = 'viewer.html';
+        }
+      }
+    });
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.reload();
+    });
   </script>
 </body>
 </html>
