@@ -3,7 +3,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = 'https://kxkcvqisclswzfwanjlu.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_WMoevmyArYOmQBQSUnjT0Q_6I9qMIo_';
 
-// Initialize Supabase safely
 let supabaseInstance = null;
 try {
   supabaseInstance = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -16,11 +15,15 @@ export const supabase = supabaseInstance;
 export async function getSessionUser() {
   if (!supabase) return null;
   try {
-    const { data: { session }, error } = await supabase.auth.getSession();
-    if (error) {
-      console.warn('Session fetch warning:', error.message);
-      return null;
+    // getUser() actively validates the token and is more reliable post-login
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (!userError && user) {
+      return user;
     }
+
+    // Fallback to getSession() if getUser() misses
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) return null;
     return session?.user || null;
   } catch (err) {
     console.warn('Network error fetching session:', err);
@@ -36,7 +39,7 @@ export async function getLoggedInUserEmail() {
 export async function updateAccountUI() {
   try {
     const accountBtn = document.getElementById('accountTriggerBtn');
-    if (!accountBtn) return; // Safely exit if button isn't on this page
+    if (!accountBtn) return;
 
     const user = await getSessionUser();
 
