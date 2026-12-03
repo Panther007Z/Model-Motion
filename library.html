@@ -165,12 +165,13 @@
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
     }
+    /* Dynamic Theme-Synced Account Badge */
     .icon-circle-btn.active-account {
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      border: 1.5px solid var(--accent);
-      color: var(--accent);
-      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
-      font-weight: 700;
+      background: var(--accent);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
+      font-weight: 800;
       font-size: 0.75rem;
     }
 
@@ -245,7 +246,7 @@
     }
   </style>
   <script>
-    // Prevent theme flash on load
+    // Prevent theme flash on load & handle live theme sync
     (function() {
       const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
       document.documentElement.style.setProperty('--accent', savedTheme);
@@ -351,7 +352,7 @@
   </main>
 
   <script type="module">
-    import { getLoggedInUserEmail, getLoggedInUserName } from './auth.js';
+    import { getLoggedInUserEmail, getLoggedInUserName, getSessionUser } from './auth.js';
 
     // Live theme listener across tabs
     window.addEventListener('storage', (e) => {
@@ -363,15 +364,18 @@
     async function checkAccountButton() {
       const email = await getLoggedInUserEmail();
       const name = await getLoggedInUserName();
+      const user = await getSessionUser();
       const accountBtn = document.getElementById('accountTriggerBtn');
       if (!accountBtn) return;
 
-      if (email || name) {
-        const displayName = name || email.split('@')[0];
+      const userEmail = email || user?.email;
+      if (userEmail || name) {
+        const displayName = name || localStorage.getItem(`mm_displayname_${userEmail}`) || userEmail.split('@')[0];
         const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        
         accountBtn.classList.add('active-account');
         accountBtn.innerHTML = initials;
-        accountBtn.title = `Signed in as ${email || displayName}`;
+        accountBtn.title = `Signed in as ${userEmail || displayName}`;
       }
     }
     checkAccountButton();
@@ -387,40 +391,42 @@
     const searchInput = document.getElementById('headerSearchInput');
     const searchPopup = document.getElementById('headerSearchPopup');
 
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.trim().toLowerCase();
-      if (!query) {
-        searchPopup.style.display = 'none';
-        searchPopup.innerHTML = '';
-        return;
-      }
-      const filtered = modelCatalog.filter(m => 
-        m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query)
-      );
-      if (filtered.length > 0) {
-        searchPopup.innerHTML = filtered.map(m => `
-          <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
-            <span><strong>${m.name}</strong> <small style="color:var(--text-muted); margin-left:4px;">(${m.category})</small></span>
-            <span style="color:var(--accent); font-size:0.7rem; font-weight:700;">&rarr;</span>
-          </div>
-        `).join('');
-        searchPopup.style.display = 'block';
-      } else {
-        searchPopup.innerHTML = `<div style="padding:10px 14px; color:var(--text-muted); font-size:0.82rem;">No matching models</div>`;
-        searchPopup.style.display = 'block';
-      }
-    });
+    if (searchInput && searchPopup) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        if (!query) {
+          searchPopup.style.display = 'none';
+          searchPopup.innerHTML = '';
+          return;
+        }
+        const filtered = modelCatalog.filter(m => 
+          m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query)
+        );
+        if (filtered.length > 0) {
+          searchPopup.innerHTML = filtered.map(m => `
+            <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
+              <span><strong>${m.name}</strong> <small style="color:var(--text-muted); margin-left:4px;">(${m.category})</small></span>
+              <span style="color:var(--accent); font-size:0.7rem; font-weight:700;">&rarr;</span>
+            </div>
+          `).join('');
+          searchPopup.style.display = 'block';
+        } else {
+          searchPopup.innerHTML = `<div style="padding:10px 14px; color:var(--text-muted); font-size:0.82rem;">No matching models</div>`;
+          searchPopup.style.display = 'block';
+        }
+      });
 
-    document.addEventListener('click', (e) => {
-      if (!searchInput.contains(e.target) && !searchPopup.contains(e.target)) {
-        searchPopup.style.display = 'none';
-      }
-    });
+      document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !searchPopup.contains(e.target)) {
+          searchPopup.style.display = 'none';
+        }
+      });
+    }
 
     // Handle URL ?q= parameter filter on library page load
     const urlParams = new URLSearchParams(window.location.search);
     const qParam = urlParams.get('q');
-    if (qParam) {
+    if (qParam && searchInput) {
       searchInput.value = qParam;
       const lowerQ = qParam.toLowerCase();
       document.querySelectorAll('.library-grid .model-card').forEach(card => {
