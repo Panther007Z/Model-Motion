@@ -44,6 +44,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand svg path { transition: fill 0.2s; }
     .brand-wordmark { font-weight: 800; font-style: italic; font-size: 1.35rem; color: #fff; }
     .brand-wordmark span { color: var(--accent); transition: color 0.3s ease; }
 
@@ -82,8 +83,9 @@
     }
     .icon-circle-btn:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.08); transform: translateY(-1px); }
     .icon-circle-btn.active-account {
-      background: #12141c; border: 1.5px solid var(--accent); color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1.5px solid var(--accent); color: var(--accent);
       box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
+      font-weight: 700; font-size: 0.75rem;
     }
 
     main { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; }
@@ -181,12 +183,12 @@
     <div class="nav-container">
       <a href="index.html" class="brand">
         <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
+          <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
           <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
-          <path d="M50 4L88 24L75 31L50 18V4Z" fill="#E10600"/>
-          <path d="M50 32L63 25L75 31L50 44V32Z" fill="#B90500"/>
-          <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="#F4F5F7"/>
-          <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="#E10600"/>
+          <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--accent)"/>
+          <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb, var(--accent) 70%, black)"/>
+          <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
+          <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--accent)"/>
         </svg>
         <div class="brand-wordmark">Model<span>Motion</span></div>
       </a>
@@ -386,7 +388,7 @@
 
   <script type="module" src="./auth.js"></script>
   <script type="module">
-    import { supabase, getSessionUser } from './auth.js';
+    import { supabase, getSessionUser, getLoggedInUserEmail, getLoggedInUserName } from './auth.js';
 
     const modelCatalog = [
       { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
@@ -454,26 +456,34 @@
 
     async function initAccountPage() {
       const accountBtn = document.getElementById('accountTriggerBtn');
-      if (accountBtn) accountBtn.classList.add('active-account');
-
+      const email = await getLoggedInUserEmail();
+      const name = await getLoggedInUserName();
       const user = await getSessionUser();
-      if (user) {
+
+      if (user || email) {
         loggedOutCard.style.display = 'none';
         loggedInDashboard.style.display = 'block';
         
-        const email = user.email;
-        const savedName = localStorage.getItem(`mm_displayname_${email}`) || user.user_metadata?.full_name || email.split('@')[0];
+        const userEmail = email || user?.email || 'user@example.com';
+        const savedName = localStorage.getItem(`mm_displayname_${userEmail}`) || name || user?.user_metadata?.full_name || userEmail.split('@')[0];
         
         document.getElementById('profileName').textContent = savedName;
-        document.getElementById('profileEmail').textContent = email;
+        document.getElementById('profileEmail').textContent = userEmail;
         document.getElementById('profileInitials').textContent = savedName.slice(0, 2).toUpperCase();
         document.getElementById('customDisplayName').value = savedName;
 
         const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
         document.getElementById('customTheme').value = savedTheme;
 
-        loadKeybinds(email);
-        loadSavedLayouts(email);
+        if (accountBtn) {
+          const initials = savedName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+          accountBtn.classList.add('active-account');
+          accountBtn.innerHTML = initials;
+          accountBtn.title = `Signed in as ${userEmail}`;
+        }
+
+        loadKeybinds(userEmail);
+        loadSavedLayouts(userEmail);
         loadPreferences();
       } else {
         loggedOutCard.style.display = 'block';
@@ -486,18 +496,25 @@
     // Customization Form Handler (Updates Global Theme & Display Name)
     document.getElementById('customizationForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const email = await getLoggedInUserEmail();
       const user = await getSessionUser();
-      if (!user) return;
+      const userEmail = email || user?.email;
+      if (!userEmail) return;
 
-      const newName = document.getElementById('customDisplayName').value.trim() || user.email.split('@')[0];
+      const newName = document.getElementById('customDisplayName').value.trim() || userEmail.split('@')[0];
       const newTheme = document.getElementById('customTheme').value;
 
-      localStorage.setItem(`mm_displayname_${user.email}`, newName);
+      localStorage.setItem(`mm_displayname_${userEmail}`, newName);
       localStorage.setItem('mm_global_theme', newTheme);
 
       document.documentElement.style.setProperty('--accent', newTheme);
       document.getElementById('profileName').textContent = newName;
       document.getElementById('profileInitials').textContent = newName.slice(0, 2).toUpperCase();
+
+      const accountBtn = document.getElementById('accountTriggerBtn');
+      if (accountBtn) {
+        accountBtn.innerHTML = newName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+      }
 
       const status = document.getElementById('customStatus');
       status.textContent = 'Customization saved globally!';
@@ -507,15 +524,17 @@
     // Save Keybindings Handler
     document.getElementById('saveKeybindsBtn').onclick = async (e) => {
       e.preventDefault();
+      const email = await getLoggedInUserEmail();
       const user = await getSessionUser();
-      if (!user) return;
+      const userEmail = email || user?.email;
+      if (!userEmail) return;
 
       const keybinds = {};
       document.querySelectorAll('#keybindForm input').forEach(input => {
         keybinds[input.dataset.action] = input.value.trim().toUpperCase() || input.defaultValue;
       });
 
-      localStorage.setItem(`mm_keybinds_${user.email}`, JSON.stringify(keybinds));
+      localStorage.setItem(`mm_keybinds_${userEmail}`, JSON.stringify(keybinds));
       const msg = document.getElementById('keybindMsg');
       msg.textContent = 'All keybinds saved and synced to viewer!';
       setTimeout(() => msg.textContent = '', 2500);
