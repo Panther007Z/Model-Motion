@@ -164,9 +164,9 @@
       transform: translateY(-1px);
     }
     .icon-circle-btn.active-account {
-      background: #12141c;
-      border: 1.5px solid var(--accent);
-      color: var(--accent);
+      background: #12141c !important;
+      border: 1.5px solid var(--accent) !important;
+      color: var(--accent) !important;
       box-shadow: 0 0 12px rgba(225, 6, 0, 0.25);
     }
 
@@ -380,7 +380,7 @@
         </div>
         <div class="search-results-popup" id="headerSearchPopup"></div>
 
-        <!-- Account button with active-account class (grayish black fill + red outline) -->
+        <!-- Account button with locked active state styling -->
         <a href="account.html" class="icon-circle-btn active-account" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -587,6 +587,12 @@
     });
 
     async function initAccountPage() {
+      // Ensure the account icon retains active-account styling post-load
+      const accountBtn = document.getElementById('accountTriggerBtn');
+      if (accountBtn) {
+        accountBtn.classList.add('active-account');
+      }
+
       const user = await getSessionUser();
       if (user) {
         loggedOutCard.style.display = 'none';
