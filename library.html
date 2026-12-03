@@ -55,6 +55,7 @@
       gap: 12px;
       text-decoration: none;
     }
+    .brand svg path { transition: fill 0.2s; }
     .brand-wordmark {
       font-family: var(--font-sans);
       font-weight: 800;
@@ -107,7 +108,7 @@
       width: 220px;
       transition: border-color 0.2s;
     }
-    .search-pill:focus-within { border-color: rgba(225, 6, 0, 0.55); }
+    .search-pill:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
     .search-pill svg { width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0; }
     .search-pill input {
       background: transparent;
@@ -144,7 +145,7 @@
       align-items: center;
     }
     .search-result-item:last-child { border-bottom: none; }
-    .search-result-item:hover { background: rgba(225,6,0,0.12); color: var(--accent); }
+    .search-result-item:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
 
     .icon-circle-btn {
       width: 38px;
@@ -163,6 +164,14 @@
       border-color: rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
+    }
+    .icon-circle-btn.active-account {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
+      font-weight: 700;
+      font-size: 0.75rem;
     }
 
     main {
@@ -249,12 +258,12 @@
     <div class="nav-container">
       <a href="index.html" class="brand">
         <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M50 4L12 24L25 31L50 18V4Z" fill="#F4F5F7"/>
+          <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
           <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
-          <path d="M50 4L88 24L75 31L50 18V4Z" fill="#E10600"/>
-          <path d="M50 32L63 25L75 31L50 44V32Z" fill="#B90500"/>
-          <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="#F4F5F7"/>
-          <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="#E10600"/>
+          <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--accent)"/>
+          <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb, var(--accent) 70%, black)"/>
+          <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
+          <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--accent)"/>
         </svg>
         <div class="brand-wordmark">Model<span>Motion</span></div>
       </a>
@@ -341,13 +350,31 @@
     </div>
   </main>
 
-  <script>
+  <script type="module">
+    import { getLoggedInUserEmail, getLoggedInUserName } from './auth.js';
+
     // Live theme listener across tabs
     window.addEventListener('storage', (e) => {
       if (e.key === 'mm_global_theme' && e.newValue) {
         document.documentElement.style.setProperty('--accent', e.newValue);
       }
     });
+
+    async function checkAccountButton() {
+      const email = await getLoggedInUserEmail();
+      const name = await getLoggedInUserName();
+      const accountBtn = document.getElementById('accountTriggerBtn');
+      if (!accountBtn) return;
+
+      if (email || name) {
+        const displayName = name || email.split('@')[0];
+        const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        accountBtn.classList.add('active-account');
+        accountBtn.innerHTML = initials;
+        accountBtn.title = `Signed in as ${email || displayName}`;
+      }
+    }
+    checkAccountButton();
 
     const modelCatalog = [
       { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
@@ -407,6 +434,5 @@
       });
     }
   </script>
-  <script type="module" src="./auth.js"></script>
 </body>
 </html>
