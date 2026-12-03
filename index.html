@@ -1026,7 +1026,7 @@
   </main>
 
   <script type="module">
-    import { getLoggedInUserEmail, getLoggedInUserName } from './auth.js';
+    import { getLoggedInUserEmail, getLoggedInUserName, getSessionUser } from './auth.js';
 
     // Live theme listener across tabs
     window.addEventListener('storage', (e) => {
@@ -1038,15 +1038,18 @@
     async function checkAccountButton() {
       const email = await getLoggedInUserEmail();
       const name = await getLoggedInUserName();
+      const user = await getSessionUser();
       const accountBtn = document.getElementById('accountTriggerBtn');
       if (!accountBtn) return;
 
-      if (email || name) {
-        const displayName = name || email.split('@')[0];
+      const userEmail = email || user?.email;
+      if (userEmail || name) {
+        const displayName = name || localStorage.getItem(`mm_displayname_${userEmail}`) || userEmail.split('@')[0];
         const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        
         accountBtn.classList.add('active-account');
         accountBtn.innerHTML = initials;
-        accountBtn.title = `Signed in as ${email || displayName}`;
+        accountBtn.title = `Signed in as ${userEmail || displayName}`;
       }
     }
     checkAccountButton();
@@ -1094,6 +1097,7 @@
       });
     }
 
+    // Hero Slideshow Engine Logic
     document.addEventListener('DOMContentLoaded', () => {
       const slides = document.querySelectorAll('.hero-slide');
       const tracks = document.querySelectorAll('.indicator-track');
