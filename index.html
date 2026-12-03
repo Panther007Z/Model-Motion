@@ -168,7 +168,7 @@
     }
     .icon-circle-btn.active-account {
       background: var(--accent);
-      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       color: #fff;
       box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
       font-weight: 800;
@@ -210,13 +210,6 @@
       transform-origin: bottom center;
       pointer-events: none;
       z-index: 1;
-    }
-    .hero-showroom-floor::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 100px);
-      opacity: 0.5;
     }
 
     .hero {
@@ -326,7 +319,7 @@
       justify-content: flex-end;
       opacity: 0;
       transform: translateX(100%);
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
     }
     .hero-slide.active-slide {
       opacity: 1;
@@ -703,7 +696,6 @@
     }
   </style>
   <script>
-    // Prevent theme flash on load
     (function() {
       const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
       document.documentElement.style.setProperty('--accent', savedTheme);
@@ -1028,28 +1020,40 @@
   <script type="module">
     import { getLoggedInUserEmail, getLoggedInUserName, getSessionUser } from './auth.js';
 
-    // Live theme listener across tabs
     window.addEventListener('storage', (e) => {
       if (e.key === 'mm_global_theme' && e.newValue) {
         document.documentElement.style.setProperty('--accent', e.newValue);
+        const btn = document.getElementById('accountTriggerBtn');
+        if (btn && btn.classList.contains('active-account')) {
+          btn.style.background = e.newValue;
+        }
       }
     });
 
     async function checkAccountButton() {
-      const email = await getLoggedInUserEmail();
-      const name = await getLoggedInUserName();
-      const user = await getSessionUser();
-      const accountBtn = document.getElementById('accountTriggerBtn');
-      if (!accountBtn) return;
+      try {
+        const email = await getLoggedInUserEmail();
+        const name = await getLoggedInUserName();
+        const user = await getSessionUser();
+        const accountBtn = document.getElementById('accountTriggerBtn');
+        if (!accountBtn) return;
 
-      const userEmail = email || user?.email;
-      if (userEmail || name) {
-        const displayName = name || localStorage.getItem(`mm_displayname_${userEmail}`) || userEmail.split('@')[0];
-        const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-        
-        accountBtn.classList.add('active-account');
-        accountBtn.innerHTML = initials;
-        accountBtn.title = `Signed in as ${userEmail || displayName}`;
+        const userEmail = email || user?.email;
+        if (userEmail || name) {
+          const displayName = name || localStorage.getItem(`mm_displayname_${userEmail}`) || userEmail.split('@')[0];
+          const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+          
+          accountBtn.classList.add('active-account');
+          accountBtn.style.background = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e10600';
+          accountBtn.style.color = '#fff';
+          accountBtn.style.border = '1.5px solid rgba(255,255,255,0.35)';
+          accountBtn.style.fontWeight = '800';
+          accountBtn.style.fontSize = '0.75rem';
+          accountBtn.innerHTML = initials;
+          accountBtn.title = `Signed in as ${userEmail || displayName}`;
+        }
+      } catch (err) {
+        console.error("Auth check failed:", err);
       }
     }
     checkAccountButton();
@@ -1097,8 +1101,8 @@
       });
     }
 
-    // Hero Slideshow Engine Logic
-    document.addEventListener('DOMContentLoaded', () => {
+    // Bulletproof Hero Slideshow Logic
+    function initSlideshow() {
       const slides = document.querySelectorAll('.hero-slide');
       const tracks = document.querySelectorAll('.indicator-track');
       const eyebrow = document.getElementById('slideEyebrow');
@@ -1112,11 +1116,11 @@
       if (!slides.length) return;
 
       let currentIndex = 0;
-      const slideDuration = 9000;
-      let startTime = Date.now();
-      let animFrame;
+      const slideDuration = 8000;
+      let slideTimer = setInterval(nextSlide, slideDuration);
 
       function updateSlide(newIndex, direction = 'next') {
+        if (newIndex === currentIndex) return;
         const currentSlide = slides[currentIndex];
         const nextSlide = slides[newIndex];
 
@@ -1144,7 +1148,6 @@
 
         tracks[newIndex].classList.add('active');
         currentIndex = newIndex;
-        startTime = Date.now();
       }
 
       function nextSlide() {
@@ -1157,35 +1160,44 @@
         updateSlide(prev, 'prev');
       }
 
-      if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); startTime = Date.now(); });
-      if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startTime = Date.now(); });
+      function resetInterval() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, slideDuration);
+      }
+
+      if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetInterval(); });
+      if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetInterval(); });
 
       tracks.forEach((track, idx) => {
         track.addEventListener('click', () => {
           let direction = idx > currentIndex ? 'next' : 'prev';
           updateSlide(idx, direction);
-          startTime = Date.now();
+          resetInterval();
         });
       });
 
-      function loop() {
-        const elapsed = Date.now() - startTime;
-        const progress = Math.min((elapsed / slideDuration) * 100, 100);
-        
+      // Simple indicator animation loop
+      function animateIndicator() {
         const activeFill = tracks[currentIndex].querySelector('.indicator-fill');
         if (activeFill) {
-          activeFill.style.width = progress + '%';
+          // Reset others
+          tracks.forEach((t, i) => {
+            if (i !== currentIndex) {
+              const f = t.querySelector('.indicator-fill');
+              if (f) f.style.width = '0%';
+            }
+          });
         }
-
-        if (elapsed >= slideDuration) {
-          nextSlide();
-        }
-
-        animFrame = requestAnimationFrame(loop);
+        requestAnimationFrame(animateIndicator);
       }
+      requestAnimationFrame(animateIndicator);
+    }
 
-      animFrame = requestAnimationFrame(loop);
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSlideshow);
+    } else {
+      initSlideshow();
+    }
   </script>
 </body>
 </html>
