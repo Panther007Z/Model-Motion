@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ModelMotion — Account Settings</title>
+  <title>ModelMotion — Account &amp; Workspace Settings</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
@@ -108,31 +108,50 @@
     }
 
     main {
-      max-width: 600px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 50px 24px 80px;
+      padding: 40px 24px 80px;
     }
+    .page-header {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    }
-    .card-header {
+      padding: 28px;
       margin-bottom: 24px;
     }
-    .card-header h1 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      font-style: italic;
-      margin-bottom: 6px;
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    .card-header p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
+    .card-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
     }
 
+    /* Auth Views */
     .tabs {
       display: flex;
       gap: 8px;
@@ -167,7 +186,7 @@
       color: var(--text-muted);
       margin-bottom: 6px;
     }
-    .field input {
+    .field input, .field select {
       width: 100%;
       padding: 11px 14px;
       border-radius: 9px;
@@ -178,72 +197,95 @@
       outline: none;
       font-family: inherit;
     }
-    .field input:focus { border-color: var(--accent); }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .field select option { background: #08090d; color: #fff; }
 
-    .btn-submit {
-      width: 100%;
-      padding: 12px;
-      border: none;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
       border-radius: 99px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.2s;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      transition: background 0.2s, border-color 0.2s;
     }
-    .btn-submit:hover { background: var(--accent-hover); }
+    .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--border-hover); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: rgba(225, 6, 0, 0.15); border-color: rgba(225, 6, 0, 0.4); color: #ff7772; }
+    .btn-danger:hover { background: rgba(225, 6, 0, 0.3); }
 
-    .auth-error {
-      color: #ff4d4d;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-      min-height: 20px;
-    }
-    .auth-success {
-      color: #4ade80;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-      min-height: 20px;
-    }
+    .msg { font-size: 0.82rem; margin-bottom: 12px; min-height: 18px; }
+    .msg.error { color: #ff4d4d; }
+    .msg.success { color: #4ade80; }
 
-    .profile-view {
-      display: none;
-    }
+    /* Profile View Layout */
     .profile-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 16px;
       margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+    }
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
     .avatar-lg {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: var(--accent);
       color: #fff;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       display: grid;
       place-items: center;
     }
-    .btn-outline {
-      width: 100%;
-      padding: 11px;
-      border-radius: 99px;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.18);
-      color: var(--text-main);
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
+    .profile-meta h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+    .profile-meta span { font-size: 0.85rem; color: var(--text-muted); }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(225, 6, 0, 0.15);
+      border: 1px solid rgba(225, 6, 0, 0.3);
+      color: #ff4d4d;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
-    .btn-outline:hover { border-color: var(--accent); color: #fff; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .layout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
 
     @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
       .nav-links, .search-pill { display: none; }
     }
   </style>
@@ -284,71 +326,136 @@
   </header>
 
   <main>
-    <div class="card">
-      <!-- Logged Out View (Sign In / Register) -->
-      <div id="loggedOutView">
+    <div class="page-header">
+      <div>
+        <h1>Account &amp; Workspace</h1>
+        <p>Manage your Supabase cloud profile, security credentials, viewer preferences, and saved layouts.</p>
+      </div>
+      <a href="viewer.html" class="btn btn-primary">Open 3D Viewer &rarr;</a>
+    </div>
+
+    <!-- LOGGED OUT VIEW -->
+    <div class="card" id="loggedOutCard">
+      <div class="card-header">
+        <h2 id="authCardTitle">Sign in to your account</h2>
+        <span class="badge">Cloud Sync Ready</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-mode="login">Sign In</button>
+        <button class="tab" data-mode="register">Create Account</button>
+      </div>
+
+      <form id="authForm">
+        <div class="field" id="nameGroup" style="display:none;">
+          <label>Full Name / Team Name</label>
+          <input type="text" id="nameInput" placeholder="Ayrton Senna" />
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="emailInput" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="passInput" required minlength="6" placeholder="••••••••" />
+        </div>
+        <div class="msg error" id="authError"></div>
+        <div class="msg success" id="authSuccess"></div>
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">Sign In</button>
+      </form>
+    </div>
+
+    <!-- LOGGED IN DASHBOARD VIEW -->
+    <div id="loggedInDashboard" style="display:none;">
+      
+      <!-- Profile Overview Card -->
+      <div class="card">
+        <div class="profile-header">
+          <div class="profile-info">
+            <div class="avatar-lg" id="profileInitials">MM</div>
+            <div class="profile-meta">
+              <h3 id="profileName">User Name</h3>
+              <span id="profileEmail">user@example.com</span>
+            </div>
+          </div>
+          <span class="badge">Pro Engineering Tier</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-danger" id="logoutBtn">Sign Out of Workspace</button>
+        </div>
+      </div>
+
+      <!-- Security & Password Card -->
+      <div class="card">
         <div class="card-header">
-          <h1 id="modalTitle">Sign in to your account</h1>
-          <p>Access your models, keybinds, and saved layouts from any device.</p>
+          <h2>Security Credentials</h2>
         </div>
-
-        <div class="tabs">
-          <button class="tab active" data-mode="login">Sign In</button>
-          <button class="tab" data-mode="register">Create Account</button>
-        </div>
-
-        <form id="authForm">
-          <div class="field" id="nameGroup" style="display:none;">
-            <label>Full Name</label>
-            <input type="text" id="nameInput" placeholder="Ayrton Senna" />
-          </div>
+        <form id="updatePassForm">
           <div class="field">
-            <label>Email Address</label>
-            <input type="email" id="emailInput" required placeholder="you@example.com" />
+            <label>New Password</label>
+            <input type="password" id="newPassInput" required minlength="6" placeholder="Enter new password" />
           </div>
-          <div class="field">
-            <label>Password</label>
-            <input type="password" id="passInput" required minlength="6" placeholder="••••••••" />
-          </div>
-          <div class="auth-error" id="authError"></div>
-          <div class="auth-success" id="authSuccess"></div>
-          <button type="submit" class="btn-submit" id="submitBtn">Sign In</button>
+          <div class="msg error" id="passError"></div>
+          <div class="msg success" id="passSuccess"></div>
+          <button type="submit" class="btn">Update Password</button>
         </form>
       </div>
 
-      <!-- Logged In View (Profile) -->
-      <div id="loggedInView" class="profile-view">
-        <div class="profile-header">
-          <div class="avatar-lg" id="profileInitials">MM</div>
-          <div>
-            <h2 style="font-size:1.2rem; margin-bottom:2px;" id="profileEmail">user@example.com</h2>
-            <p style="font-size:0.85rem; color:var(--text-muted);">Supabase Cloud Workspace · Active Session</p>
+      <!-- Viewer Preferences Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>3D Viewer Preferences</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Default Measurement Units</label>
+            <select id="prefUnits">
+              <option value="mm">Millimeters (mm)</option>
+              <option value="in">Inches (in)</option>
+              <option value="m">Meters (m)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Default Part Lock Behavior</label>
+            <select id="prefLock">
+              <option value="on">Part Lock ON (Recommended)</option>
+              <option value="off">Part Lock OFF (Free Transform)</option>
+            </select>
           </div>
         </div>
-        <div style="background:#08090d; border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:16px; margin-bottom:20px; font-size:0.88rem;">
-          <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Cross-Device Sync</div>
-          <div>Your account is securely authenticated. You can now log in on any device to access your ModelMotion workspace.</div>
-        </div>
-        <button type="button" class="btn-outline" id="logoutBtn">Sign Out</button>
+        <button type="button" class="btn btn-primary" id="savePrefsBtn" style="margin-top:10px;">Save Preferences</button>
+        <span id="prefsStatus" style="font-size:0.8rem; color:var(--text-muted); margin-left:12px;"></span>
       </div>
+
+      <!-- Saved Layouts Management Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Cloud Saved Layouts</h2>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Synced across your devices</span>
+        </div>
+        <div id="savedLayoutsContainer">
+          <p style="color:var(--text-muted); font-size:0.88rem;">No saved assembly layouts found in local cache.</p>
+        </div>
+      </div>
+
     </div>
   </main>
 
   <script type="module">
     import { supabase, getSessionUser } from './auth.js';
 
-    const loggedOutView = document.getElementById('loggedOutView');
-    const loggedInView = document.getElementById('loggedInView');
+    const loggedOutCard = document.getElementById('loggedOutCard');
+    const loggedInDashboard = document.getElementById('loggedInDashboard');
     const tabs = document.querySelectorAll('.tab');
     const authForm = document.getElementById('authForm');
     const nameGroup = document.getElementById('nameGroup');
-    const modalTitle = document.getElementById('modalTitle');
+    const authCardTitle = document.getElementById('authCardTitle');
     const submitBtn = document.getElementById('submitBtn');
     const authError = document.getElementById('authError');
     const authSuccess = document.getElementById('authSuccess');
     let mode = 'login';
 
-    // Tab switching
+    // Toggle tabs
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
@@ -358,35 +465,39 @@
         authSuccess.textContent = '';
         if (mode === 'register') {
           nameGroup.style.display = 'block';
-          modalTitle.textContent = 'Create your account';
+          authCardTitle.textContent = 'Create your account';
           submitBtn.textContent = 'Create Account';
         } else {
           nameGroup.style.display = 'none';
-          modalTitle.textContent = 'Sign in to your account';
+          authCardTitle.textContent = 'Sign in to your account';
           submitBtn.textContent = 'Sign In';
         }
       });
     });
 
-    // Check existing session on load
-    async function checkSession() {
+    // Check session on load
+    async function initAccountPage() {
       const user = await getSessionUser();
       if (user) {
-        loggedOutView.style.display = 'none';
-        loggedInView.style.display = 'block';
+        loggedOutCard.style.display = 'none';
+        loggedInDashboard.style.display = 'block';
+        
         const email = user.email;
         const name = user.user_metadata?.full_name || email.split('@')[0];
+        document.getElementById('profileName').textContent = name;
         document.getElementById('profileEmail').textContent = email;
         document.getElementById('profileInitials').textContent = name.slice(0, 2).toUpperCase();
+
+        loadSavedLayouts(email);
       } else {
-        loggedOutView.style.display = 'block';
-        loggedInView.style.display = 'none';
+        loggedOutCard.style.display = 'block';
+        loggedInDashboard.style.display = 'none';
       }
     }
 
-    checkSession();
+    initAccountPage();
 
-    // Form submission
+    // Auth Form submission
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       authError.textContent = '';
@@ -397,7 +508,7 @@
       const fullName = document.getElementById('nameInput').value.trim();
 
       if (mode === 'register') {
-        const { data, error } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signUp({
           email,
           password,
           options: { data: { full_name: fullName || email.split('@')[0] } }
@@ -405,14 +516,11 @@
         if (error) {
           authError.textContent = error.message;
         } else {
-          authSuccess.textContent = 'Account created successfully! You are now signed in.';
-          setTimeout(() => window.location.href = 'viewer.html', 1200);
+          authSuccess.textContent = 'Account created successfully! Redirecting...';
+          setTimeout(() => window.location.href = 'viewer.html', 1000);
         }
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) {
           authError.textContent = error.message;
         } else {
@@ -426,6 +534,74 @@
       await supabase.auth.signOut();
       window.location.reload();
     });
+
+    // Update Password
+    document.getElementById('updatePassForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPassword = document.getElementById('newPassInput').value;
+      const passError = document.getElementById('passError');
+      const passSuccess = document.getElementById('passSuccess');
+      passError.textContent = '';
+      passSuccess.textContent = '';
+
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) {
+        passError.textContent = error.message;
+      } else {
+        passSuccess.textContent = 'Password updated successfully.';
+        document.getElementById('newPassInput').value = '';
+      }
+    });
+
+    // Save Preferences
+    document.getElementById('savePrefsBtn').onclick = () => {
+      const units = document.getElementById('prefUnits').value;
+      const lock = document.getElementById('prefLock').value;
+      localStorage.setItem('mm_pref_units', units);
+      localStorage.setItem('mm_pref_lock', lock);
+      const status = document.getElementById('prefsStatus');
+      status.textContent = 'Preferences saved!';
+      setTimeout(() => status.textContent = '', 2500);
+    };
+
+    // Load Saved Layouts
+    function loadSavedLayouts(email) {
+      const container = document.getElementById('savedLayoutsContainer');
+      container.innerHTML = '';
+      let count = 0;
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(`mm_layout_${email}_`)) {
+          count++;
+          const parts = key.replace(`mm_layout_${email}_`, '').split('_');
+          const modelSlug = parts[0] || 'mp4-4';
+          const label = parts.slice(1).join(' ') || 'Saved Layout';
+
+          const row = document.createElement('div');
+          row.className = 'layout-row';
+          row.innerHTML = `
+            <div>
+              <strong>${modelSlug.toUpperCase()}</strong>
+              <span style="color:var(--text-muted); margin-left:8px;">${label}</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a href="viewer.html?model=${encodeURIComponent(modelSlug)}" class="btn btn-primary" style="padding:6px 14px; font-size:0.8rem;">Launch</a>
+              <button class="btn btn-danger delete-btn" style="padding:6px 14px; font-size:0.8rem;">Delete</button>
+            </div>
+          `;
+          row.querySelector('.delete-btn').onclick = () => {
+            localStorage.removeItem(key);
+            loadSavedLayouts(email);
+          };
+          container.appendChild(row);
+        }
+      }
+
+      if (count === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">No custom layout configurations saved yet.</p>';
+      }
+    }
   </script>
 </body>
 </html>
