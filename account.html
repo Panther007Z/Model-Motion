@@ -200,6 +200,36 @@
     .field input:focus, .field select:focus { border-color: var(--accent); }
     .field select option { background: #08090d; color: #fff; }
 
+    /* Interactive Search Box */
+    .search-container {
+      position: relative;
+    }
+    .search-results-popup {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #101218;
+      border: 1px solid var(--border-hover);
+      border-radius: 10px;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.75);
+      z-index: 50;
+      max-height: 240px;
+      overflow-y: auto;
+      display: none;
+    }
+    .search-result-item {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--bg-card-hover); color: var(--accent); }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -225,7 +255,6 @@
     .msg.error { color: #ff4d4d; }
     .msg.success { color: #4ade80; }
 
-    /* Profile View Layout */
     .profile-header {
       display: flex;
       align-items: center;
@@ -286,7 +315,7 @@
 
     @media (max-width: 768px) {
       .grid-2 { grid-template-columns: 1fr; }
-      .nav-links, .search-pill { display: none; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
@@ -329,9 +358,21 @@
     <div class="page-header">
       <div>
         <h1>Account &amp; Workspace</h1>
-        <p>Manage your Supabase cloud profile, security credentials, viewer preferences, and saved layouts.</p>
+        <p>Manage your Supabase profile, preferences, and jump instantly to 3D models.</p>
       </div>
       <a href="viewer.html" class="btn btn-primary">Open 3D Viewer &rarr;</a>
+    </div>
+
+    <!-- QUICK MODEL SEARCH BAR CARD -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Quick Model Search</h2>
+        <span class="badge">Instant Popup</span>
+      </div>
+      <div class="search-container">
+        <input type="text" id="modelSearchInput" placeholder="Type to search models (e.g. McLaren MP4/4, RB211, Engine)..." autocomplete="off" style="width:100%; padding:12px 16px; border-radius:10px; background:#08090d; border:1px solid rgba(255,255,255,0.1); color:#fff; font-size:0.92rem; outline:none;" />
+        <div class="search-results-popup" id="searchResultsPopup"></div>
+      </div>
     </div>
 
     <!-- LOGGED OUT VIEW -->
@@ -444,6 +485,50 @@
   <script type="module">
     import { supabase, getSessionUser } from './auth.js';
 
+    // Mock catalog of models for the instant search popup
+    const modelCatalog = [
+      { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
+      { name: "Rolls-Royce RB211", category: "Aviation", file: "rolls-royce-rb211" },
+      { name: "BMW S14 Engine", category: "Engineering", file: "bmw-s14" },
+      { name: "Space Shuttle", category: "Aerospace", file: "space-shuttle" },
+      { name: "1955 Mercedes 300SL", category: "Automotive", file: "mercedes-300sl" }
+    ];
+
+    const searchInput = document.getElementById('modelSearchInput');
+    const searchPopup = document.getElementById('searchResultsPopup');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      if (!query) {
+        searchPopup.style.display = 'none';
+        searchPopup.innerHTML = '';
+        return;
+      }
+
+      const filtered = modelCatalog.filter(m => 
+        m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query)
+      );
+
+      if (filtered.length > 0) {
+        searchPopup.innerHTML = filtered.map(m => `
+          <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
+            <span><strong>${m.name}</strong> <small style="color:var(--text-muted); margin-left:6px;">(${m.category})</small></span>
+            <span style="color:var(--accent); font-size:0.75rem; font-weight:700;">LAUNCH &rarr;</span>
+          </div>
+        `).join('');
+        searchPopup.style.display = 'block';
+      } else {
+        searchPopup.innerHTML = `<div style="padding:12px 14px; color:var(--text-muted); font-size:0.85rem;">No models found matching "${query}"</div>`;
+        searchPopup.style.display = 'block';
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchPopup.contains(e.target)) {
+        searchPopup.style.display = 'none';
+      }
+    });
+
     const loggedOutCard = document.getElementById('loggedOutCard');
     const loggedInDashboard = document.getElementById('loggedInDashboard');
     const tabs = document.querySelectorAll('.tab');
@@ -455,7 +540,6 @@
     const authSuccess = document.getElementById('authSuccess');
     let mode = 'login';
 
-    // Toggle tabs
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
@@ -475,7 +559,6 @@
       });
     });
 
-    // Check session on load
     async function initAccountPage() {
       const user = await getSessionUser();
       if (user) {
@@ -497,7 +580,6 @@
 
     initAccountPage();
 
-    // Auth Form submission
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       authError.textContent = '';
@@ -529,13 +611,11 @@
       }
     });
 
-    // Logout
     document.getElementById('logoutBtn').addEventListener('click', async () => {
       await supabase.auth.signOut();
       window.location.reload();
     });
 
-    // Update Password
     document.getElementById('updatePassForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const newPassword = document.getElementById('newPassInput').value;
@@ -553,7 +633,6 @@
       }
     });
 
-    // Save Preferences
     document.getElementById('savePrefsBtn').onclick = () => {
       const units = document.getElementById('prefUnits').value;
       const lock = document.getElementById('prefLock').value;
@@ -564,7 +643,6 @@
       setTimeout(() => status.textContent = '', 2500);
     };
 
-    // Load Saved Layouts
     function loadSavedLayouts(email) {
       const container = document.getElementById('savedLayoutsContainer');
       container.innerHTML = '';
