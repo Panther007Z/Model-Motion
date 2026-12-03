@@ -294,7 +294,7 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
 
     <div class="section">
       <h3>Camera Presets</h3>
-      <!-- Clean 2x2 Camera Presets Grid (Reset view button removed) -->
+      <!-- Clean 2x2 Camera Presets Grid -->
       <div class="btnrow" style="grid-template-columns: 1fr 1fr; gap: 6px;">
         <button id="camFront">Front <span class="kbd-badge" data-action="view_front">F</span></button>
         <button id="camSide">Side <span class="kbd-badge" data-action="view_side">S</span></button>
@@ -469,8 +469,8 @@ function setStatus(s){$('status').textContent=s;}
 function setLoading(v){$('loading').style.display=v?'grid':'none';}
 function showError(e){
   console.error(e);setLoading(false);
-  $('error').textContent=`Could not load model: ${e?.message||e}.`;
-  setStatus('Awaiting model file.');
+  $('error').textContent=`Could not load model: ${e?.message||e}.\n\nTip: Ensure your model file exists in the same folder and you are running via a local web server (e.g. Live Server).`;
+  setStatus('Model loading failed.');
 }
 
 function nameFor(o){
@@ -712,6 +712,13 @@ async function loadModel(modelFileOrUrl){
       const url=URL.createObjectURL(modelFileOrUrl);
       try{result=await loader.loadAsync(url);}finally{URL.revokeObjectURL(url);}
     }else{
+      // Validate fetch existence first
+      const checkRes = await fetch(modelFileOrUrl, { method: 'HEAD' }).catch(() => null);
+      if (checkRes && !checkRes.ok && modelFileOrUrl !== './mclaren-mp4-4.glb') {
+        console.warn(`Model ${modelFileOrUrl} not found, falling back to default mclaren-mp4-4.glb`);
+        modelFileOrUrl = './mclaren-mp4-4.glb';
+      }
+
       result=await loader.loadAsync(modelFileOrUrl,(e)=>{
         if(e.total){ const v=e.loaded/e.total*100; $('progress').value=v; $('loadingProgress').value=v; }
       });
@@ -902,7 +909,7 @@ function setCameraPosition(pos, target) { camera.position.copy(pos); controls.ta
 $('camFront').onclick = () => setCameraPosition(new THREE.Vector3(0, 0.4, 2.5), new THREE.Vector3(0, 0.35, 0));
 $('camSide').onclick  = () => setCameraPosition(new THREE.Vector3(2.5, 0.4, 0),  new THREE.Vector3(0, 0.35, 0));
 $('camTop').onclick   = () => setCameraPosition(new THREE.Vector3(0, 3.0, 0.01), new THREE.Vector3(0, 0.35, 0));
-$('camIso').onclick   = fitView; // 3/4 view action acts as the unified view reset
+$('camIso').onclick   = fitView;
 
 $('export').onclick=()=>{
   const rows=[['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],...parts.map(p=>[p.name,p.assembly,...(p.dimensions||['','','']),p.triangles||0])];
