@@ -16,7 +16,7 @@
   --line-hover:rgba(255, 255, 255, 0.22);
   --muted:#949ba8;
   --text:#f4f5f7;
-  --red:#e10600;
+  --red:#e10600; /* Dynamically updated via accent variable mapping */
   --red2:#ff1e17;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -43,7 +43,7 @@ nav a.active::after{
   border:1px solid var(--line);border-radius:99px;padding:8px 16px;width:220px;
   transition:border-color 0.2s;
 }
-.search-pill:focus-within{border-color:rgba(225, 6, 0, 0.55);}
+.search-pill:focus-within{border-color:color-mix(in srgb, var(--red) 55%, transparent);}
 .search-pill svg{width:15px;height:15px;color:var(--muted);flex-shrink:0;}
 .search-pill input{
   background:transparent;border:none;outline:none;color:var(--text);
@@ -61,7 +61,7 @@ nav a.active::after{
   display:flex;justify-content:space-between;align-items:center;
 }
 .search-result-item:last-child{border-bottom:none;}
-.search-result-item:hover{background:rgba(225,6,0,0.12);color:var(--red);}
+.search-result-item:hover{background:color-mix(in srgb, var(--red) 12%, transparent);color:var(--red);}
 
 .icon-circle-btn{
   width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);
@@ -110,7 +110,7 @@ button.primary:hover{background:var(--red2);}
 
 .viewport{
   position:relative;overflow:hidden;
-  background:radial-gradient(circle at 50% 45%, rgba(225, 6, 0, 0.05) 0%, transparent 60%), linear-gradient(180deg, #0b0c10 0%, #060709 100%);
+  background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--red) 5%, transparent) 0%, transparent 60%), linear-gradient(180deg, #0b0c10 0%, #060709 100%);
 }
 #canvas{display:block;width:100%;height:100%;touch-action:none}
 .viewtop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
@@ -153,6 +153,13 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
   background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:6px;margin-bottom:6px;font-size:11px;
 }
 </style>
+<script>
+  // Prevent theme flash on load
+  (function() {
+    const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
+    document.documentElement.style.setProperty('--red', savedTheme);
+  })();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -221,7 +228,6 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
         <button id="return">Return</button>
         <button class="wide" id="reassemble">Reassemble <span class="kbd-badge" data-action="reassemble">R</span></button>
       </div>
-      <!-- Separate block below actions -->
       <div class="btnrow" style="margin-top:8px;">
         <button class="primary" id="reload">Load full car</button>
         <label for="file" class="file-trigger" style="text-align:center;">Choose GLB</label>
@@ -334,6 +340,19 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
 </div>
 
 <script>
+  // Live cross-tab theme listener
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'mm_global_theme' && e.newValue) {
+      document.documentElement.style.setProperty('--red', e.newValue);
+    }
+    if (e.key && e.key.startsWith('mm_keybinds_')) {
+      loadKeybinds().then(binds => {
+        userKeybinds = binds;
+        updateKeybindBadges();
+      });
+    }
+  });
+
   const modelCatalog = [
     { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
     { name: "Rolls-Royce RB211", category: "Aviation", file: "rolls-royce-rb211" },
@@ -358,13 +377,13 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
     if (filtered.length > 0) {
       searchPopup.innerHTML = filtered.map(m => `
         <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
-          <span><strong>${m.name}</strong> <small style="color:var(--text-muted); margin-left:4px;">(${m.category})</small></span>
+          <span><strong>${m.name}</strong> <small style="color:var(--muted); margin-left:4px;">(${m.category})</small></span>
           <span style="color:var(--red); font-size:0.7rem; font-weight:700;">&rarr;</span>
         </div>
       `).join('');
       searchPopup.style.display = 'block';
     } else {
-      searchPopup.innerHTML = `<div style="padding:10px 14px; color:var(--text-muted); font-size:0.82rem;">No matching models</div>`;
+      searchPopup.innerHTML = `<div style="padding:10px 14px; color:var(--muted); font-size:0.82rem;">No matching models</div>`;
       searchPopup.style.display = 'block';
     }
   });
@@ -672,7 +691,7 @@ function setupParts(){
     slider.min = minVal; slider.max = maxVal;
     slider.step = (maxVal - minVal) / 200;
     slider.value = maxVal;
-    clipPlanes[i].constant = 10.0; // Default off
+    clipPlanes[i].constant = 10.0;
     $('clip' + axis + 'Val').textContent = 'Off';
   });
 
