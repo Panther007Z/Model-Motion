@@ -33,7 +33,6 @@ header{
 nav{display:flex;align-items:center;gap:32px;margin:auto;font-size:0.9rem;font-weight:500}
 nav a{color:var(--muted);text-decoration:none;padding:22px 0;position:relative;transition:color 0.2s}
 nav a:hover,nav a.active{color:var(--text)}
-nav a.active{color:var(--text)}
 nav a.active::after{
   content:"";position:absolute;left:0;right:0;bottom:14px;height:2px;background:var(--red);border-radius:2px;
 }
@@ -143,9 +142,9 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
     Model<span>Motion</span>
   </a>
   <nav>
-    <a href="library.html" class="nav-item">Explore</a>
+    <a href="index.html" class="nav-item">Explore</a>
     <a href="library.html" class="nav-item">Library</a>
-    <a href="viewer.html" class="nav-item">Projects</a>
+    <a href="viewer.html" class="nav-item active">Projects</a>
     <a href="viewer.html" class="nav-item">Tools</a>
     <a href="resources.html" class="nav-item">About</a>
   </nav>
@@ -302,13 +301,14 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
   </div>
 </div>
 
-<script src="./auth.js"></script>
+<script type="module" src="./auth.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {getLoggedInUserEmail} from './auth.js';
 
 const $=id=>document.getElementById(id);
 const canvas=$('canvas'),viewport=$('viewport');
@@ -400,12 +400,8 @@ const DEFAULT_KEYBINDS = {
   toggle_glass: 'g'
 };
 
-function getLoggedInUserEmail() {
-  return localStorage.getItem('mm_session_v1');
-}
-
-function loadKeybinds() {
-  const email = getLoggedInUserEmail();
+async function loadKeybinds() {
+  const email = await getLoggedInUserEmail();
   if (email) {
     const saved = localStorage.getItem(`mm_keybinds_${email}`);
     if (saved) { try { return JSON.parse(saved); } catch(e){} }
@@ -413,7 +409,7 @@ function loadKeybinds() {
   return {...DEFAULT_KEYBINDS};
 }
 
-let userKeybinds = loadKeybinds();
+let userKeybinds = {...DEFAULT_KEYBINDS};
 
 function updateKeybindBadges() {
   document.querySelectorAll('.kbd-badge').forEach(badge => {
@@ -777,9 +773,9 @@ function setPartLock(locked){
 }
 $('partLock').onclick=()=>setPartLock(!partLocked);
 
-$('saveLayout').onclick = () => {
-  const email = getLoggedInUserEmail();
-  if (!email) { alert('Please sign in to save layouts.'); return; }
+$('saveLayout').onclick = async () => {
+  const email = await getLoggedInUserEmail();
+  if (!email) { alert('Please sign in on the Account page to save layouts.'); return; }
   const layoutData = {};
   for (const [name, obj] of partObjects) {
     layoutData[name] = { pos: [obj.position.x, obj.position.y, obj.position.z], rot: [obj.quaternion.x, obj.quaternion.y, obj.quaternion.z, obj.quaternion.w] };
@@ -789,9 +785,9 @@ $('saveLayout').onclick = () => {
   $('layoutStatus').textContent = 'Layout saved!';
 };
 
-$('loadLayout').onclick = () => {
-  const email = getLoggedInUserEmail();
-  if (!email) { alert('Please sign in to load layouts.'); return; }
+$('loadLayout').onclick = async () => {
+  const email = await getLoggedInUserEmail();
+  if (!email) { alert('Please sign in on the Account page to load layouts.'); return; }
   
   const list = $('modalLayoutList');
   list.innerHTML = '';
@@ -865,8 +861,10 @@ const resizeObserver=new ResizeObserver(()=>{
 resizeObserver.observe(viewport);
 
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
-userKeybinds = loadKeybinds();
-updateKeybindBadges();
+loadKeybinds().then(binds => {
+  userKeybinds = binds;
+  updateKeybindBadges();
+});
 </script>
 </body>
 </html>
