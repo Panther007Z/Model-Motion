@@ -235,6 +235,13 @@
       .nav-links, .search-pill { display: none; }
     }
   </style>
+  <script>
+    // Prevent theme flash on load
+    (function() {
+      const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
+      document.documentElement.style.setProperty('--accent', savedTheme);
+    })();
+  </script>
 </head>
 <body>
 
@@ -335,6 +342,13 @@
   </main>
 
   <script>
+    // Live theme listener across tabs
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'mm_global_theme' && e.newValue) {
+        document.documentElement.style.setProperty('--accent', e.newValue);
+      }
+    });
+
     const modelCatalog = [
       { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
       { name: "Rolls-Royce RB211", category: "Aviation", file: "rolls-royce-rb211" },
