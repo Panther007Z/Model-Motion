@@ -14,7 +14,7 @@ export async function getSessionUser() {
     }
     return session?.user || null;
   } catch (err) {
-    console.error('Network or client error fetching session:', err);
+    console.error('Session fetch failed:', err);
     return null;
   }
 }
@@ -39,8 +39,6 @@ export async function updateAccountUI() {
   if (user) {
     const displayName = user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0];
     const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-    
-    // Grab current global theme accent dynamically
     const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e10600';
 
     accountBtn.className = 'icon-circle-btn active-account';
@@ -65,21 +63,16 @@ export async function updateAccountUI() {
   }
 }
 
-// Listen to Auth state changes
-supabase.auth.onAuthStateChange((_event, _session) => {
+supabase.auth.onAuthStateChange(() => {
   updateAccountUI();
 });
 
-// Run immediately if DOM is ready, otherwise wait for event
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    updateAccountUI();
-  });
+  document.addEventListener('DOMContentLoaded', updateAccountUI);
 } else {
   updateAccountUI();
 }
 
-// Expose globally for convenience
 window.mmAuth = {
   supabase,
   getSessionUser,
