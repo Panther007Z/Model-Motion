@@ -176,6 +176,24 @@
       display: none;
     }
 
+    .search-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
     .icon-circle-btn {
       width: 40px;
       height: 40px;
@@ -981,7 +999,7 @@
     // GENERAL HELPERS
     // ==========================================
 
-    const $ = (id) => document.getElementById(id);
+    const $ = id => document.getElementById(id);
 
     function safeGet(key, fallback = null) {
       try {
@@ -1021,28 +1039,14 @@
     function normalizeUser(result) {
       if (!result) return null;
 
-      // Raw Supabase user.
-      if (result.email || result.id && result.user_metadata) {
+      if (result.email || (result.id && result.user_metadata)) {
         return result;
       }
 
-      // Supabase session.
-      if (result.user) {
-        return result.user;
-      }
-
-      // Wrapped helper responses.
-      if (result.data?.user) {
-        return result.data.user;
-      }
-
-      if (result.data?.session?.user) {
-        return result.data.session.user;
-      }
-
-      if (result.session?.user) {
-        return result.session.user;
-      }
+      if (result.user) return result.user;
+      if (result.data?.user) return result.data.user;
+      if (result.data?.session?.user) return result.data.session.user;
+      if (result.session?.user) return result.session.user;
 
       return null;
     }
@@ -1097,6 +1101,7 @@
 
       if (!normalizedUser) {
         accountButton.classList.remove('active-account');
+
         accountButton.innerHTML = `
           <svg width="18" height="18" viewBox="0 0 24 24"
             fill="none" stroke="currentColor"
@@ -1106,6 +1111,7 @@
             <circle cx="12" cy="7" r="4"/>
           </svg>
         `;
+
         accountButton.setAttribute('aria-label', 'Account Settings');
         accountButton.title = 'Account Settings';
         return;
@@ -1116,10 +1122,12 @@
 
       accountButton.classList.add('active-account');
       accountButton.textContent = getInitials(displayName);
+
       accountButton.setAttribute(
         'aria-label',
         `Account settings. Signed in as ${email || displayName}`
       );
+
       accountButton.title = `Signed in as ${email || displayName}`;
     }
 
@@ -1266,12 +1274,299 @@
     let currentUser = null;
     let authRequestInProgress = false;
 
+    // Used to prevent an old user's keybind request from
+    // overwriting the inputs after another account signs in.
+    let keybindLoadToken = 0;
+
+    // ==========================================
+    // KEYBINDING CONFIGURATION
+    // ==========================================
+
+    const DEFAULT_KEYBINDS = Object.freeze({
+      isolate: 'H',
+      fit: 'F',
+      toggle_lock: 'L',
+      reassemble: 'R',
+      measure: 'M',
+      mode_exterior: '1',
+      mode_xray: '2',
+      mode_framework: '3',
+      toggle_glass: 'G'
+    });
+
+    function getKeybindInputs() {
+      return Array.from(
+        document.querySelectorAll('#keybindForm input[data-action]')
+      );
+    }
+
+    function applyKeybinds(keybinds) {
+      getKeybindInputs().forEach(input => {
+        const action = input.dataset.action;
+        const value = keybinds?.[action];
+
+        input.value =
+          typeof value === 'string' && value.length === 1
+            ? value.toUpperCase()
+            : DEFAULT_KEYBINDS[action];
+      });
+    }
+
+    function validateKeybinds() {
+      const keybinds = {};
+      const usedKeys = new Map();
+
+      for (const input of getKeybindInputs()) {
+        const action = input.dataset.action;
+        const key = input.value.trim().toUpperCase();
+
+        if (!/^[A-Z0-9]$/.test(key)) {
+          return {
+            valid: false,
+            message: `Enter one letter or number for "${action}".`
+          };
+        }
+
+        if (usedKeys.has(key)) {
+          return {
+            valid: false,
+            message: `"${key}" is assigned to more than one action.`
+          };
+        }
+
+        usedKeys.set(key, action);
+        keybinds[action] = key;
+      }
+
+      return {
+        valid: true,
+        keybinds
+      };
+    }
+
+    async function loadKeybinds(user) {
+      const token = ++keybindLoadToken;
+
+      if (!user?.id || !user?.email) {
+        return;
+      }
+
+      const status = $('keybindMsg');
+      const saveButton = $('saveKeybindsBtn');
+
+      status.textContent = 'Loading your keybindings...';
+      status.style.color = 'var(--text-muted)';
+      saveButton.disabled = true;
+
+      try {
+        const { data, error } = await supabase
+          .from('user_keybinds')
+          .select('keybinds')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        // Ignore the result if the account changed while loading.
+        if (
+          token !== keybindLoadToken ||
+          currentUser?.id !== user.id
+        ) {
+          return;
+        }
+
+        if (data?.keybinds && typeof data.keybinds === 'object') {
+          applyKeybinds({
+            ...DEFAULT_KEYBINDS,
+            ...data.keybinds
+          });
+
+          status.textContent = 'Keybindings loaded from your account.';
+          status.style.color = '#4ade80';
+          return;
+        }
+
+        // No cloud record exists. Check for the old local version
+        // and migrate it to the new database table if available.
+        const oldLocalBinds = safeGet(`mm_keybinds_${user.email}`);
+
+        if (oldLocalBinds) {
+          try {
+            const parsed = JSON.parse(oldLocalBinds);
+            const migrated = {
+              ...DEFAULT_KEYBINDS
+            };
+
+            for (const action of Object.keys(DEFAULT_KEYBINDS)) {
+              if (
+                typeof parsed[action] === 'string' &&
+                /^[A-Za-z0-9]$/.test(parsed[action])
+              ) {
+                migrated[action] = parsed[action].toUpperCase();
+              }
+            }
+
+            const { error: migrationError } = await supabase
+              .from('user_keybinds')
+              .upsert({
+                user_id: user.id,
+                keybinds: migrated,
+                updated_at: new Date().toISOString()
+              }, {
+                onConflict: 'user_id'
+              });
+
+            if (migrationError) throw migrationError;
+
+            if (
+              token !== keybindLoadToken ||
+              currentUser?.id !== user.id
+            ) {
+              return;
+            }
+
+            applyKeybinds(migrated);
+
+            status.textContent =
+              'Previous keybindings migrated and saved to your account.';
+
+            status.style.color = '#4ade80';
+            return;
+
+          } catch (migrationError) {
+            console.error('Keybinding migration error:', migrationError);
+
+            if (
+              token !== keybindLoadToken ||
+              currentUser?.id !== user.id
+            ) {
+              return;
+            }
+
+            applyKeybinds(DEFAULT_KEYBINDS);
+
+            status.textContent =
+              'Could not migrate old keybindings. Default keys loaded.';
+
+            status.style.color = '#ff7772';
+            return;
+          }
+        }
+
+        applyKeybinds(DEFAULT_KEYBINDS);
+
+        status.textContent =
+          'Default keybindings loaded. Save to sync them to your account.';
+
+        status.style.color = 'var(--text-muted)';
+
+      } catch (error) {
+        console.error('Keybinding loading error:', error);
+
+        if (
+          token !== keybindLoadToken ||
+          currentUser?.id !== user.id
+        ) {
+          return;
+        }
+
+        applyKeybinds(DEFAULT_KEYBINDS);
+
+        status.textContent =
+          'Could not load cloud keybindings: ' + error.message;
+
+        status.style.color = '#ff7772';
+
+      } finally {
+        if (
+          token === keybindLoadToken &&
+          currentUser?.id === user.id
+        ) {
+          saveButton.disabled = false;
+        }
+      }
+    }
+
+    async function saveKeybinds() {
+      if (!currentUser?.id) {
+        $('keybindMsg').textContent = 'Please sign in first.';
+        return;
+      }
+
+      const validation = validateKeybinds();
+
+      if (!validation.valid) {
+        $('keybindMsg').textContent = validation.message;
+        $('keybindMsg').style.color = '#ff7772';
+        return;
+      }
+
+      const button = $('saveKeybindsBtn');
+      const status = $('keybindMsg');
+
+      button.disabled = true;
+      button.textContent = 'Saving...';
+
+      status.textContent = 'Saving keybindings to your account...';
+      status.style.color = 'var(--text-muted)';
+
+      try {
+        const userId = currentUser.id;
+        const keybinds = validation.keybinds;
+
+        const { error } = await supabase
+          .from('user_keybinds')
+          .upsert({
+            user_id: userId,
+            keybinds,
+            updated_at: new Date().toISOString()
+          }, {
+            onConflict: 'user_id'
+          });
+
+        if (error) throw error;
+
+        // Keep a local compatibility copy for older viewer code.
+        // The database remains the authoritative source.
+        safeSet(
+          `mm_keybinds_${currentUser.email}`,
+          JSON.stringify(keybinds)
+        );
+
+        status.textContent = 'Keybindings saved to your account successfully!';
+        status.style.color = '#4ade80';
+
+      } catch (error) {
+        console.error('Keybinding saving error:', error);
+
+        status.textContent =
+          'Could not save keybindings: ' + error.message;
+
+        status.style.color = '#ff7772';
+
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Save All Keybinds';
+      }
+    }
+
+    $('saveKeybindsBtn').addEventListener('click', saveKeybinds);
+
+    getKeybindInputs().forEach(input => {
+      input.addEventListener('input', () => {
+        input.value = input.value
+          .replace(/[^a-zA-Z0-9]/g, '')
+          .slice(0, 1)
+          .toUpperCase();
+      });
+    });
+
     // ==========================================
     // DASHBOARD RENDERING
     // ==========================================
 
     function showLoggedOut() {
-
+      keybindLoadToken++;
       currentUser = null;
 
       loggedOutCard.style.display = 'block';
@@ -1283,16 +1578,21 @@
       $('profileEmail').textContent = 'user@example.com';
       $('profileInitials').textContent = 'MM';
 
+      $('keybindMsg').textContent = '';
+      $('saveKeybindsBtn').disabled = false;
+
+      applyKeybinds(DEFAULT_KEYBINDS);
     }
 
     function showLoggedIn(user) {
-
       const normalizedUser = normalizeUser(user);
 
-      if (!normalizedUser || !normalizedUser.email) {
+      if (!normalizedUser || !normalizedUser.email || !normalizedUser.id) {
         showLoggedOut();
         return;
       }
+
+      const accountChanged = currentUser?.id !== normalizedUser.id;
 
       currentUser = normalizedUser;
 
@@ -1300,7 +1600,6 @@
       loggedInDashboard.style.display = 'block';
 
       const email = normalizedUser.email;
-
       const metadataName = getDisplayName(normalizedUser);
 
       const savedName =
@@ -1318,7 +1617,11 @@
       $('customTheme').value = savedTheme;
       applyTheme(savedTheme);
 
-      loadKeybinds(email);
+      if (accountChanged) {
+        applyKeybinds(DEFAULT_KEYBINDS);
+        loadKeybinds(normalizedUser);
+      }
+
       loadSavedLayouts(email);
       loadPreferences(email);
 
@@ -1330,20 +1633,16 @@
     // ==========================================
 
     tabs.forEach(tab => {
-
       tab.addEventListener('click', () => {
-
         tabs.forEach(item => item.classList.remove('active'));
 
         tab.classList.add('active');
-
         mode = tab.dataset.mode;
 
         setStatus('authError', '');
         setStatus('authSuccess', '');
 
         if (mode === 'register') {
-
           nameGroup.style.display = 'block';
 
           authCardTitle.textContent = 'Create your account';
@@ -1353,7 +1652,6 @@
           $('passInput').autocomplete = 'new-password';
 
         } else {
-
           nameGroup.style.display = 'none';
 
           authCardTitle.textContent = 'Sign in to your account';
@@ -1361,11 +1659,8 @@
 
           $('nameInput').required = false;
           $('passInput').autocomplete = 'current-password';
-
         }
-
       });
-
     });
 
     // ==========================================
@@ -1373,9 +1668,7 @@
     // ==========================================
 
     async function initAccountPage() {
-
       try {
-
         const result = await getSessionUser();
         const user = normalizeUser(result);
 
@@ -1395,7 +1688,6 @@
         return user;
 
       } catch (error) {
-
         console.error('Account initialization error:', error);
 
         showLoggedOut();
@@ -1408,7 +1700,6 @@
 
         return null;
       }
-
     }
 
     // ==========================================
@@ -1418,10 +1709,7 @@
     const {
       data: { subscription }
     } = supabase.auth.onAuthStateChange((event, session) => {
-
       const user = normalizeUser(session?.user);
-
-      currentUser = user;
 
       if (user) {
         showLoggedIn(user);
@@ -1429,13 +1717,11 @@
         showLoggedOut();
       }
 
-      // Keep the shared auth helper in sync.
       Promise.resolve(updateAccountUI(user)).catch(error => {
         console.warn('Could not update shared account UI:', error);
       });
 
       console.log('ModelMotion authentication event:', event);
-
     });
 
     // ==========================================
@@ -1449,7 +1735,6 @@
     // ==========================================
 
     authForm.addEventListener('submit', async event => {
-
       event.preventDefault();
 
       if (authRequestInProgress) return;
@@ -1476,31 +1761,21 @@
       submitBtn.textContent = 'Please wait...';
 
       try {
-
         if (mode === 'register') {
-
           const { data, error } = await supabase.auth.signUp({
-
             email,
             password,
-
             options: {
               data: {
                 full_name: fullName
               },
-
-              // This must match a URL permitted in Supabase
-              // Authentication > URL Configuration.
               emailRedirectTo: window.location.origin + '/account.html'
-
             }
-
           });
 
           if (error) throw error;
 
           if (data.session && data.user) {
-
             setStatus(
               'authSuccess',
               'Account created successfully!',
@@ -1510,17 +1785,14 @@
             showLoggedIn(data.user);
 
           } else {
-
             setStatus(
               'authSuccess',
               'Account created! Check your email and confirm your address before signing in.',
               'success'
             );
-
           }
 
         } else {
-
           const { data, error } =
             await supabase.auth.signInWithPassword({
               email,
@@ -1540,11 +1812,9 @@
           );
 
           showLoggedIn(data.user);
-
         }
 
       } catch (error) {
-
         console.error('Authentication error:', error);
 
         setStatus(
@@ -1554,15 +1824,12 @@
         );
 
       } finally {
-
         authRequestInProgress = false;
         submitBtn.disabled = false;
 
         submitBtn.textContent =
           mode === 'register' ? 'Create Account' : 'Sign In';
-
       }
-
     });
 
     // ==========================================
@@ -1570,7 +1837,6 @@
     // ==========================================
 
     $('logoutBtn').addEventListener('click', async event => {
-
       event.preventDefault();
 
       const button = event.currentTarget;
@@ -1579,7 +1845,6 @@
       button.textContent = 'Signing out...';
 
       try {
-
         const { error } = await supabase.auth.signOut();
 
         if (error) throw error;
@@ -1587,19 +1852,20 @@
         currentUser = null;
         showLoggedOut();
 
-        setStatus('authSuccess', 'You have signed out successfully.', 'success');
+        setStatus(
+          'authSuccess',
+          'You have signed out successfully.',
+          'success'
+        );
 
       } catch (error) {
-
         console.error('Logout error:', error);
 
         button.disabled = false;
         button.textContent = 'Sign Out of Workspace';
 
         alert('Unable to sign out: ' + error.message);
-
       }
-
     });
 
     // ==========================================
@@ -1607,7 +1873,6 @@
     // ==========================================
 
     $('customizationForm').addEventListener('submit', async event => {
-
       event.preventDefault();
 
       if (!currentUser) {
@@ -1622,25 +1887,19 @@
         email.split('@')[0];
 
       const newTheme = $('customTheme').value;
-
       const status = $('customStatus');
 
       status.textContent = 'Saving...';
 
       try {
-
-        // Save the display name locally for this browser.
         if (!safeSet(`mm_displayname_${email}`, newName)) {
           throw new Error('Could not save the display name locally.');
         }
 
-        // Save the display name to Supabase user metadata.
         const { data, error } = await supabase.auth.updateUser({
-
           data: {
             full_name: newName
           }
-
         });
 
         if (error) throw error;
@@ -1649,7 +1908,6 @@
           currentUser = data.user;
         }
 
-        // Save the theme locally.
         if (!safeSet('mm_global_theme', newTheme)) {
           throw new Error('Could not save the theme locally.');
         }
@@ -1680,83 +1938,18 @@
         status.textContent = 'Customization saved successfully!';
 
       } catch (error) {
-
         console.error('Customization error:', error);
 
         status.textContent =
           'Error saving customization: ' + error.message;
-
       }
-
     });
-
-    // ==========================================
-    // KEYBINDINGS
-    // ==========================================
-
-    $('saveKeybindsBtn').addEventListener('click', event => {
-
-      event.preventDefault();
-
-      if (!currentUser) return;
-
-      const email = currentUser.email;
-      const keybinds = {};
-
-      document.querySelectorAll('#keybindForm input').forEach(input => {
-
-        keybinds[input.dataset.action] =
-          input.value.trim().toUpperCase() ||
-          input.defaultValue;
-
-      });
-
-      const saved = safeSet(
-        `mm_keybinds_${email}`,
-        JSON.stringify(keybinds)
-      );
-
-      $('keybindMsg').textContent = saved
-        ? 'Keybindings saved successfully!'
-        : 'Could not save keybindings.';
-
-    });
-
-    function loadKeybinds(email) {
-
-      const savedBinds = safeGet(`mm_keybinds_${email}`);
-
-      if (!savedBinds) return;
-
-      try {
-
-        const parsed = JSON.parse(savedBinds);
-
-        document.querySelectorAll('#keybindForm input')
-          .forEach(input => {
-
-            const action = input.dataset.action;
-
-            if (typeof parsed[action] === 'string') {
-              input.value = parsed[action].slice(0, 1).toUpperCase();
-            }
-
-          });
-
-      } catch (error) {
-
-        console.error('Keybinding loading error:', error);
-
-      }
-
-    }
 
     // ==========================================
     // VIEWER PREFERENCES
     // ==========================================
 
     function loadPreferences(email) {
-
       const units =
         safeGet(`mm_pref_units_${email}`) ||
         safeGet('mm_pref_units') ||
@@ -1774,17 +1967,14 @@
       $('prefLock').value = ['on', 'off'].includes(lock)
         ? lock
         : 'on';
-
     }
 
     $('savePrefsBtn').addEventListener('click', event => {
-
       event.preventDefault();
 
       if (!currentUser) return;
 
       const email = currentUser.email;
-
       const units = $('prefUnits').value;
       const lock = $('prefLock').value;
 
@@ -1792,18 +1982,16 @@
         safeSet(`mm_pref_units_${email}`, units) &&
         safeSet(`mm_pref_lock_${email}`, lock);
 
-      // Keep legacy keys for compatibility with existing pages.
+      // Retain legacy keys for compatibility with existing pages.
       safeSet('mm_pref_units', units);
       safeSet('mm_pref_lock', lock);
 
       $('prefsStatus').textContent = savedAccountSettings
         ? 'Preferences saved!'
         : 'Could not save preferences.';
-
     });
 
     $('resetDefaultsBtn').addEventListener('click', event => {
-
       event.preventDefault();
 
       if (!currentUser) return;
@@ -1820,7 +2008,6 @@
       safeSet('mm_pref_lock', 'on');
 
       $('prefsStatus').textContent = 'Preferences reset to default.';
-
     });
 
     // ==========================================
@@ -1828,7 +2015,6 @@
     // ==========================================
 
     function loadSavedLayouts(email) {
-
       const container = $('savedLayoutsContainer');
 
       container.replaceChildren();
@@ -1836,9 +2022,7 @@
       let count = 0;
 
       try {
-
         for (let i = 0; i < localStorage.length; i++) {
-
           const key = localStorage.key(i);
 
           if (!key || !key.startsWith(`mm_layout_${email}_`)) {
@@ -1891,27 +2075,21 @@
           deleteBtn.textContent = 'Delete';
 
           deleteBtn.addEventListener('click', () => {
-
             safeRemove(key);
             loadSavedLayouts(email);
-
           });
 
           actions.append(launch, deleteBtn);
           row.append(info, actions);
 
           container.appendChild(row);
-
         }
 
       } catch (error) {
-
         console.error('Saved layouts loading error:', error);
-
       }
 
       if (count === 0) {
-
         const message = document.createElement('p');
 
         message.style.cssText =
@@ -1921,9 +2099,7 @@
           'No custom layout configurations saved yet.';
 
         container.appendChild(message);
-
       }
-
     }
 
     // ==========================================
@@ -1931,7 +2107,6 @@
     // ==========================================
 
     $('updatePassForm').addEventListener('submit', async event => {
-
       event.preventDefault();
 
       if (!currentUser) {
@@ -1961,7 +2136,6 @@
       }
 
       try {
-
         const { error } = await supabase.auth.updateUser({
           password: newPassword
         });
@@ -1977,7 +2151,6 @@
         $('newPassInput').value = '';
 
       } catch (error) {
-
         console.error('Password update error:', error);
 
         setStatus(
@@ -1987,14 +2160,11 @@
         );
 
       } finally {
-
         if (button) {
           button.disabled = false;
           button.textContent = 'Update Password';
         }
-
       }
-
     });
 
     // ==========================================
