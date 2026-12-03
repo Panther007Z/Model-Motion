@@ -294,7 +294,6 @@ progress{width:100%;height:3px;accent-color:var(--red);margin-top:10px;backgroun
 
     <div class="section">
       <h3>Camera Presets</h3>
-      <!-- Clean 2x2 Camera Presets Grid -->
       <div class="btnrow" style="grid-template-columns: 1fr 1fr; gap: 6px;">
         <button id="camFront">Front <span class="kbd-badge" data-action="view_front">F</span></button>
         <button id="camSide">Side <span class="kbd-badge" data-action="view_side">S</span></button>
@@ -712,10 +711,8 @@ async function loadModel(modelFileOrUrl){
       const url=URL.createObjectURL(modelFileOrUrl);
       try{result=await loader.loadAsync(url);}finally{URL.revokeObjectURL(url);}
     }else{
-      // Validate fetch existence first
       const checkRes = await fetch(modelFileOrUrl, { method: 'HEAD' }).catch(() => null);
       if (checkRes && !checkRes.ok && modelFileOrUrl !== './mclaren-mp4-4.glb') {
-        console.warn(`Model ${modelFileOrUrl} not found, falling back to default mclaren-mp4-4.glb`);
         modelFileOrUrl = './mclaren-mp4-4.glb';
       }
 
@@ -791,7 +788,6 @@ $('explodeSlider').oninput = (e) => {
   }
 };
 
-// Cross-section clipping slider reset handler with safe boundary checks
 ['X', 'Y', 'Z'].forEach((axis, i) => {
   $('clip' + axis).oninput = (e) => {
     const val = +e.target.value;
