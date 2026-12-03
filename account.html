@@ -312,39 +312,7 @@
       place-items: center;
     }
     .profile-meta h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
-    .profile-meta-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); }
-    
-    /* Copy Email Button Styling */
-    .copy-email-btn {
-      background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 2px;
-      display: inline-flex; align-items: center; transition: color 0.15s; position: relative;
-    }
-    .copy-email-btn:hover { color: #fff; }
-    .copy-tooltip {
-      position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%);
-      background: #1c202b; color: #4ade80; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px;
-      white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s; border: 1px solid var(--border);
-    }
-    .copy-email-btn.copied .copy-tooltip { opacity: 1; }
-
-    /* Password Strength Meter */
-    .password-strength-meter { height: 4px; width: 100%; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 8px; overflow: hidden; }
-    .password-strength-fill { height: 100%; width: 0%; transition: width 0.3s, background 0.3s; }
-    .password-strength-text { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; display: block; }
-
-    /* Modal Overlay for Shortcuts */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
-      z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-content {
-      background: #12141c; border: 1px solid var(--border-hover); border-radius: 16px;
-      width: 100%; max-width: 440px; padding: 28px; box-shadow: 0 24px 48px rgba(0,0,0,0.8);
-    }
-    .shortcut-table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 0.88rem; }
-    .shortcut-table th, .shortcut-table td { padding: 8px 0; border-bottom: 1px solid var(--border); text-align: left; }
-    .shortcut-table th { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .shortcut-key { background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-weight: 700; color: #fff; font-family: monospace; }
+    .profile-meta span { font-size: 0.85rem; color: var(--text-muted); }
 
     .badge {
       display: inline-block;
@@ -365,6 +333,24 @@
       gap: 16px;
     }
 
+    .keybind-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .keybind-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 9px;
+    }
+    .keybind-row label { font-size: 0.82rem; color: var(--text-muted); margin: 0; text-transform: none; }
+    .keybind-row input { width: 44px; text-align: center; text-transform: uppercase; font-weight: 700; padding: 6px; }
+
     .layout-row {
       display: flex;
       align-items: center;
@@ -378,7 +364,7 @@
     }
 
     @media (max-width: 820px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .keybind-grid { grid-template-columns: 1fr; }
       .nav-links, .search-pill { display: none; }
     }
   </style>
@@ -428,10 +414,7 @@
         <h1>Account &amp; Workspace</h1>
         <p>Manage your Supabase cloud profile, preferences, and saved layouts.</p>
       </div>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" class="btn" id="openShortcutsModal">View Shortcuts</button>
-        <a href="viewer.html" class="btn btn-primary">Open 3D Viewer &rarr;</a>
-      </div>
+      <a href="viewer.html" class="btn btn-primary">Open 3D Viewer &rarr;</a>
     </div>
 
     <!-- LOGGED OUT VIEW -->
@@ -468,30 +451,71 @@
     <!-- LOGGED IN DASHBOARD VIEW -->
     <div id="loggedInDashboard" style="display:none;">
       
-      <!-- Profile Overview Card with Copy Email Button -->
+      <!-- Profile Overview Card -->
       <div class="card">
         <div class="profile-header">
           <div class="profile-info">
             <div class="avatar-lg" id="profileInitials">MM</div>
             <div class="profile-meta">
               <h3 id="profileName">User Name</h3>
-              <div class="profile-meta-row">
-                <span id="profileEmail">user@example.com</span>
-                <button type="button" class="copy-email-btn" id="copyEmailBtn" title="Copy email">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span class="copy-tooltip">Copied!</span>
-                </button>
-              </div>
+              <span id="profileEmail">user@example.com</span>
             </div>
           </div>
-          <span class="badge">Pro Engineering Tier</span>
+          <span class="badge" id="tierBadge">Pro Engineering Tier</span>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-danger" id="logoutBtn">Sign Out of Workspace</button>
         </div>
       </div>
 
-      <!-- Security & Password Card with Live Strength Bar -->
+      <!-- Workspace Customization Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Workspace Customization</h2>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Personalize your dashboard profile</span>
+        </div>
+        <form id="customizationForm">
+          <div class="grid-2">
+            <div class="field">
+              <label>Display Name</label>
+              <input type="text" id="customDisplayName" placeholder="Enter display name" />
+            </div>
+            <div class="field">
+              <label>Accent Theme</label>
+              <select id="customTheme">
+                <option value="#e10600">Motorsport Red (Default)</option>
+                <option value="#0055ff">Electric Blue</option>
+                <option value="#f59e0b">Carbon Amber</option>
+                <option value="#10b981">Emerald Tech</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:10px;">Save Customization</button>
+          <span id="customStatus" style="font-size:0.8rem; color:var(--text-muted); margin-left:12px;"></span>
+        </form>
+      </div>
+
+      <!-- Keybindings Configuration Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Viewer Custom Keybindings</h2>
+          <span style="font-size:0.78rem; color:var(--text-muted);">Saved to profile cache</span>
+        </div>
+        <div class="keybind-grid" id="keybindForm">
+          <div class="keybind-row"><label>Isolate Component</label><input type="text" maxlength="1" data-action="isolate" value="H"></div>
+          <div class="keybind-row"><label>Fit View / Reset</label><input type="text" maxlength="1" data-action="fit" value="F"></div>
+          <div class="keybind-row"><label>Toggle Part Lock</label><input type="text" maxlength="1" data-action="toggle_lock" value="L"></div>
+          <div class="keybind-row"><label>Reassemble Model</label><input type="text" maxlength="1" data-action="reassemble" value="R"></div>
+          <div class="keybind-row"><label>Measurement Tool</label><input type="text" maxlength="1" data-action="measure" value="M"></div>
+          <div class="keybind-row"><label>Exterior Mode</label><input type="text" maxlength="1" data-action="mode_exterior" value="1"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+          <button type="button" class="btn btn-primary" id="saveKeybindsBtn">Save Keybindings</button>
+          <span id="keybindMsg" style="font-size:0.8rem; color:var(--text-muted);"></span>
+        </div>
+      </div>
+
+      <!-- Security & Password Card -->
       <div class="card">
         <div class="card-header">
           <h2>Security Credentials</h2>
@@ -500,10 +524,6 @@
           <div class="field">
             <label>New Password</label>
             <input type="password" id="newPassInput" required minlength="6" placeholder="Enter new password" />
-            <div class="password-strength-meter">
-              <div class="password-strength-fill" id="strengthFill"></div>
-            </div>
-            <span class="password-strength-text" id="strengthText">Enter at least 6 characters</span>
           </div>
           <div class="msg error" id="passError"></div>
           <div class="msg success" id="passSuccess"></div>
@@ -511,7 +531,7 @@
         </form>
       </div>
 
-      <!-- Viewer Preferences Card with Reset Defaults Button -->
+      <!-- Viewer Preferences Card -->
       <div class="card">
         <div class="card-header">
           <h2>3D Viewer Preferences</h2>
@@ -554,37 +574,10 @@
     </div>
   </main>
 
-  <!-- Keyboard Shortcuts Modal -->
-  <div class="modal-overlay" id="shortcutsModal">
-    <div class="modal-content">
-      <div class="card-header" style="margin-bottom: 14px;">
-        <h2>Viewer Quick Shortcuts</h2>
-        <button type="button" class="btn" id="closeModalBtn" style="padding: 4px 10px; font-size: 0.75rem;">Close</button>
-      </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">Use these hotkeys while navigating engineering models in the 3D viewer:</p>
-      <table class="shortcut-table">
-        <thead>
-          <tr><th>Action</th><th>Key</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Isolate Selected Part</td><td><span class="shortcut-key">H</span></td></tr>
-          <tr><td>Fit View / Reset Camera</td><td><span class="shortcut-key">F</span></td></tr>
-          <tr><td>Toggle Part Lock</td><td><span class="shortcut-key">L</span></td></tr>
-          <tr><td>Reassemble Model</td><td><span class="shortcut-key">R</span></td></tr>
-          <tr><td>Measurement Tool</td><td><span class="shortcut-key">M</span></td></tr>
-          <tr><td>Exterior Mode</td><td><span class="shortcut-key">1</span></td></tr>
-          <tr><td>X-Ray Mode</td><td><span class="shortcut-key">2</span></td></tr>
-          <tr><td>Framework Mode</td><td><span class="shortcut-key">3</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
   <script type="module" src="./auth.js"></script>
   <script type="module">
     import { supabase, getSessionUser } from './auth.js';
 
-    // Model catalog for instant search popup in header
     const modelCatalog = [
       { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
       { name: "Rolls-Royce RB211", category: "Aviation", file: "rolls-royce-rb211" },
@@ -603,11 +596,7 @@
         searchPopup.innerHTML = '';
         return;
       }
-
-      const filtered = modelCatalog.filter(m => 
-        m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query)
-      );
-
+      const filtered = modelCatalog.filter(m => m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query));
       if (filtered.length > 0) {
         searchPopup.innerHTML = filtered.map(m => `
           <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
@@ -625,59 +614,6 @@
     document.addEventListener('click', (e) => {
       if (!searchInput.contains(e.target) && !searchPopup.contains(e.target)) {
         searchPopup.style.display = 'none';
-      }
-    });
-
-    // Shortcuts Modal Logic
-    const modal = document.getElementById('shortcutsModal');
-    document.getElementById('openShortcutsModal').onclick = () => modal.style.display = 'flex';
-    document.getElementById('closeModalBtn').onclick = () => modal.style.display = 'none';
-    modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
-
-    // Copy Email Logic
-    document.getElementById('copyEmailBtn').onclick = () => {
-      const emailText = document.getElementById('profileEmail').textContent;
-      navigator.clipboard.writeText(emailText).then(() => {
-        const btn = document.getElementById('copyEmailBtn');
-        btn.classList.add('copied');
-        setTimeout(() => btn.classList.remove('copied'), 2000);
-      });
-    };
-
-    // Live Password Strength Indicator Logic
-    const passInput = document.getElementById('newPassInput');
-    const strengthFill = document.getElementById('strengthFill');
-    const strengthText = document.getElementById('strengthText');
-
-    passInput.addEventListener('input', () => {
-      const val = passInput.value;
-      if (!val) {
-        strengthFill.style.width = '0%';
-        strengthText.textContent = 'Enter at least 6 characters';
-        return;
-      }
-      let score = 0;
-      if (val.length >= 6) score++;
-      if (val.length >= 10) score++;
-      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
-      if (/[^A-Za-z0-9]/.test(val)) score++;
-
-      if (score === 1) {
-        strengthFill.style.width = '33%';
-        strengthFill.style.background = '#ff4d4d';
-        strengthText.textContent = 'Weak password';
-      } else if (score === 2 || score === 3) {
-        strengthFill.style.width = '66%';
-        strengthFill.style.background = '#f59e0b';
-        strengthText.textContent = 'Moderate strength';
-      } else if (score >= 4) {
-        strengthFill.style.width = '100%';
-        strengthFill.style.background = '#4ade80';
-        strengthText.textContent = 'Strong password';
-      } else {
-        strengthFill.style.width = '20%';
-        strengthFill.style.background = '#ff4d4d';
-        strengthText.textContent = 'Too short';
       }
     });
 
@@ -722,11 +658,19 @@
         loggedInDashboard.style.display = 'block';
         
         const email = user.email;
-        const name = user.user_metadata?.full_name || email.split('@')[0];
-        document.getElementById('profileName').textContent = name;
+        const savedName = localStorage.getItem(`mm_displayname_${email}`) || user.user_metadata?.full_name || email.split('@')[0];
+        
+        document.getElementById('profileName').textContent = savedName;
         document.getElementById('profileEmail').textContent = email;
-        document.getElementById('profileInitials').textContent = name.slice(0, 2).toUpperCase();
+        document.getElementById('profileInitials').textContent = savedName.slice(0, 2).toUpperCase();
+        document.getElementById('customDisplayName').value = savedName;
 
+        // Apply saved accent theme if present
+        const savedTheme = localStorage.getItem(`mm_theme_${email}`) || '#e10600';
+        document.getElementById('customTheme').value = savedTheme;
+        document.documentElement.style.setProperty('--accent', savedTheme);
+
+        loadKeybinds(email);
         loadSavedLayouts(email);
         loadPreferences();
       } else {
@@ -736,6 +680,57 @@
     }
 
     initAccountPage();
+
+    // Customization Form Handler
+    document.getElementById('customizationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = await getSessionUser();
+      if (!user) return;
+
+      const newName = document.getElementById('customDisplayName').value.trim() || user.email.split('@')[0];
+      const newTheme = document.getElementById('customTheme').value;
+
+      localStorage.setItem(`mm_displayname_${user.email}`, newName);
+      localStorage.setItem(`mm_theme_${user.email}`, newTheme);
+
+      document.getElementById('profileName').textContent = newName;
+      document.getElementById('profileInitials').textContent = newName.slice(0, 2).toUpperCase();
+      document.documentElement.style.setProperty('--accent', newTheme);
+
+      const status = document.getElementById('customStatus');
+      status.textContent = 'Customization saved!';
+      setTimeout(() => status.textContent = '', 2500);
+    });
+
+    // Save Keybindings Handler
+    document.getElementById('saveKeybindsBtn').onclick = async (e) => {
+      e.preventDefault();
+      const user = await getSessionUser();
+      if (!user) return;
+
+      const keybinds = {};
+      document.querySelectorAll('#keybindForm input').forEach(input => {
+        keybinds[input.dataset.action] = input.value.trim().toUpperCase() || input.defaultValue;
+      });
+
+      localStorage.setItem(`mm_keybinds_${user.email}`, JSON.stringify(keybinds));
+      const msg = document.getElementById('keybindMsg');
+      msg.textContent = 'Keybindings saved successfully!';
+      setTimeout(() => msg.textContent = '', 2500);
+    };
+
+    function loadKeybinds(email) {
+      const savedBinds = localStorage.getItem(`mm_keybinds_${email}`);
+      if (savedBinds) {
+        try {
+          const parsed = JSON.parse(savedBinds);
+          document.querySelectorAll('#keybindForm input').forEach(input => {
+            const action = input.dataset.action;
+            if (parsed[action]) input.value = parsed[action];
+          });
+        } catch(e) {}
+      }
+    }
 
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -788,8 +783,6 @@
       } else {
         passSuccess.textContent = 'Password updated successfully.';
         document.getElementById('newPassInput').value = '';
-        strengthFill.style.width = '0%';
-        strengthText.textContent = 'Enter at least 6 characters';
       }
     });
 
@@ -811,7 +804,6 @@
       setTimeout(() => status.textContent = '', 2500);
     };
 
-    // Reset Defaults Button Logic
     document.getElementById('resetDefaultsBtn').onclick = (e) => {
       e.preventDefault();
       localStorage.removeItem('mm_pref_units');
