@@ -171,7 +171,7 @@
       position: relative;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       background:
-        radial-gradient(circle at 65% 50%, rgba(225, 6, 0, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 65% 50%, color-mix(in srgb, var(--accent) 15%, transparent) 0%, transparent 50%),
         linear-gradient(180deg, #0b0c10 0%, #060709 100%);
       overflow: hidden;
     }
@@ -181,7 +181,7 @@
       left: 50%;
       width: 160px;
       height: 140%;
-      background: linear-gradient(180deg, rgba(225, 6, 0, 0.09), rgba(225, 6, 0, 0.01));
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 25%, transparent), color-mix(in srgb, var(--accent) 3%, transparent));
       transform: rotate(24deg);
       pointer-events: none;
       z-index: 1;
@@ -278,10 +278,10 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 8px 24px rgba(225, 6, 0, 0.32);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent);
       transition: background 0.2s, transform 0.15s;
     }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 85%, white); transform: translateY(-1px); }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -544,7 +544,7 @@
       min-height: 205px;
       transition: border-color 0.25s;
     }
-    .featured-card:hover { border-color: rgba(225, 6, 0, 0.45); }
+    .featured-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
     .featured-top {
       position: relative;
       z-index: 3;
@@ -653,8 +653,8 @@
       transform: translateY(-2px);
     }
     .latest-card.featured-new {
-      border-color: rgba(225, 6, 0, 0.55);
-      background: linear-gradient(180deg, rgba(225, 6, 0, 0.12) 0%, #111319 100%);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, transparent) 0%, #111319 100%);
     }
     .badge-new {
       position: absolute;
@@ -693,6 +693,13 @@
       .nav-links, .search-pill { display: none; }
     }
   </style>
+  <script>
+    // Prevent theme flash on load
+    (function() {
+      const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
+      document.documentElement.style.setProperty('--accent', savedTheme);
+    })();
+  </script>
 </head>
 <body>
 
@@ -1011,6 +1018,13 @@
 
   <script type="module" src="./auth.js"></script>
   <script>
+    // Live theme listener across tabs
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'mm_global_theme' && e.newValue) {
+        document.documentElement.style.setProperty('--accent', e.newValue);
+      }
+    });
+
     const modelCatalog = [
       { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
       { name: "Rolls-Royce RB211", category: "Aviation", file: "rolls-royce-rb211" },
