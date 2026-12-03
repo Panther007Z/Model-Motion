@@ -312,7 +312,39 @@
       place-items: center;
     }
     .profile-meta h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
-    .profile-meta span { font-size: 0.85rem; color: var(--text-muted); }
+    .profile-meta-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); }
+    
+    /* Copy Email Button Styling */
+    .copy-email-btn {
+      background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 2px;
+      display: inline-flex; align-items: center; transition: color 0.15s; position: relative;
+    }
+    .copy-email-btn:hover { color: #fff; }
+    .copy-tooltip {
+      position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%);
+      background: #1c202b; color: #4ade80; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px;
+      white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s; border: 1px solid var(--border);
+    }
+    .copy-email-btn.copied .copy-tooltip { opacity: 1; }
+
+    /* Password Strength Meter */
+    .password-strength-meter { height: 4px; width: 100%; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+    .password-strength-fill { height: 100%; width: 0%; transition: width 0.3s, background 0.3s; }
+    .password-strength-text { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; display: block; }
+
+    /* Modal Overlay for Shortcuts */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
+      z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-content {
+      background: #12141c; border: 1px solid var(--border-hover); border-radius: 16px;
+      width: 100%; max-width: 440px; padding: 28px; box-shadow: 0 24px 48px rgba(0,0,0,0.8);
+    }
+    .shortcut-table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 0.88rem; }
+    .shortcut-table th, .shortcut-table td { padding: 8px 0; border-bottom: 1px solid var(--border); text-align: left; }
+    .shortcut-table th { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .shortcut-key { background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-weight: 700; color: #fff; font-family: monospace; }
 
     .badge {
       display: inline-block;
@@ -380,7 +412,6 @@
         </div>
         <div class="search-results-popup" id="headerSearchPopup"></div>
 
-        <!-- Account button with locked active state styling -->
         <a href="account.html" class="icon-circle-btn active-account" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -397,7 +428,10 @@
         <h1>Account &amp; Workspace</h1>
         <p>Manage your Supabase cloud profile, preferences, and saved layouts.</p>
       </div>
-      <a href="viewer.html" class="btn btn-primary">Open 3D Viewer &rarr;</a>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn" id="openShortcutsModal">View Shortcuts</button>
+        <a href="viewer.html" class="btn btn-primary">Open 3D Viewer &rarr;</a>
+      </div>
     </div>
 
     <!-- LOGGED OUT VIEW -->
@@ -434,14 +468,20 @@
     <!-- LOGGED IN DASHBOARD VIEW -->
     <div id="loggedInDashboard" style="display:none;">
       
-      <!-- Profile Overview Card -->
+      <!-- Profile Overview Card with Copy Email Button -->
       <div class="card">
         <div class="profile-header">
           <div class="profile-info">
             <div class="avatar-lg" id="profileInitials">MM</div>
             <div class="profile-meta">
               <h3 id="profileName">User Name</h3>
-              <span id="profileEmail">user@example.com</span>
+              <div class="profile-meta-row">
+                <span id="profileEmail">user@example.com</span>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn" title="Copy email">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="copy-tooltip">Copied!</span>
+                </button>
+              </div>
             </div>
           </div>
           <span class="badge">Pro Engineering Tier</span>
@@ -451,7 +491,7 @@
         </div>
       </div>
 
-      <!-- Security & Password Card -->
+      <!-- Security & Password Card with Live Strength Bar -->
       <div class="card">
         <div class="card-header">
           <h2>Security Credentials</h2>
@@ -460,6 +500,10 @@
           <div class="field">
             <label>New Password</label>
             <input type="password" id="newPassInput" required minlength="6" placeholder="Enter new password" />
+            <div class="password-strength-meter">
+              <div class="password-strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="password-strength-text" id="strengthText">Enter at least 6 characters</span>
           </div>
           <div class="msg error" id="passError"></div>
           <div class="msg success" id="passSuccess"></div>
@@ -467,7 +511,7 @@
         </form>
       </div>
 
-      <!-- Viewer Preferences Card -->
+      <!-- Viewer Preferences Card with Reset Defaults Button -->
       <div class="card">
         <div class="card-header">
           <h2>3D Viewer Preferences</h2>
@@ -489,8 +533,11 @@
             </select>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" id="savePrefsBtn" style="margin-top:10px;">Save Preferences</button>
-        <span id="prefsStatus" style="font-size:0.8rem; color:var(--text-muted); margin-left:12px;"></span>
+        <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="savePrefsBtn">Save Preferences</button>
+          <button type="button" class="btn" id="resetDefaultsBtn" style="color: #ff7772; border-color: rgba(225,6,0,0.3);">Reset Defaults</button>
+          <span id="prefsStatus" style="font-size:0.8rem; color:var(--text-muted);"></span>
+        </div>
       </div>
 
       <!-- Saved Layouts Management Card -->
@@ -506,6 +553,32 @@
 
     </div>
   </main>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-overlay" id="shortcutsModal">
+    <div class="modal-content">
+      <div class="card-header" style="margin-bottom: 14px;">
+        <h2>Viewer Quick Shortcuts</h2>
+        <button type="button" class="btn" id="closeModalBtn" style="padding: 4px 10px; font-size: 0.75rem;">Close</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Use these hotkeys while navigating engineering models in the 3D viewer:</p>
+      <table class="shortcut-table">
+        <thead>
+          <tr><th>Action</th><th>Key</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Isolate Selected Part</td><td><span class="shortcut-key">H</span></td></tr>
+          <tr><td>Fit View / Reset Camera</td><td><span class="shortcut-key">F</span></td></tr>
+          <tr><td>Toggle Part Lock</td><td><span class="shortcut-key">L</span></td></tr>
+          <tr><td>Reassemble Model</td><td><span class="shortcut-key">R</span></td></tr>
+          <tr><td>Measurement Tool</td><td><span class="shortcut-key">M</span></td></tr>
+          <tr><td>Exterior Mode</td><td><span class="shortcut-key">1</span></td></tr>
+          <tr><td>X-Ray Mode</td><td><span class="shortcut-key">2</span></td></tr>
+          <tr><td>Framework Mode</td><td><span class="shortcut-key">3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
   <script type="module" src="./auth.js"></script>
   <script type="module">
@@ -555,6 +628,59 @@
       }
     });
 
+    // Shortcuts Modal Logic
+    const modal = document.getElementById('shortcutsModal');
+    document.getElementById('openShortcutsModal').onclick = () => modal.style.display = 'flex';
+    document.getElementById('closeModalBtn').onclick = () => modal.style.display = 'none';
+    modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+    // Copy Email Logic
+    document.getElementById('copyEmailBtn').onclick = () => {
+      const emailText = document.getElementById('profileEmail').textContent;
+      navigator.clipboard.writeText(emailText).then(() => {
+        const btn = document.getElementById('copyEmailBtn');
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 2000);
+      });
+    };
+
+    // Live Password Strength Indicator Logic
+    const passInput = document.getElementById('newPassInput');
+    const strengthFill = document.getElementById('strengthFill');
+    const strengthText = document.getElementById('strengthText');
+
+    passInput.addEventListener('input', () => {
+      const val = passInput.value;
+      if (!val) {
+        strengthFill.style.width = '0%';
+        strengthText.textContent = 'Enter at least 6 characters';
+        return;
+      }
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (score === 1) {
+        strengthFill.style.width = '33%';
+        strengthFill.style.background = '#ff4d4d';
+        strengthText.textContent = 'Weak password';
+      } else if (score === 2 || score === 3) {
+        strengthFill.style.width = '66%';
+        strengthFill.style.background = '#f59e0b';
+        strengthText.textContent = 'Moderate strength';
+      } else if (score >= 4) {
+        strengthFill.style.width = '100%';
+        strengthFill.style.background = '#4ade80';
+        strengthText.textContent = 'Strong password';
+      } else {
+        strengthFill.style.width = '20%';
+        strengthFill.style.background = '#ff4d4d';
+        strengthText.textContent = 'Too short';
+      }
+    });
+
     const loggedOutCard = document.getElementById('loggedOutCard');
     const loggedInDashboard = document.getElementById('loggedInDashboard');
     const tabs = document.querySelectorAll('.tab');
@@ -587,11 +713,8 @@
     });
 
     async function initAccountPage() {
-      // Ensure the account icon retains active-account styling post-load
       const accountBtn = document.getElementById('accountTriggerBtn');
-      if (accountBtn) {
-        accountBtn.classList.add('active-account');
-      }
+      if (accountBtn) accountBtn.classList.add('active-account');
 
       const user = await getSessionUser();
       if (user) {
@@ -602,11 +725,10 @@
         const name = user.user_metadata?.full_name || email.split('@')[0];
         document.getElementById('profileName').textContent = name;
         document.getElementById('profileEmail').textContent = email;
-        
-        // Strictly enforce text initials display
         document.getElementById('profileInitials').textContent = name.slice(0, 2).toUpperCase();
 
         loadSavedLayouts(email);
+        loadPreferences();
       } else {
         loggedOutCard.style.display = 'block';
         loggedInDashboard.style.display = 'none';
@@ -666,8 +788,17 @@
       } else {
         passSuccess.textContent = 'Password updated successfully.';
         document.getElementById('newPassInput').value = '';
+        strengthFill.style.width = '0%';
+        strengthText.textContent = 'Enter at least 6 characters';
       }
     });
+
+    function loadPreferences() {
+      const units = localStorage.getItem('mm_pref_units') || 'mm';
+      const lock = localStorage.getItem('mm_pref_lock') || 'on';
+      document.getElementById('prefUnits').value = units;
+      document.getElementById('prefLock').value = lock;
+    }
 
     document.getElementById('savePrefsBtn').onclick = (e) => {
       e.preventDefault();
@@ -677,6 +808,18 @@
       localStorage.setItem('mm_pref_lock', lock);
       const status = document.getElementById('prefsStatus');
       status.textContent = 'Preferences saved!';
+      setTimeout(() => status.textContent = '', 2500);
+    };
+
+    // Reset Defaults Button Logic
+    document.getElementById('resetDefaultsBtn').onclick = (e) => {
+      e.preventDefault();
+      localStorage.removeItem('mm_pref_units');
+      localStorage.removeItem('mm_pref_lock');
+      document.getElementById('prefUnits').value = 'mm';
+      document.getElementById('prefLock').value = 'on';
+      const status = document.getElementById('prefsStatus');
+      status.textContent = 'Preferences reset to default.';
       setTimeout(() => status.textContent = '', 2500);
     };
 
