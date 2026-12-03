@@ -146,6 +146,7 @@
     .search-result-item:last-child { border-bottom: none; }
     .search-result-item:hover { background: var(--bg-card-hover); color: var(--accent); }
 
+    /* Account button: Grayish-black fill with red outline when active on account page */
     .icon-circle-btn {
       width: 38px;
       height: 38px;
@@ -164,10 +165,11 @@
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
     }
-    .icon-circle-btn.active {
-      border-color: var(--accent);
-      background: rgba(225, 6, 0, 0.15);
+    .icon-circle-btn.active-account {
+      background: #12141c;
+      border: 1.5px solid var(--accent);
       color: var(--accent);
+      box-shadow: 0 0 12px rgba(225, 6, 0, 0.25);
     }
 
     main {
@@ -367,7 +369,6 @@
         <div class="brand-wordmark">Model<span>Motion</span></div>
       </a>
 
-      <!-- Cleaned up navigation items matching library/viewer pages -->
       <nav class="nav-links">
         <a href="index.html" class="nav-item">Explore</a>
         <a href="library.html" class="nav-item">Library</a>
@@ -381,7 +382,8 @@
         </div>
         <div class="search-results-popup" id="headerSearchPopup"></div>
 
-        <a href="account.html" class="icon-circle-btn active" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
+        <!-- Account button with active-account class (grayish black fill + red outline) -->
+        <a href="account.html" class="icon-circle-btn active-account" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
