@@ -165,7 +165,6 @@
       background: rgba(255, 255, 255, 0.09);
       transform: translateY(-1px);
     }
-    /* Dynamic Theme-Synced Account Badge */
     .icon-circle-btn.active-account {
       background: var(--accent);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
@@ -246,7 +245,6 @@
     }
   </style>
   <script>
-    // Prevent theme flash on load & handle live theme sync
     (function() {
       const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
       document.documentElement.style.setProperty('--accent', savedTheme);
@@ -354,28 +352,40 @@
   <script type="module">
     import { getLoggedInUserEmail, getLoggedInUserName, getSessionUser } from './auth.js';
 
-    // Live theme listener across tabs
     window.addEventListener('storage', (e) => {
       if (e.key === 'mm_global_theme' && e.newValue) {
         document.documentElement.style.setProperty('--accent', e.newValue);
+        const btn = document.getElementById('accountTriggerBtn');
+        if (btn && btn.classList.contains('active-account')) {
+          btn.style.background = e.newValue;
+        }
       }
     });
 
     async function checkAccountButton() {
-      const email = await getLoggedInUserEmail();
-      const name = await getLoggedInUserName();
-      const user = await getSessionUser();
-      const accountBtn = document.getElementById('accountTriggerBtn');
-      if (!accountBtn) return;
+      try {
+        const email = await getLoggedInUserEmail();
+        const name = await getLoggedInUserName();
+        const user = await getSessionUser();
+        const accountBtn = document.getElementById('accountTriggerBtn');
+        if (!accountBtn) return;
 
-      const userEmail = email || user?.email;
-      if (userEmail || name) {
-        const displayName = name || localStorage.getItem(`mm_displayname_${userEmail}`) || userEmail.split('@')[0];
-        const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-        
-        accountBtn.classList.add('active-account');
-        accountBtn.innerHTML = initials;
-        accountBtn.title = `Signed in as ${userEmail || displayName}`;
+        const userEmail = email || user?.email;
+        if (userEmail || name) {
+          const displayName = name || localStorage.getItem(`mm_displayname_${userEmail}`) || userEmail.split('@')[0];
+          const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+          
+          accountBtn.classList.add('active-account');
+          accountBtn.style.background = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e10600';
+          accountBtn.style.color = '#fff';
+          accountBtn.style.border = '1.5px solid rgba(255,255,255,0.35)';
+          accountBtn.style.fontWeight = '800';
+          accountBtn.style.fontSize = '0.75rem';
+          accountBtn.innerHTML = initials;
+          accountBtn.title = `Signed in as ${userEmail || displayName}`;
+        }
+      } catch (err) {
+        console.error("Auth check failed:", err);
       }
     }
     checkAccountButton();
@@ -423,7 +433,6 @@
       });
     }
 
-    // Handle URL ?q= parameter filter on library page load
     const urlParams = new URLSearchParams(window.location.search);
     const qParam = urlParams.get('q');
     if (qParam && searchInput) {
