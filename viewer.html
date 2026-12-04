@@ -87,6 +87,7 @@ align-items:center;
 gap:32px;
 margin:auto;
 white-space:nowrap;
+flex-shrink:0;
 }
 .nav-item{
 position:relative;
@@ -114,7 +115,7 @@ align-items:center;
 gap:12px;
 white-space:nowrap;
 position:relative;
-flex-shrink:0;
+flex:0 0 auto;
 }
 .search-pill{
 display:flex;
@@ -217,6 +218,45 @@ background:rgba(255,255,255,.10);
 border-color:var(--red);
 color:var(--red);
 box-shadow:0 0 16px color-mix(in srgb,var(--red) 35%,transparent);
+}
+.headright .search-pill{
+box-sizing:border-box;
+flex:0 0 220px;
+width:220px;
+min-width:220px;
+height:38px;
+padding:8px 16px;
+}
+.headright .icon-circle-btn{
+box-sizing:border-box;
+display:grid;
+place-items:center;
+flex:0 0 38px;
+width:38px;
+min-width:38px;
+max-width:38px;
+height:38px;
+min-height:38px;
+padding:0;
+line-height:1;
+overflow:hidden;
+}
+.headright .icon-circle-btn.active-account,
+.headright .icon-circle-btn.active-account:hover{
+background:var(--red);
+border:1.5px solid rgba(255,255,255,.35);
+color:#fff;
+box-shadow:0 0 16px color-mix(in srgb,var(--red) 45%,transparent);
+font-size:.75rem;
+font-weight:800;
+letter-spacing:.02em;
+transform:none;
+}
+.headright .icon-circle-btn svg{
+display:block;
+width:18px;
+height:18px;
+flex:none;
 }
 main{
 height:calc(100% - 70px);
@@ -527,6 +567,7 @@ header{padding:0 14px;gap:10px}
 .nav-links{gap:12px}
 .nav-item{font-size:11px;padding:22px 0}
 .search-pill{width:38px;padding:8px}
+.headright .search-pill{flex:0 0 38px;width:38px;min-width:38px;height:38px;padding:8px}
 .search-pill input{display:none}
 .search-results-popup{display:none!important}
 main{grid-template-columns:1fr;height:calc(100% - 70px)}
@@ -722,7 +763,6 @@ document.documentElement.dataset.theme=mode;
 </div>
 </div>
 <script>
-/* Only models that are actually available should appear in Viewer search. */
 const modelCatalog = [
 {
 name: 'McLaren MP4/4',
@@ -867,7 +907,6 @@ accountBtn.setAttribute(
 `Account settings. Signed in as ${email||displayName}`
 );
 accountBtn.title=`Signed in as ${email||displayName}`;
-/* The active-account CSS uses --red, so accent changes update live. */
 }
 checkAccountButton();
 const canvas=$('canvas'),viewport=$('viewport');
@@ -939,9 +978,6 @@ let measureMode=false;
 let measurePoints=[];
 let measureMarkers=[];
 let measureLine=null;
-/* =========================================================
-SUPABASE KEYBINDINGS
-========================================================= */
 const DEFAULT_KEYBINDS={
 isolate:'h',
 fit:'f',
@@ -1049,9 +1085,6 @@ loadKeybinds(currentAuthUser);
 });
 }
 initializeCloudKeybinds();
-/* =========================================================
-MODEL VIEWER
-========================================================= */
 transform.addEventListener('dragging-changed',e=>{
 controls.enabled=!e.value;
 if(!e.value&&transform.object){
@@ -1092,17 +1125,6 @@ n=n.parent;
 return null;
 }
 function selectedPart(){return parts[selectedId]||null;}
-/* =========================================================
-CLIPPING PLANE MANAGEMENT
-========================================================= */
-/*
-Each slider's maximum value represents its original,
-unclipped position.
-At that position the corresponding plane is removed from
-every material's clippingPlanes array. This is important:
-simply moving the plane away is not enough when parts are
-exploded or transformed.
-*/
 function isClipAxisActive(axis){
 const slider=$('clip'+axis);
 if(!slider)return false;
@@ -1148,8 +1170,6 @@ const active=value<max-Math.max(step*.5,1e-8);
 label.textContent=active
 ?value.toFixed(2)+'m'
 :'Off';
-// Keep the plane's constant at the slider position, but
-// remove it from materials when it is back at its maximum.
 refreshMaterialClipping();
 }
 function resetClipping(){
@@ -1570,9 +1590,6 @@ initialModelUrl=`./${modelParam}.glb`;
 $('modelTitle').textContent=modelParam.replace(/-/g,' ').toUpperCase();
 }
 loadModel(initialModelUrl);
-/* =========================================================
-VIEWER CONTROLS
-========================================================= */
 $('reload').onclick=()=>loadModel(initialModelUrl);
 $('file').onchange=e=>{
 const f=e.target.files?.[0];
@@ -1687,10 +1704,6 @@ if(partLocked)transform.detach();
 else if(obj)transform.attach(obj);
 }
 $('partLock').onclick=()=>setPartLock(!partLocked);
-/* =========================================================
-SAVED LAYOUTS
-Existing localStorage layout behaviour is preserved.
-========================================================= */
 $('saveLayout').onclick=async()=>{
 const {data,error}=await supabase.auth.getUser();
 const email=data?.user?.email;
@@ -1762,9 +1775,6 @@ list.innerHTML='<p style="color:var(--muted);font-size:11px;">No saved layouts f
 $('layoutModal').classList.add('open');
 };
 $('modalClose').onclick=()=>$('layoutModal').classList.remove('open');
-/* =========================================================
-KEYBOARD SHORTCUTS
-========================================================= */
 window.addEventListener('keydown',e=>{
 const target=e.target;
 if(
@@ -1813,9 +1823,6 @@ $('camIso').click();
 $('clearGlass').click();
 }
 });
-/* =========================================================
-CAMERA PRESETS
-========================================================= */
 function setCameraPosition(pos,target){
 camera.position.copy(pos);
 controls.target.copy(target);
@@ -1837,9 +1844,6 @@ $('camIso').onclick=()=>setCameraPosition(
 new THREE.Vector3(1.7,1.05,2.4),
 new THREE.Vector3(0,.35,0)
 );
-/* =========================================================
-CSV EXPORT
-========================================================= */
 $('export').onclick=()=>{
 const rows=[
 ['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],
@@ -1860,9 +1864,6 @@ a.download='model-dimensions.csv';
 a.click();
 URL.revokeObjectURL(url);
 };
-/* =========================================================
-RESIZE AND RENDER LOOP
-========================================================= */
 const resizeObserver=new ResizeObserver(()=>{
 const w=viewport.clientWidth;
 const h=viewport.clientHeight;
