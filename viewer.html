@@ -1453,6 +1453,11 @@ const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|C
 const sanitizeName=name=>
 String(name).replace(/\s/g,'').replace(/[\[\]\.:\/]/g,'');
 
+const normalizePartName=name=>
+String(name||'')
+.toLowerCase()
+.replace(/[^a-z0-9]/g,'');
+
 function nameFor(object){
 let current=object;
 
@@ -1638,7 +1643,13 @@ const part=selectedPart();
 
 if(part){
 $('part').value=part.name;
+
+if(part.assembly){
+assemblyFilter=part.assembly;
 $('assembly').value=assemblyFilter;
+updateLists();
+$('part').value=part.name;
+}
 }else{
 $('part').value='';
 }
@@ -1768,7 +1779,7 @@ const assemblies=[...new Set(parts.map(part=>part.assembly).filter(Boolean))].so
 
 $('assembly').innerHTML=
 '<option value="">All assemblies</option>'+
-assemblies.map(assembly=>`<option>${escapeHtml(assembly)}</option>`).join('');
+assemblies.map(assembly=>`<option value="${escapeHtml(assembly)}">${escapeHtml(assembly)}</option>`).join('');
 
 $('assembly').value=assemblyFilter;
 
@@ -1855,42 +1866,144 @@ const box=new THREE.Box3().setFromObject(object);
 initialCenters.set(name,box.getCenter(new THREE.Vector3()));
 }
 
-}
+/* -------------------------------------------------------
+   FIXED PART REGISTRATION
+
+   The MP4/4 GLB contains:
+   - One scene wrapper.
+   - One model root node.
+   - 111 direct child component nodes.
+   - 111 metadata entries in matching order.
+
+   GLTFLoader can alter node names. Therefore, the reliable
+   method for this GLB is mapping the model-root children
+   to metadata entries by their index.
+------------------------------------------------------- */
 
 function setupParts(){
 partObjects.clear();
 initial.clear();
 initialWorld.clear();
+initialCenters.clear();
+
+if(!gltfRoot||!parts.length){
+console.warn('Cannot register model parts: missing root or metadata.');
+return;
+}
 
 gltfRoot.updateMatrixWorld(true);
 
-const byName=new Map(parts.map((part,index)=>[part.name,index]));
-const bySan=new Map(parts.map((part,index)=>[sanitizeName(part.name),index]));
+/* Find a node whose direct children correspond to the
+   metadata components. Each direct child must contain
+   at least one mesh. */
+
+const candidates=[];
+
+const hasMeshInSubtree=object=>{
+let found=false;
+
+object.traverse(node=>{
+if(node.isMesh)found=true;
+});
+
+return found;
+};
+
+const getDepth=object=>{
+let depth=0;
+let current=object;
+
+while(current&&current!==gltfRoot){
+depth++;
+current=current.parent;
+}
+
+return depth;
+};
+
+gltfRoot.traverse(object=>{
+if(
+object.children.length===parts.length&&
+object.children.every(child=>hasMeshInSubtree(child))
+){
+candidates.push(object);
+}
+});
+
+candidates.sort((a,b)=>getDepth(a)-getDepth(b));
+
+const modelPartsRoot=candidates[0]||null;
+
+/* Name-based resolution is retained as a fallback for
+   other GLB files that do not use the MP4/4 hierarchy. */
+
+const byName=new Map(
+parts.map((part,index)=>[part.name,index])
+);
+
+const bySan=new Map(
+parts.map((part,index)=>[sanitizeName(part.name),index])
+);
+
+const byNormalized=new Map(
+parts.map((part,index)=>[normalizePartName(part.name),index])
+);
 
 const resolve=object=>{
-const id=object.userData&&object.userData.partId;
+const id=object.userData?.partId;
 
-if(Number.isInteger(id)&&parts[id])return id;
-if(byName.has(object.name))return byName.get(object.name);
-if(bySan.has(object.name))return bySan.get(object.name);
+if(Number.isInteger(id)&&parts[id]){
+return id;
+}
 
-const match=/^(.*)_\d+$/.exec(object.name||'');
+if(byName.has(object.name)){
+return byName.get(object.name);
+}
 
-if(match&&bySan.has(match[1]))return bySan.get(match[1]);
+const sanitized=sanitizeName(object.name||'');
+
+if(bySan.has(sanitized)){
+return bySan.get(sanitized);
+}
+
+let normalized=normalizePartName(object.name||'');
+
+if(byNormalized.has(normalized)){
+return byNormalized.get(normalized);
+}
+
+/* GLTFLoader may append a numeric suffix to duplicate
+   object names. Try resolving without that suffix. */
+
+normalized=normalized.replace(/\d+$/,'');
+
+if(normalized&&byNormalized.has(normalized)){
+return byNormalized.get(normalized);
+}
 
 return -1;
 };
 
+/* Register one metadata part against its corresponding
+   Three.js object. Tag both the component object and all
+   descendant meshes so raycasting and TransformControls
+   can identify the correct component. */
+
 const register=(id,object)=>{
 const part=parts[id];
+
+if(!part||!object)return false;
+if(partObjects.has(part.name))return false;
+
+object.userData.mmPartName=part.name;
+object.userData.mmPartId=id;
 
 object.traverse(node=>{
 if(node.isMesh){
 node.userData.mmPartName=part.name;
+node.userData.mmPartId=id;
 }
 });
-
-if(partObjects.has(part.name))return;
 
 partObjects.set(part.name,object);
 
@@ -1900,11 +2013,37 @@ quaternion:object.quaternion.clone(),
 scale:object.scale.clone()
 });
 
-initialWorld.set(part.name,object.getWorldPosition(new THREE.Vector3()));
+initialWorld.set(
+part.name,
+object.getWorldPosition(new THREE.Vector3())
+);
+
+return true;
 };
 
+/* Primary MP4/4 registration path.
+   The GLB metadata and root children share the same order. */
+
+if(modelPartsRoot){
+console.info(
+'ModelMotion: matching GLB model root found.',
+modelPartsRoot.name,
+modelPartsRoot.children.length
+);
+
+modelPartsRoot.children.forEach((object,index)=>{
+register(index,object);
+});
+}
+
+/* Fallback registration for any parts not registered by
+   the direct-child mapping. */
+
+if(partObjects.size!==parts.length){
 const visit=object=>{
-const id=object===gltfRoot?-1:resolve(object);
+if(!object)return;
+
+const id=resolve(object);
 
 if(id>=0){
 register(id,object);
@@ -1917,7 +2056,13 @@ visit(child);
 };
 
 visit(gltfRoot);
+}
+
+/* Cache original component centres after registration. */
+
 cacheInitialCenters();
+
+/* Set clipping slider bounds to the actual model bounds. */
 
 const box=new THREE.Box3().setFromObject(gltfRoot);
 const min=box.min;
@@ -1944,6 +2089,26 @@ makeScaleRows();
 
 $('triPill').textContent=
 parts.reduce((sum,part)=>sum+(part.triangles||0),0).toLocaleString()+' triangles';
+
+const selectable=partObjects.size;
+
+setStatus(`${selectable} of ${parts.length} components selectable.`);
+
+console.info(
+'ModelMotion part registration:',
+selectable,
+'of',
+parts.length
+);
+
+if(selectable!==parts.length){
+const missing=parts.filter(part=>!partObjects.has(part.name));
+
+console.warn(
+'Some model parts could not be registered:',
+missing
+);
+}
 }
 
 /* -------------------------------------------------------
@@ -2182,6 +2347,9 @@ triangles:Math.round(triangles)
 });
 }
 
+/* Register the model parts before enabling selection,
+   display modes, or the inspector. */
+
 setupParts();
 
 selectedId=-1;
@@ -2319,6 +2487,10 @@ object.position.copy(initialPosition.position)
 
 updateInspector();
 };
+
+/* -------------------------------------------------------
+   CLIPPING CONTROLS
+------------------------------------------------------- */
 
 $('clipX').oninput=()=>updateClipAxis('X',0);
 $('clipY').oninput=()=>updateClipAxis('Y',1);
