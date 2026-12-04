@@ -15,8 +15,10 @@ export const supabase = createClient(
 
 export async function getSessionUser() {
   try {
-    const { data: { session }, error } =
-      await supabase.auth.getSession();
+    const {
+      data: { session },
+      error
+    } = await supabase.auth.getSession();
 
     if (error) {
       console.error('Session error:', error);
@@ -24,7 +26,6 @@ export async function getSessionUser() {
     }
 
     return session?.user || null;
-
   } catch (error) {
     console.error('Authentication error:', error);
     return null;
@@ -69,9 +70,10 @@ export async function updateAccountUI(userOverride = undefined) {
       'User';
 
     const initials = displayName
-      .split(' ')
+      .trim()
+      .split(/\s+/)
       .filter(Boolean)
-      .map(n => n[0])
+      .map(part => part[0])
       .join('')
       .toUpperCase()
       .slice(0, 2);
@@ -79,7 +81,11 @@ export async function updateAccountUI(userOverride = undefined) {
     const accent =
       getComputedStyle(document.documentElement)
         .getPropertyValue('--accent')
-        .trim() || '#e10600';
+        .trim() ||
+      getComputedStyle(document.documentElement)
+        .getPropertyValue('--red')
+        .trim() ||
+      '#e10600';
 
     accountBtn.className = 'icon-circle-btn active-account';
     accountBtn.style.background = accent;
@@ -87,26 +93,175 @@ export async function updateAccountUI(userOverride = undefined) {
     accountBtn.style.color = '#fff';
     accountBtn.style.fontWeight = '800';
     accountBtn.style.fontSize = '0.75rem';
-    accountBtn.textContent = initials;
-    accountBtn.title = `Signed in as ${user.email}`;
+    accountBtn.style.letterSpacing = '0.02em';
+    accountBtn.style.boxShadow =
+      `0 0 16px color-mix(in srgb, ${accent} 40%, transparent)`;
 
+    accountBtn.textContent = initials || 'U';
+    accountBtn.title = `Signed in as ${user.email || displayName}`;
+    accountBtn.setAttribute(
+      'aria-label',
+      `Account settings. Signed in as ${user.email || displayName}`
+    );
   } else {
     accountBtn.className = 'icon-circle-btn';
+
+    accountBtn.style.background = '';
+    accountBtn.style.borderColor = '';
+    accountBtn.style.color = '';
+    accountBtn.style.fontWeight = '';
+    accountBtn.style.fontSize = '';
+    accountBtn.style.letterSpacing = '';
+    accountBtn.style.boxShadow = '';
 
     accountBtn.innerHTML = `
       <svg width="18" height="18" viewBox="0 0 24 24"
         fill="none" stroke="currentColor"
         stroke-width="1.8" stroke-linecap="round"
-        stroke-linejoin="round">
+        stroke-linejoin="round" aria-hidden="true">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
         <circle cx="12" cy="7" r="4"/>
       </svg>
     `;
 
-    accountBtn.style.background = 'rgba(255,255,255,0.04)';
-    accountBtn.style.borderColor = 'rgba(255,255,255,0.14)';
-    accountBtn.style.color = 'var(--text-main)';
     accountBtn.title = 'Account / Sign In';
+    accountBtn.setAttribute('aria-label', 'Account / Sign In');
+  }
+}
+
+// ==========================================
+// RECENTLY VIEWED — SUPABASE
+// ==========================================
+
+async function getAuthenticatedUser() {
+  try {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) {
+      console.error('Could not retrieve authenticated user:', error);
+      return null;
+    }
+
+    return data?.user || null;
+  } catch (error) {
+    console.error('Authentication lookup failed:', error);
+    return null;
+  }
+}
+
+export async function recordRecentlyViewed(modelId) {
+  if (
+    typeof modelId !== 'string' ||
+    !/^[a-zA-Z0-9_-]{1,100}$/.test(modelId)
+  ) {
+    return {
+      success: false,
+      signedIn: false,
+      error: 'Invalid model ID.'
+    };
+  }
+
+  const user = await getAuthenticatedUser();
+
+  if (!user) {
+    return {
+      success: false,
+      signedIn: false,
+      error: null
+    };
+  }
+
+  try {
+    const { error } = await supabase
+      .from('recently_viewed')
+      .upsert(
+        {
+          user_id: user.id,
+          model_id: modelId,
+          viewed_at: new Date().toISOString()
+        },
+        {
+          onConflict: 'user_id,model_id'
+        }
+      );
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      signedIn: true,
+      error: null
+    };
+  } catch (error) {
+    console.error('Could not save recently viewed model:', error);
+
+    return {
+      success: false,
+      signedIn: true,
+      error
+    };
+  }
+}
+
+export async function getRecentlyViewed(limit = 4) {
+  const safeLimit = Math.max(
+    1,
+    Math.min(20, Math.floor(Number(limit) || 4))
+  );
+
+  const user = await getAuthenticatedUser();
+
+  if (!user) return [];
+
+  try {
+    const { data, error } = await supabase
+      .from('recently_viewed')
+      .select('model_id, viewed_at')
+      .eq('user_id', user.id)
+      .order('viewed_at', { ascending: false })
+      .limit(safeLimit);
+
+    if (error) throw error;
+
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Could not load recently viewed models:', error);
+    return [];
+  }
+}
+
+export async function clearRecentlyViewed() {
+  const user = await getAuthenticatedUser();
+
+  if (!user) {
+    return {
+      success: false,
+      signedIn: false,
+      error: null
+    };
+  }
+
+  try {
+    const { error } = await supabase
+      .from('recently_viewed')
+      .delete()
+      .eq('user_id', user.id);
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      signedIn: true,
+      error: null
+    };
+  } catch (error) {
+    console.error('Could not clear recently viewed models:', error);
+
+    return {
+      success: false,
+      signedIn: true,
+      error
+    };
   }
 }
 
@@ -115,13 +270,7 @@ export async function updateAccountUI(userOverride = undefined) {
 // ==========================================
 
 export async function handleAccountClick() {
-  const user = await getSessionUser();
-
-  if (user) {
-    window.location.href = 'account.html';
-  } else {
-    window.location.href = 'account.html';
-  }
+  window.location.href = 'account.html';
 }
 
 // ==========================================
@@ -129,7 +278,9 @@ export async function handleAccountClick() {
 // ==========================================
 
 supabase.auth.onAuthStateChange((event, session) => {
-  updateAccountUI(session?.user ?? null);
+  queueMicrotask(() => {
+    updateAccountUI(session?.user ?? null);
+  });
 
   console.log('ModelMotion auth event:', event);
 });
@@ -158,5 +309,8 @@ window.mmAuth = {
   getLoggedInUserEmail,
   getLoggedInUserName,
   updateAccountUI,
-  handleAccountClick
+  handleAccountClick,
+  recordRecentlyViewed,
+  getRecentlyViewed,
+  clearRecentlyViewed
 };
