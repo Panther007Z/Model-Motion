@@ -1,44 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ModelMotion — Model Library</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg-main: #08090c;
-      --bg-card: #111319;
-      --bg-card-hover: #161922;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.22);
+      --bg-panel: #101218;
+      --bg-card: #12151c;
+      --bg-card-hover: #191d26;
+      --border: rgba(255,255,255,.075);
+      --border-hover: rgba(255,255,255,.18);
       --accent: #e10600;
-      --accent-hover: #ff1e17;
+      --accent-hover: #ff211a;
       --text-main: #f4f5f7;
-      --text-muted: #949ba8;
+      --text-muted: #9299a7;
       --font-display: 'Michroma', sans-serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg-main);
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(225,6,0,.105), transparent 48%),
+        var(--bg-main);
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    /* NAVIGATION */
 
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 9, 12, 0.86);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(8,9,12,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.065);
     }
+
     .nav-container {
       max-width: 1440px;
       margin: 0 auto;
@@ -49,37 +91,46 @@
       justify-content: space-between;
       gap: 24px;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
+      flex-shrink: 0;
     }
-    .brand svg path { transition: fill 0.2s; }
+
     .brand-wordmark {
-      font-family: var(--font-sans);
       font-weight: 800;
       font-style: italic;
       font-size: 1.35rem;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+      letter-spacing: -.04em;
+      color: #fff;
     }
-    .brand-wordmark span { color: var(--accent); }
+
+    .brand-wordmark span {
+      color: var(--accent);
+    }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 32px;
     }
+
     .nav-item {
       position: relative;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: .88rem;
+      font-weight: 600;
       color: var(--text-muted);
       padding: 22px 0;
-      transition: color 0.2s;
+      transition: color .2s;
     }
-    .nav-item:hover, .nav-item.active { color: var(--text-main); }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: #fff;
+    }
+
     .nav-item.active::after {
       content: "";
       position: absolute;
@@ -89,6 +140,7 @@
       height: 2px;
       background: var(--accent);
       border-radius: 2px;
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
     }
 
     .nav-actions {
@@ -97,153 +149,826 @@
       gap: 12px;
       position: relative;
     }
+
     .search-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
+      gap: 9px;
+      background: rgba(255,255,255,.045);
       border: 1px solid var(--border);
       border-radius: 99px;
-      padding: 8px 16px;
+      padding: 8px 15px;
       width: 220px;
-      transition: border-color 0.2s;
+      height: 38px;
+      transition: border-color .2s, background .2s;
     }
-    .search-pill:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-    .search-pill svg { width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0; }
+
+    .search-pill:focus-within {
+      border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+      background: rgba(255,255,255,.065);
+    }
+
+    .search-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
     .search-pill input {
       background: transparent;
       border: none;
       outline: none;
       color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.84rem;
+      font-size: .82rem;
       width: 100%;
     }
-    .search-pill input::placeholder { color: #6b7280; }
+
+    .search-pill input::placeholder {
+      color: #737b89;
+    }
 
     .search-results-popup {
       position: absolute;
       top: calc(100% + 10px);
       right: 55px;
-      width: 260px;
-      background: #101218;
+      width: 270px;
+      background: #11141b;
       border: 1px solid var(--border-hover);
-      border-radius: 10px;
-      box-shadow: 0 16px 32px rgba(0,0,0,0.75);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.65);
       z-index: 150;
-      max-height: 240px;
+      max-height: 280px;
       overflow-y: auto;
       display: none;
     }
+
     .search-result-item {
-      padding: 10px 14px;
-      font-size: 0.85rem;
+      padding: 12px 14px;
+      font-size: .82rem;
       cursor: pointer;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .search-result-item:last-child { border-bottom: none; }
-    .search-result-item:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
 
     .icon-circle-btn {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.14);
       color: var(--text-main);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      transition: all .2s;
       text-decoration: none;
     }
+
     .icon-circle-btn:hover {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255,255,255,.35);
+      background: rgba(255,255,255,.09);
       transform: translateY(-1px);
     }
+
     .icon-circle-btn.active-account {
       background: var(--accent);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(255,255,255,.35);
       color: #fff;
       box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: .75rem;
     }
+
+    /* MAIN LAYOUT */
 
     main {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 40px 36px 80px;
+      padding: 48px 36px 100px;
     }
-    .page-header {
-      margin-bottom: 32px;
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
     }
-    .page-header h1 {
-      font-size: 2rem;
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* PAGE INTRO */
+
+    .page-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+
+    .page-title {
+      margin-top: 12px;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      letter-spacing: -.065em;
       font-weight: 800;
       font-style: italic;
-      margin-bottom: 8px;
     }
-    .page-header p {
+
+    .page-title span {
+      color: var(--accent);
+    }
+
+    .page-description {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: .92rem;
+      margin-top: 12px;
+      max-width: 520px;
+      line-height: 1.8;
     }
+
+    .catalogue-count {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 17px 20px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      flex-shrink: 0;
+    }
+
+    .count-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .count-number {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .count-label {
+      color: var(--text-muted);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .count-divider {
+      width: 1px;
+      height: 34px;
+      background: var(--border);
+    }
+
+    /* FEATURED MODEL */
+
+    .featured-section {
+      margin-bottom: 55px;
+    }
+
+    .featured-card {
+      position: relative;
+      min-height: 350px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 19px;
+      border: 1px solid rgba(255,255,255,.11);
+      background:
+        radial-gradient(ellipse at 76% 50%, rgba(225,6,0,.15), transparent 48%),
+        linear-gradient(115deg, #171a22 0%, #11141b 55%, #171116 100%);
+      transition: border-color .25s, transform .25s;
+    }
+
+    .featured-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .featured-card::before {
+      content: "01";
+      position: absolute;
+      right: 20px;
+      top: -65px;
+      font-size: 22rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -.12em;
+      color: rgba(255,255,255,.018);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .featured-content {
+      position: relative;
+      z-index: 2;
+      padding: 46px 0 46px 48px;
+    }
+
+    .featured-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 5px;
+      color: #ff716d;
+      background: color-mix(in srgb, var(--accent) 9%, transparent);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .featured-label-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 9px var(--accent);
+    }
+
+    .featured-content h2 {
+      margin-top: 23px;
+      font-size: clamp(2rem, 3.7vw, 3.1rem);
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.05;
+      letter-spacing: -.065em;
+    }
+
+    .featured-content h2 span {
+      color: var(--accent);
+    }
+
+    .featured-description {
+      color: #a4aab5;
+      font-size: .86rem;
+      max-width: 390px;
+      line-height: 1.85;
+      margin-top: 15px;
+    }
+
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .meta-chip {
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.075);
+      color: #c1c6cf;
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .featured-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding: 12px 17px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+
+    .featured-button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .featured-button svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .featured-visual {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .featured-visual::before {
+      content: "";
+      position: absolute;
+      width: 75%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.055);
+      border-radius: 50%;
+    }
+
+    .featured-visual::after {
+      content: "";
+      position: absolute;
+      width: 58%;
+      aspect-ratio: 1;
+      border: 1px dashed rgba(255,255,255,.075);
+      border-radius: 50%;
+    }
+
+    .featured-visual img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      max-height: 280px;
+      object-fit: contain;
+      filter: drop-shadow(0 25px 25px rgba(0,0,0,.55));
+      transition: transform .45s;
+    }
+
+    .featured-card:hover .featured-visual img {
+      transform: scale(1.045) rotate(-1deg);
+    }
+
+    .visual-caption {
+      position: absolute;
+      bottom: 20px;
+      right: 25px;
+      color: rgba(255,255,255,.3);
+      font-family: var(--font-display);
+      font-size: .52rem;
+      letter-spacing: .13em;
+    }
+
+    /* CATALOGUE SECTION */
+
+    .catalogue-section {
+      margin-top: 55px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -.045em;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: .8rem;
+      margin-top: 5px;
+    }
+
+    .catalogue-sort {
+      color: var(--text-muted);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* FILTERS */
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 25px;
+    }
+
+    .filter-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.025);
+      color: #9299a7;
+      font-size: .72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .filter-button:hover {
+      color: #fff;
+      border-color: var(--border-hover);
+      background: rgba(255,255,255,.06);
+    }
+
+    .filter-button.active {
+      color: #fff;
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+    }
+
+    .filter-button.active::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* MODEL GRID */
 
     .library-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .model-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 240px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .model-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-    .model-thumb {
-      height: 130px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
-    .model-thumb img {
-      max-width: 100%;
-      max-height: 120px;
-      object-fit: contain;
-    }
-    .model-info h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .model-info span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
     }
 
-    @media (max-width: 1024px) {
-      .library-grid { grid-template-columns: repeat(2, 1fr); }
+    .model-card {
+      position: relative;
+      min-width: 0;
+      min-height: 310px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(145deg, #151821, #101218 75%);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      transition: transform .25s, border-color .25s, background .25s;
     }
+
+    a.model-card {
+      cursor: pointer;
+    }
+
+    .model-card:not(.coming-soon):hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+      background: linear-gradient(145deg, #1a1e28, #11141b 75%);
+    }
+
+    .model-card.coming-soon {
+      opacity: .82;
+    }
+
+    .model-card-top {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-label {
+      padding: 6px 9px;
+      border-radius: 4px;
+      background: rgba(8,9,12,.75);
+      border: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(8px);
+      color: #c5cad3;
+      font-size: .61rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .availability-label {
+      padding: 6px 9px;
+      border-radius: 4px;
+      background: rgba(225,6,0,.12);
+      border: 1px solid rgba(225,6,0,.2);
+      color: #ff7772;
+      font-size: .59rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .model-thumb {
+      position: relative;
+      height: 205px;
+      display: grid;
+      place-items: center;
+      padding: 35px 20px 10px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(255,255,255,.065), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.015), transparent);
+    }
+
+    .model-thumb::after {
+      content: "";
+      position: absolute;
+      bottom: 17px;
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.13), transparent);
+    }
+
+    .model-thumb img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 145px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 13px rgba(0,0,0,.5));
+      transition: transform .35s;
+    }
+
+    .model-card:hover .model-thumb img {
+      transform: scale(1.06);
+    }
+
+    .placeholder-visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.16);
+    }
+
+    .placeholder-visual svg {
+      width: 90px;
+      height: 90px;
+      stroke: currentColor;
+      stroke-width: .8;
+      fill: none;
+    }
+
+    .model-info {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 17px 18px 18px;
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,.055);
+    }
+
+    .model-info h3 {
+      font-size: .94rem;
+      font-weight: 800;
+      letter-spacing: -.025em;
+    }
+
+    .model-info span {
+      display: block;
+      color: var(--text-muted);
+      font-size: .68rem;
+      margin-top: 4px;
+    }
+
+    .model-arrow {
+      width: 33px;
+      height: 33px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: #aab0bb;
+      transition: all .2s;
+    }
+
+    .model-card:hover .model-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateX(2px);
+    }
+
+    .model-arrow svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .coming-soon .model-thumb {
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(255,255,255,.035), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.01), transparent);
+    }
+
+    .coming-soon .model-info {
+      border-top-color: rgba(255,255,255,.04);
+    }
+
+    .coming-soon .model-arrow {
+      color: #555d6a;
+    }
+
+    .coming-soon:hover {
+      transform: none;
+    }
+
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 55px 20px;
+      text-align: center;
+      border: 1px dashed var(--border-hover);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 7px;
+    }
+
+    .empty-state p {
+      font-size: .82rem;
+    }
+
+    /* FOOTER */
+
+    .library-footer {
+      margin-top: 65px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: #656d7a;
+      font-size: .69rem;
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      font-style: italic;
+      color: #9299a7;
+    }
+
+    .footer-brand span {
+      color: var(--accent);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1024px) {
+      .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .featured-card {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .featured-content {
+        padding-left: 32px;
+      }
+
+      .featured-visual {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-container {
+        padding: 0 20px;
+      }
+
+      main {
+        padding: 38px 20px 70px;
+      }
+
+      .nav-links {
+        gap: 18px;
+      }
+
+      .search-pill {
+        width: 175px;
+      }
+
+      .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .catalogue-count {
+        width: 100%;
+      }
+
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-content {
+        padding: 32px 28px 10px;
+      }
+
+      .featured-visual {
+        min-height: 220px;
+        height: 220px;
+        padding: 10px 25px 25px;
+      }
+
+      .featured-visual img {
+        max-height: 200px;
+      }
+
+      .featured-card::before {
+        font-size: 15rem;
+      }
+    }
+
     @media (max-width: 640px) {
-      .library-grid { grid-template-columns: 1fr; }
-      .nav-links, .search-pill { display: none; }
+      .nav-container {
+        height: 64px;
+      }
+
+      .nav-links,
+      .search-pill {
+        display: none;
+      }
+
+      .brand-wordmark {
+        font-size: 1.18rem;
+      }
+
+      .library-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .model-card {
+        min-height: 290px;
+      }
+
+      .model-thumb {
+        height: 190px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .catalogue-sort {
+        display: none;
+      }
+
+      .filter-bar {
+        gap: 7px;
+      }
+
+      .filter-button {
+        padding: 8px 10px;
+        font-size: .66rem;
+      }
+
+      .library-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
+
   <script>
     (function() {
       const savedTheme = localStorage.getItem('mm_global_theme') || '#e10600';
@@ -251,10 +976,12 @@
     })();
   </script>
 </head>
+
 <body>
 
   <header>
     <div class="nav-container">
+
       <a href="index.html" class="brand">
         <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
@@ -274,10 +1001,15 @@
       </nav>
 
       <div class="nav-actions">
+
         <form action="library.html" method="GET" class="search-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models"/>
         </form>
+
         <div class="search-results-popup" id="headerSearchPopup"></div>
 
         <a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
@@ -286,109 +1018,427 @@
             <circle cx="12" cy="7" r="4"/>
           </svg>
         </a>
+
       </div>
     </div>
   </header>
 
   <main>
-    <div class="page-header">
-      <h1>Model Library</h1>
-      <p>Browse our complete catalog of engineering assemblies and 3D models.</p>
-    </div>
 
-    <div class="library-grid" id="libraryGrid">
-      <a href="viewer.html?model=mclaren-mp4-4" class="model-card" data-name="McLaren MP4/4" data-category="Motorsport">
-        <div class="model-thumb">
-          <img src="mp4-4-car.png" alt="McLaren MP4/4" />
-        </div>
-        <div class="model-info">
-          <h3>McLaren MP4/4</h3>
-          <span>Motorsport</span>
-        </div>
-      </a>
+    <!-- PAGE INTRO -->
 
-      <div class="model-card" style="opacity:0.75;" data-name="Rolls-Royce RB211" data-category="Aviation">
-        <div class="model-thumb" style="display:flex; align-items:center; justify-content:center;">
-          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Coming Soon</span>
+    <section class="page-intro">
+
+      <div>
+        <div class="eyebrow">The ModelMotion Collection</div>
+
+        <h1 class="page-title">
+          Explore the <span>Library.</span>
+        </h1>
+
+        <p class="page-description">
+          Discover detailed engineering assemblies, iconic vehicles and
+          mechanical masterpieces. Explore every model beyond its surface.
+        </p>
+      </div>
+
+      <div class="catalogue-count">
+        <div class="count-item">
+          <span class="count-number" id="totalModelCount">05</span>
+          <span class="count-label">Models</span>
         </div>
-        <div class="model-info">
-          <h3>Rolls-Royce RB211</h3>
-          <span>Aviation</span>
+
+        <div class="count-divider"></div>
+
+        <div class="count-item">
+          <span class="count-number">05</span>
+          <span class="count-label">Categories</span>
+        </div>
+
+        <div class="count-divider"></div>
+
+        <div class="count-item">
+          <span class="count-number">01</span>
+          <span class="count-label">Available</span>
         </div>
       </div>
 
-      <div class="model-card" style="opacity:0.75;" data-name="BMW S14 Engine" data-category="Engineering">
-        <div class="model-thumb" style="display:flex; align-items:center; justify-content:center;">
-          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Coming Soon</span>
+    </section>
+
+    <!-- FEATURED MODEL -->
+
+    <section class="featured-section">
+
+      <div class="eyebrow" style="margin-bottom:15px;">Featured model</div>
+
+      <div class="featured-card">
+
+        <div class="featured-content">
+
+          <div class="featured-label">
+            <span class="featured-label-dot"></span>
+            Available to explore
+          </div>
+
+          <h2>
+            McLaren<br/>
+            MP4/<span>4</span>
+          </h2>
+
+          <p class="featured-description">
+            An icon of Formula 1 engineering. Explore the legendary
+            1988 McLaren through an interactive 3D experience.
+          </p>
+
+          <div class="featured-meta">
+            <span class="meta-chip">MOTORSPORT</span>
+            <span class="meta-chip">FORMULA 1</span>
+            <span class="meta-chip">1988</span>
+          </div>
+
+          <a href="viewer.html?model=mclaren-mp4-4" class="featured-button">
+            Explore model
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+
         </div>
-        <div class="model-info">
-          <h3>BMW S14 Engine</h3>
-          <span>Engineering</span>
+
+        <div class="featured-visual">
+          <img src="mp4-4-car.png" alt="McLaren MP4/4 3D model preview"/>
+          <div class="visual-caption">MODEL NO. MM-001 / 1988</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODEL CATALOGUE -->
+
+    <section class="catalogue-section">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Browse collection</div>
+          <h2>All models</h2>
+          <p>Explore the complete ModelMotion catalogue.</p>
+        </div>
+
+        <div class="catalogue-sort">
+          <span id="visibleModelCount">05</span> models in catalogue
         </div>
       </div>
 
-      <div class="model-card" style="opacity:0.75;" data-name="Space Shuttle" data-category="Aerospace">
-        <div class="model-thumb" style="display:flex; align-items:center; justify-content:center;">
-          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Coming Soon</span>
-        </div>
-        <div class="model-info">
-          <h3>Space Shuttle</h3>
-          <span>Aerospace</span>
-        </div>
+      <!-- CATEGORY FILTERS -->
+
+      <div class="filter-bar" id="filterBar">
+
+        <button class="filter-button active" data-filter="all">
+          All models
+        </button>
+
+        <button class="filter-button" data-filter="Motorsport">
+          Motorsport
+        </button>
+
+        <button class="filter-button" data-filter="Automotive">
+          Automotive
+        </button>
+
+        <button class="filter-button" data-filter="Aviation">
+          Aviation
+        </button>
+
+        <button class="filter-button" data-filter="Engineering">
+          Engineering
+        </button>
+
+        <button class="filter-button" data-filter="Aerospace">
+          Aerospace
+        </button>
+
       </div>
 
-      <div class="model-card" style="opacity:0.75;" data-name="1955 Mercedes 300SL" data-category="Automotive">
-        <div class="model-thumb" style="display:flex; align-items:center; justify-content:center;">
-          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Coming Soon</span>
+      <!-- MODEL GRID -->
+
+      <div class="library-grid" id="libraryGrid">
+
+        <!-- MCLAREN MP4/4 -->
+
+        <a href="viewer.html?model=mclaren-mp4-4"
+           class="model-card"
+           data-name="McLaren MP4/4"
+           data-category="Motorsport">
+
+          <div class="model-card-top">
+            <span class="category-label">Motorsport</span>
+            <span class="availability-label">Available</span>
+          </div>
+
+          <div class="model-thumb">
+            <img src="mp4-4-car.png" alt="McLaren MP4/4"/>
+          </div>
+
+          <div class="model-info">
+            <div>
+              <h3>McLaren MP4/4</h3>
+              <span>Formula 1 · 1988</span>
+            </div>
+
+            <div class="model-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+
+        </a>
+
+        <!-- ROLLS-ROYCE RB211 -->
+
+        <div class="model-card coming-soon"
+             data-name="Rolls-Royce RB211"
+             data-category="Aviation">
+
+          <div class="model-card-top">
+            <span class="category-label">Aviation</span>
+            <span class="availability-label">Coming soon</span>
+          </div>
+
+          <div class="model-thumb">
+            <div class="placeholder-visual">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="30"/>
+                <circle cx="50" cy="50" r="20"/>
+                <circle cx="50" cy="50" r="8"/>
+                <path d="M50 20V8M50 92V80M20 50H8M92 50H80"/>
+                <path d="M29 29L20 20M71 29L80 20M29 71L20 80M71 71L80 80"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="model-info">
+            <div>
+              <h3>Rolls-Royce RB211</h3>
+              <span>Jet engine · Aviation</span>
+            </div>
+
+            <div class="model-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+
         </div>
-        <div class="model-info">
-          <h3>1955 Mercedes 300SL</h3>
-          <span>Automotive</span>
+
+        <!-- BMW S14 ENGINE -->
+
+        <div class="model-card coming-soon"
+             data-name="BMW S14 Engine"
+             data-category="Engineering">
+
+          <div class="model-card-top">
+            <span class="category-label">Engineering</span>
+            <span class="availability-label">Coming soon</span>
+          </div>
+
+          <div class="model-thumb">
+            <div class="placeholder-visual">
+              <svg viewBox="0 0 100 100">
+                <rect x="22" y="28" width="56" height="44" rx="4"/>
+                <path d="M30 28V18H42V28M58 28V18H70V28"/>
+                <path d="M30 72V82H42V72M58 72V82H70V72"/>
+                <circle cx="38" cy="50" r="7"/>
+                <circle cx="62" cy="50" r="7"/>
+                <path d="M45 50H55"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="model-info">
+            <div>
+              <h3>BMW S14 Engine</h3>
+              <span>Powertrain · Automotive</span>
+            </div>
+
+            <div class="model-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+
         </div>
+
+        <!-- SPACE SHUTTLE -->
+
+        <div class="model-card coming-soon"
+             data-name="Space Shuttle"
+             data-category="Aerospace">
+
+          <div class="model-card-top">
+            <span class="category-label">Aerospace</span>
+            <span class="availability-label">Coming soon</span>
+          </div>
+
+          <div class="model-thumb">
+            <div class="placeholder-visual">
+              <svg viewBox="0 0 100 100">
+                <path d="M50 10L60 42L82 67L62 62L50 90L38 62L18 67L40 42Z"/>
+                <path d="M40 42H60M38 62H62"/>
+                <path d="M50 10V90"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="model-info">
+            <div>
+              <h3>Space Shuttle</h3>
+              <span>Space exploration</span>
+            </div>
+
+            <div class="model-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MERCEDES 300SL -->
+
+        <div class="model-card coming-soon"
+             data-name="1955 Mercedes 300SL"
+             data-category="Automotive">
+
+          <div class="model-card-top">
+            <span class="category-label">Automotive</span>
+            <span class="availability-label">Coming soon</span>
+          </div>
+
+          <div class="model-thumb">
+            <div class="placeholder-visual">
+              <svg viewBox="0 0 100 100">
+                <path d="M12 61L20 48L35 44L45 31H65L76 46L86 50L90 64V72H12Z"/>
+                <path d="M39 44L47 33H63L72 46"/>
+                <circle cx="28" cy="68" r="8"/>
+                <circle cx="73" cy="68" r="8"/>
+                <path d="M12 61H90"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="model-info">
+            <div>
+              <h3>1955 Mercedes 300SL</h3>
+              <span>Classic automotive</span>
+            </div>
+
+            <div class="model-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <h3>No models found</h3>
+          <p>Try another search term or category.</p>
+        </div>
+
       </div>
-    </div>
+
+    </section>
+
+    <footer class="library-footer">
+      <div class="footer-brand">Model<span>Motion</span></div>
+      <div>Explore beyond the surface.</div>
+      <div>© 2026 ModelMotion</div>
+    </footer>
+
   </main>
 
   <script type="module">
-    import { getLoggedInUserEmail, getLoggedInUserName, getSessionUser } from './auth.js';
+    import {
+      getLoggedInUserEmail,
+      getLoggedInUserName,
+      getSessionUser
+    } from './auth.js';
+
+    /* THEME SYNCHRONISATION */
 
     window.addEventListener('storage', (e) => {
       if (e.key === 'mm_global_theme' && e.newValue) {
         document.documentElement.style.setProperty('--accent', e.newValue);
+
         const btn = document.getElementById('accountTriggerBtn');
+
         if (btn && btn.classList.contains('active-account')) {
           btn.style.background = e.newValue;
         }
       }
     });
 
+    /* ACCOUNT BUTTON */
+
     async function checkAccountButton() {
       try {
         const email = await getLoggedInUserEmail();
         const name = await getLoggedInUserName();
         const user = await getSessionUser();
+
         const accountBtn = document.getElementById('accountTriggerBtn');
+
         if (!accountBtn) return;
 
         const userEmail = email || user?.email;
+
         if (userEmail || name) {
-          const displayName = name || localStorage.getItem(`mm_displayname_${userEmail}`) || userEmail.split('@')[0];
-          const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-          
+          const displayName =
+            name ||
+            localStorage.getItem(`mm_displayname_${userEmail}`) ||
+            userEmail.split('@')[0];
+
+          const initials = displayName
+            .split(' ')
+            .map(n => n[0])
+            .join('')
+            .toUpperCase()
+            .slice(0, 2);
+
           accountBtn.classList.add('active-account');
-          accountBtn.style.background = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e10600';
+
+          accountBtn.style.background =
+            getComputedStyle(document.documentElement)
+              .getPropertyValue('--accent')
+              .trim() || '#e10600';
+
           accountBtn.style.color = '#fff';
-          accountBtn.style.border = '1.5px solid rgba(255,255,255,0.35)';
+          accountBtn.style.border = '1.5px solid rgba(255,255,255,.35)';
           accountBtn.style.fontWeight = '800';
-          accountBtn.style.fontSize = '0.75rem';
+          accountBtn.style.fontSize = '.75rem';
           accountBtn.innerHTML = initials;
           accountBtn.title = `Signed in as ${userEmail || displayName}`;
         }
+
       } catch (err) {
-        console.error("Auth check failed:", err);
+        console.error('Auth check failed:', err);
       }
     }
+
     checkAccountButton();
+
+    /* MODEL CATALOGUE */
 
     const modelCatalog = [
       { name: "McLaren MP4/4", category: "Motorsport", file: "mclaren-mp4-4" },
@@ -401,53 +1451,147 @@
     const searchInput = document.getElementById('headerSearchInput');
     const searchPopup = document.getElementById('headerSearchPopup');
 
+    const cards = Array.from(
+      document.querySelectorAll('.library-grid .model-card')
+    );
+
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeFilter = 'all';
+    let activeSearch = '';
+
+    /* SEARCH POPUP */
+
     if (searchInput && searchPopup) {
+
       searchInput.addEventListener('input', (e) => {
         const query = e.target.value.trim().toLowerCase();
+
+        activeSearch = query;
+        updateLibrary();
+
         if (!query) {
           searchPopup.style.display = 'none';
           searchPopup.innerHTML = '';
           return;
         }
-        const filtered = modelCatalog.filter(m => 
-          m.name.toLowerCase().includes(query) || m.category.toLowerCase().includes(query)
+
+        const filtered = modelCatalog.filter(m =>
+          m.name.toLowerCase().includes(query) ||
+          m.category.toLowerCase().includes(query)
         );
+
         if (filtered.length > 0) {
+
           searchPopup.innerHTML = filtered.map(m => `
-            <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
-              <span><strong>${m.name}</strong> <small style="color:var(--text-muted); margin-left:4px;">(${m.category})</small></span>
-              <span style="color:var(--accent); font-size:0.7rem; font-weight:700;">&rarr;</span>
+            <div class="search-result-item"
+                 data-model="${m.file}">
+              <span>
+                <strong>${m.name}</strong>
+                <small style="color:var(--text-muted);margin-left:4px;">
+                  (${m.category})
+                </small>
+              </span>
+              <span style="color:var(--accent);font-weight:700;">→</span>
             </div>
           `).join('');
-          searchPopup.style.display = 'block';
+
+          searchPopup.querySelectorAll('.search-result-item')
+            .forEach(item => {
+              item.addEventListener('click', () => {
+                window.location.href =
+                  `viewer.html?model=${encodeURIComponent(item.dataset.model)}`;
+              });
+            });
+
         } else {
-          searchPopup.innerHTML = `<div style="padding:10px 14px; color:var(--text-muted); font-size:0.82rem;">No matching models</div>`;
-          searchPopup.style.display = 'block';
+          searchPopup.innerHTML = `
+            <div style="padding:12px 14px;color:var(--text-muted);font-size:.82rem;">
+              No matching models
+            </div>
+          `;
         }
+
+        searchPopup.style.display = 'block';
       });
 
       document.addEventListener('click', (e) => {
-        if (!searchInput.contains(e.target) && !searchPopup.contains(e.target)) {
+        if (
+          !searchInput.contains(e.target) &&
+          !searchPopup.contains(e.target)
+        ) {
           searchPopup.style.display = 'none';
         }
       });
     }
 
+    /* CATEGORY FILTERS */
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+
+        filterButtons.forEach(b => b.classList.remove('active'));
+
+        button.classList.add('active');
+
+        activeFilter = button.dataset.filter;
+
+        updateLibrary();
+      });
+    });
+
+    /* LIBRARY FILTERING */
+
+    function updateLibrary() {
+
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+
+        const name = (card.dataset.name || '').toLowerCase();
+        const category = card.dataset.category || '';
+
+        const matchesSearch =
+          !activeSearch ||
+          name.includes(activeSearch) ||
+          category.toLowerCase().includes(activeSearch);
+
+        const matchesCategory =
+          activeFilter === 'all' ||
+          category === activeFilter;
+
+        const visible = matchesSearch && matchesCategory;
+
+        card.style.display = visible ? '' : 'none';
+
+        if (visible) visibleCount++;
+      });
+
+      const count = document.getElementById('visibleModelCount');
+
+      if (count) {
+        count.textContent = String(visibleCount).padStart(2, '0');
+      }
+
+      if (emptyState) {
+        emptyState.style.display =
+          visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    /* URL SEARCH SUPPORT */
+
     const urlParams = new URLSearchParams(window.location.search);
     const qParam = urlParams.get('q');
+
     if (qParam && searchInput) {
       searchInput.value = qParam;
-      const lowerQ = qParam.toLowerCase();
-      document.querySelectorAll('.library-grid .model-card').forEach(card => {
-        const name = (card.getAttribute('data-name') || '').toLowerCase();
-        const cat = (card.getAttribute('data-category') || '').toLowerCase();
-        if (name.includes(lowerQ) || cat.includes(lowerQ)) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
+      activeSearch = qParam.trim().toLowerCase();
+      updateLibrary();
     }
+
   </script>
+
 </body>
 </html>
