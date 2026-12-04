@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,12 +8,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
 <style>
 :root{
 color-scheme:dark;
 --bg:#060709;
+--bg-main:#08090c;
+--bg-panel:#101218;
+--bg-card:#12151c;
 --panel:rgba(13,15,20,.85);
 --line:rgba(255,255,255,.08);
 --line-hover:rgba(255,255,255,.22);
@@ -28,6 +32,9 @@ color-scheme:dark;
 :root[data-theme="light"]{
 color-scheme:light;
 --bg:#f1f3f6;
+--bg-main:#f1f3f6;
+--bg-panel:#fff;
+--bg-card:#fff;
 --panel:rgba(255,255,255,.92);
 --line:rgba(20,25,35,.11);
 --line-hover:rgba(20,25,35,.25);
@@ -182,69 +189,190 @@ height:43px;
 padding:8px 16px;
 }
 
+.search-clear{
+display:none;
+align-items:center;
+justify-content:center;
+width:20px;
+height:20px;
+padding:0;
+border:0;
+border-radius:50%;
+background:transparent;
+color:var(--muted);
+font-size:15px;
+line-height:1;
+cursor:pointer;
+flex-shrink:0;
+}
+
+.search-clear.visible{display:flex}
+
+.search-clear:hover{
+background:rgba(255,255,255,.1);
+color:var(--text);
+}
+
 .search-results-popup{
 position:absolute;
-top:calc(100% + 10px);
+top:calc(100% + 12px);
 right:52px;
-width:320px;
-background:var(--panel);
+width:325px;
+background:var(--bg-panel);
 border:1px solid var(--line-hover);
-border-radius:12px;
-box-shadow:0 16px 32px rgba(0,0,0,.35);
+border-radius:17px;
+box-shadow:0 18px 42px rgba(0,0,0,.4);
 z-index:150;
-max-height:300px;
+max-height:390px;
 overflow-y:auto;
 display:none;
 backdrop-filter:blur(18px);
+padding:7px;
+}
+
+.search-popup-heading{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:9px 10px 11px;
+border-bottom:1px solid var(--line);
+margin-bottom:5px;
+}
+
+.search-popup-heading strong{
+font-size:.7rem;
+font-weight:800;
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--muted);
+}
+
+.search-popup-count{
+font-size:.68rem;
+font-weight:700;
+color:var(--red);
 }
 
 .search-result-item{
-padding:11px 14px;
+padding:9px;
 font-size:.85rem;
 cursor:pointer;
-border-bottom:1px solid var(--line);
+border-radius:10px;
 display:flex;
 justify-content:space-between;
 align-items:center;
+gap:10px;
 color:var(--text);
 text-decoration:none;
 transition:background .2s,color .2s;
 }
-
-.search-result-item:last-child{border-bottom:none}
 
 .search-result-item:hover{
 background:color-mix(in srgb,var(--red) 10%,transparent);
 color:var(--text);
 }
 
-.search-empty{
-padding:12px 14px;
+.search-result-thumb{
+width:70px;
+height:49px;
+flex:0 0 70px;
+border-radius:7px;
+object-fit:cover;
+background:var(--bg-card);
+border:1px solid var(--line);
+}
+
+.search-result-copy{
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:4px;
+min-width:0;
+flex:1;
+}
+
+.search-result-name{
+font-size:.79rem;
+font-weight:750;
+color:var(--text);
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.search-result-category{
+font-size:.68rem;
 color:var(--muted);
-font-size:.82rem;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.search-result-arrow{
+color:var(--red);
+font-size:.9rem;
+font-weight:800;
+flex-shrink:0;
+padding:0 4px;
+}
+
+.search-no-results{
+padding:15px 11px;
+color:var(--muted);
+font-size:.78rem;
 line-height:1.5;
 }
+
+.search-popup-footer{
+border-top:1px solid var(--line);
+margin-top:5px;
+padding:10px 10px 7px;
+font-size:.7rem;
+color:var(--muted);
+}
+
+.search-popup-footer a{
+color:var(--red);
+text-decoration:none;
+font-weight:700;
+}
+
+.search-popup-footer a:hover{text-decoration:underline}
 
 .icon-circle-btn{
 width:40px;
 height:40px;
 border-radius:50%;
-background:rgba(255,255,255,.04);
-border:1px solid var(--line-hover);
-color:var(--text);
+background:rgba(255,255,255,.045);
+border:1px solid rgba(255,255,255,.14);
+color:var(--muted);
 display:grid;
 place-items:center;
 cursor:pointer;
 padding:0;
-transition:border-color .2s,background .2s,transform .15s;
+transition:border-color .2s,background .2s,color .2s,transform .15s;
 text-decoration:none;
 flex-shrink:0;
 }
 
 .icon-circle-btn:hover{
-border-color:var(--line-hover);
-background:rgba(255,255,255,.10);
+border-color:rgba(255,255,255,.25);
+background:rgba(255,255,255,.09);
+color:var(--text);
 transform:translateY(-1px);
+}
+
+.icon-circle-btn.active-account,
+.icon-circle-btn.active-account:hover{
+background:rgba(255,255,255,.045)!important;
+border:1.5px solid var(--red)!important;
+color:var(--red)!important;
+box-shadow:none!important;
+font-size:.75rem;
+font-weight:800;
+letter-spacing:.02em;
+transform:none;
 }
 
 .headright .icon-circle-btn{
@@ -260,18 +388,6 @@ min-height:40px;
 padding:0;
 line-height:1;
 overflow:hidden;
-}
-
-.headright .icon-circle-btn.active-account,
-.headright .icon-circle-btn.active-account:hover{
-background:rgba(255,255,255,.045)!important;
-border:1.5px solid var(--red)!important;
-color:var(--red)!important;
-box-shadow:none!important;
-font-size:.75rem;
-font-weight:800;
-letter-spacing:.02em;
-transform:none;
 }
 
 .headright .icon-circle-btn svg{
@@ -649,13 +765,32 @@ min-width:38px;
 height:38px;
 padding:8px;
 }
-.search-pill input{display:none}
+.headright .search-pill input,
+.headright .search-pill .search-clear{display:none}
 .search-results-popup{display:none!important}
 main{
 grid-template-columns:1fr;
 height:calc(100% - 70px);
 }
 .panel.left{display:none}
+}
+
+@media(max-width:480px){
+header{gap:7px}
+.brand{gap:7px}
+.brand-logo{width:29px;height:29px}
+.brand-wordmark{font-size:1rem}
+.nav-links{gap:9px}
+.nav-item{font-size:10px}
+.headright{gap:7px}
+.headright .icon-circle-btn{
+flex-basis:36px;
+width:36px;
+min-width:36px;
+max-width:36px;
+height:36px;
+min-height:36px;
+}
 }
 </style>
 
@@ -713,6 +848,7 @@ document.documentElement.dataset.theme=mode;
 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
 </svg>
 <input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models" aria-expanded="false">
+<button type="button" class="search-clear" id="headerSearchClear" aria-label="Clear search">×</button>
 </form>
 
 <div class="search-results-popup" id="headerSearchPopup"></div>
@@ -898,13 +1034,15 @@ const modelCatalog = [
 name:'McLaren MP4/4',
 category:'Motorsport',
 subtitle:'Formula 1 · 1988',
-file:'mclaren-mp4-4'
+file:'mclaren-mp4-4',
+image:'mp4-4-car.png'
 }
 ];
 
 const searchInput=document.getElementById('headerSearchInput');
 const searchPopup=document.getElementById('headerSearchPopup');
 const searchForm=document.getElementById('headerSearchForm');
+const searchClear=document.getElementById('headerSearchClear');
 
 function closeSearch(){
 if(!searchPopup||!searchInput)return;
@@ -924,6 +1062,11 @@ model.category.toLowerCase().includes(normalizedQuery)||
 );
 }
 
+function updateSearchClear(){
+if(!searchClear||!searchInput)return;
+searchClear.classList.toggle('visible',searchInput.value.length>0);
+}
+
 function showSearchResults(query){
 if(!searchInput||!searchPopup)return [];
 
@@ -938,9 +1081,22 @@ return [];
 
 const filtered=getSearchMatches(query);
 
+const heading=document.createElement('div');
+heading.className='search-popup-heading';
+
+const headingLabel=document.createElement('strong');
+headingLabel.textContent='Search Results';
+
+const count=document.createElement('span');
+count.className='search-popup-count';
+count.textContent=String(filtered.length);
+
+heading.append(headingLabel,count);
+searchPopup.appendChild(heading);
+
 if(!filtered.length){
 const emptyMessage=document.createElement('div');
-emptyMessage.className='search-empty';
+emptyMessage.className='search-no-results';
 emptyMessage.textContent='No matching available models. More models are coming soon.';
 searchPopup.appendChild(emptyMessage);
 }else{
@@ -949,27 +1105,50 @@ const link=document.createElement('a');
 link.className='search-result-item';
 link.href=`viewer.html?model=${encodeURIComponent(model.file)}`;
 
-const label=document.createElement('span');
+const image=document.createElement('img');
+image.className='search-result-thumb';
+image.src=model.image||'';
+image.alt='';
+image.loading='lazy';
 
-const name=document.createElement('strong');
+image.onerror=()=>{
+image.style.visibility='hidden';
+};
+
+const copy=document.createElement('span');
+copy.className='search-result-copy';
+
+const name=document.createElement('span');
+name.className='search-result-name';
 name.textContent=model.name;
 
-const category=document.createElement('small');
-category.textContent=` · ${model.category}${model.subtitle?' · '+model.subtitle:''}`;
-category.style.color='var(--muted)';
+const category=document.createElement('span');
+category.className='search-result-category';
+category.textContent=`${model.category}${model.subtitle?' · '+model.subtitle:''}`;
 
-label.append(name,category);
+copy.append(name,category);
 
 const arrow=document.createElement('span');
+arrow.className='search-result-arrow';
 arrow.textContent='→';
-arrow.style.color='var(--red)';
-arrow.style.fontSize='.7rem';
-arrow.style.fontWeight='700';
 
-link.append(label,arrow);
+link.append(image,copy,arrow);
 searchPopup.appendChild(link);
 });
 }
+
+const footer=document.createElement('div');
+footer.className='search-popup-footer';
+
+const footerText=document.createElement('span');
+footerText.textContent='Looking for something else? ';
+
+const libraryLink=document.createElement('a');
+libraryLink.href=`library.html?q=${encodeURIComponent(query.trim())}`;
+libraryLink.textContent='Browse Library';
+
+footer.append(footerText,libraryLink);
+searchPopup.appendChild(footer);
 
 searchPopup.style.display='block';
 searchInput.setAttribute('aria-expanded','true');
@@ -979,6 +1158,7 @@ return filtered;
 
 if(searchInput&&searchPopup){
 searchInput.addEventListener('input',event=>{
+updateSearchClear();
 showSearchResults(event.target.value);
 });
 
@@ -1004,9 +1184,17 @@ searchInput.blur();
 }
 });
 
+searchClear?.addEventListener('click',()=>{
+searchInput.value='';
+updateSearchClear();
+closeSearch();
+searchInput.focus();
+});
+
 document.addEventListener('click',event=>{
 if(!searchInput.contains(event.target)&&
-!searchPopup.contains(event.target)){
+!searchPopup.contains(event.target)&&
+!searchClear?.contains(event.target)){
 closeSearch();
 }
 });
@@ -1014,6 +1202,8 @@ closeSearch();
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape')closeSearch();
 });
+
+updateSearchClear();
 }
 
 /* -------------------------------------------------------
@@ -1089,14 +1279,6 @@ return String(value).replace(/[&<>"']/g,char=>({
 async function refreshAccountButton(){
 try{
 await updateAccountUI();
-const button=$('accountTriggerBtn');
-
-if(button&&button.classList.contains('active-account')){
-button.style.setProperty('background','rgba(255,255,255,.045)','important');
-button.style.setProperty('border','1.5px solid var(--red)','important');
-button.style.setProperty('color','var(--red)','important');
-button.style.setProperty('box-shadow','none','important');
-}
 }catch(error){
 console.warn('Could not update account button:',error);
 }
@@ -1864,6 +2046,13 @@ gltfRoot.updateMatrixWorld(true);
 for(const [name,object] of partObjects){
 const box=new THREE.Box3().setFromObject(object);
 initialCenters.set(name,box.getCenter(new THREE.Vector3()));
+}
+
+/* IMPORTANT:
+   This closing brace ends cacheInitialCenters().
+   setupParts() must remain at module scope so loadModel()
+   can call it after the GLB has finished loading.
+*/
 }
 
 /* -------------------------------------------------------
