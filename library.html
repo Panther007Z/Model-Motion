@@ -19,7 +19,7 @@
       --border: rgba(255,255,255,.075);
       --border-hover: rgba(255,255,255,.18);
       --accent: #e10600;
-      --accent-hover: #ff211a;
+      --accent-hover: color-mix(in srgb, var(--accent) 82%, white 18%);
       --text-main: #f4f5f7;
       --text-muted: #9299a7;
       --font-display: 'Michroma', sans-serif;
@@ -165,12 +165,12 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      width: 265px;
-      height: 42px;
-      padding: 0 13px;
+      width: 275px;
+      height: 43px;
+      padding: 0 15px;
       background: rgba(255,255,255,.045);
       border: 1px solid rgba(255,255,255,.09);
-      border-radius: 9px;
+      border-radius: 999px;
       transition:
         border-color .2s,
         background .2s,
@@ -217,13 +217,13 @@
     }
 
     .search-clear {
-      width: 23px;
-      height: 23px;
+      width: 25px;
+      height: 25px;
       flex-shrink: 0;
       display: none;
       place-items: center;
       border: none;
-      border-radius: 5px;
+      border-radius: 50%;
       background: rgba(255,255,255,.07);
       color: #aab0bb;
       cursor: pointer;
@@ -244,33 +244,19 @@
       height: 13px;
     }
 
-    .search-shortcut {
-      flex-shrink: 0;
-      padding: 3px 6px;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 4px;
-      color: #737b89;
-      font-size: .61rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .search-pill:focus-within .search-shortcut {
-      display: none;
-    }
-
     .search-results-popup {
       position: absolute;
       top: calc(100% + 12px);
-      right: 54px;
-      width: 310px;
-      padding: 7px;
-      background: #11141b;
+      right: 52px;
+      width: 325px;
+      padding: 8px;
+      background: rgba(17,20,27,.97);
+      backdrop-filter: blur(20px);
       border: 1px solid rgba(255,255,255,.12);
-      border-radius: 12px;
+      border-radius: 17px;
       box-shadow: 0 22px 55px rgba(0,0,0,.7);
       z-index: 150;
-      max-height: 330px;
+      max-height: 390px;
       overflow-y: auto;
       display: none;
       animation: searchPopupIn .16s ease-out;
@@ -291,7 +277,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 9px 10px;
+      padding: 9px 10px 11px;
       color: #737b89;
       font-size: .61rem;
       font-weight: 800;
@@ -306,9 +292,9 @@
 
     .search-result-item {
       width: 100%;
-      padding: 10px;
+      padding: 11px;
       border: 1px solid transparent;
-      border-radius: 8px;
+      border-radius: 11px;
       background: transparent;
       color: var(--text-main);
       cursor: pointer;
@@ -327,13 +313,13 @@
     }
 
     .search-result-thumb {
-      width: 65px;
-      height: 45px;
+      width: 70px;
+      height: 49px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
       overflow: hidden;
-      border-radius: 6px;
+      border-radius: 8px;
       background:
         radial-gradient(
           ellipse at center,
@@ -382,7 +368,8 @@
       transition: all .2s;
     }
 
-    .search-result-item:hover .search-result-arrow {
+    .search-result-item:hover .search-result-arrow,
+    .search-result-item:focus-visible .search-result-arrow {
       color: #fff;
       border-color: var(--accent);
       background: var(--accent);
@@ -408,6 +395,36 @@
     .search-no-results span {
       color: #858d9a;
       font-size: .69rem;
+    }
+
+    .search-popup-footer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 8px 3px 1px;
+      padding: 11px 9px 5px;
+      border-top: 1px solid rgba(255,255,255,.075);
+      color: #858d9a;
+      font-size: .67rem;
+      font-weight: 600;
+    }
+
+    .search-popup-footer-icon {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--accent);
+    }
+
+    .search-popup-footer-icon svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
     }
 
     /* ACCOUNT BUTTON */
@@ -551,7 +568,7 @@
 
     .featured-card {
       position: relative;
-      min-height: 350px;
+      min-height: 390px;
       display: grid;
       grid-template-columns: 1fr 1.05fr;
       align-items: center;
@@ -655,10 +672,18 @@
       transition: background .2s, transform .2s, box-shadow .2s;
     }
 
-    .featured-button:hover {
+    .featured-button:hover,
+    .featured-button:focus-visible {
       background: var(--accent-hover);
       transform: translateY(-2px);
       box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+      outline: none;
+    }
+
+    .featured-button:focus-visible {
+      box-shadow:
+        0 0 0 3px var(--bg-main),
+        0 0 0 5px var(--accent);
     }
 
     .featured-button svg {
@@ -670,11 +695,11 @@
       position: relative;
       z-index: 1;
       height: 100%;
-      min-height: 350px;
+      min-height: 390px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 30px;
+      padding: 18px;
     }
 
     .featured-visual::before {
@@ -698,9 +723,9 @@
     .featured-visual img {
       position: relative;
       z-index: 2;
-      width: 100%;
-      max-width: 560px;
-      max-height: 280px;
+      width: 112%;
+      max-width: 650px;
+      max-height: 345px;
       object-fit: contain;
       filter: drop-shadow(0 25px 25px rgba(0,0,0,.55));
       transition: transform .45s;
@@ -822,7 +847,7 @@
     .model-card {
       position: relative;
       min-width: 0;
-      min-height: 310px;
+      min-height: 330px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -881,10 +906,10 @@
 
     .model-thumb {
       position: relative;
-      height: 205px;
+      height: 225px;
       display: grid;
       place-items: center;
-      padding: 35px 20px 10px;
+      padding: 35px 15px 10px;
       overflow: hidden;
       background:
         radial-gradient(
@@ -907,8 +932,9 @@
     .model-thumb img {
       position: relative;
       z-index: 1;
-      max-width: 100%;
-      max-height: 145px;
+      width: 112%;
+      max-width: 390px;
+      max-height: 180px;
       object-fit: contain;
       filter: drop-shadow(0 14px 13px rgba(0,0,0,.5));
       transition: transform .35s;
@@ -980,7 +1006,7 @@
     /* MORE MODELS MESSAGE */
 
     .more-models {
-      min-height: 310px;
+      min-height: 330px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1090,7 +1116,12 @@
       }
 
       .featured-visual {
-        padding: 15px;
+        padding: 12px;
+      }
+
+      .featured-visual img {
+        width: 115%;
+        max-width: 570px;
       }
 
       .library-grid {
@@ -1116,7 +1147,7 @@
       }
 
       .search-results-popup {
-        right: 54px;
+        right: 52px;
       }
 
       .page-intro {
@@ -1137,13 +1168,15 @@
       }
 
       .featured-visual {
-        min-height: 220px;
-        height: 220px;
-        padding: 10px 25px 25px;
+        min-height: 245px;
+        height: 245px;
+        padding: 8px 20px 22px;
       }
 
       .featured-visual img {
-        max-height: 200px;
+        width: 110%;
+        max-width: 520px;
+        max-height: 235px;
       }
 
       .collections-coming {
@@ -1170,11 +1203,15 @@
       }
 
       .model-card {
-        min-height: 290px;
+        min-height: 310px;
       }
 
       .model-thumb {
-        height: 190px;
+        height: 215px;
+      }
+
+      .model-thumb img {
+        max-height: 175px;
       }
 
       .more-models {
@@ -1285,8 +1322,6 @@
               <path d="m18 6-12 12M6 6l12 12"/>
             </svg>
           </button>
-
-          <span class="search-shortcut" id="searchShortcut">⌕</span>
         </form>
 
         <div class="search-results-popup" id="headerSearchPopup" role="listbox" aria-label="Search results"></div>
@@ -1596,7 +1631,6 @@
     const searchInput = document.getElementById('headerSearchInput');
     const searchPopup = document.getElementById('headerSearchPopup');
     const searchClearBtn = document.getElementById('searchClearBtn');
-    const searchShortcut = document.getElementById('searchShortcut');
 
     const cards = Array.from(
       document.querySelectorAll('.library-grid .model-card')
@@ -1616,10 +1650,6 @@
 
       const hasValue = searchInput.value.length > 0;
       searchClearBtn.classList.toggle('visible', hasValue);
-
-      if (searchShortcut) {
-        searchShortcut.style.display = hasValue ? 'none' : '';
-      }
     }
 
     function closeSearchPopup() {
@@ -1645,8 +1675,10 @@
         model.subtitle.toLowerCase().includes(query)
       );
 
+      let resultsHTML = '';
+
       if (filtered.length > 0) {
-        searchPopup.innerHTML = `
+        resultsHTML = `
           <div class="search-popup-heading">
             <span>Matching models</span>
             <span class="search-popup-count">${filtered.length} result${filtered.length === 1 ? '' : 's'}</span>
@@ -1678,22 +1710,39 @@
             </button>
           `).join('')}
         `;
-
-        searchPopup.querySelectorAll('.search-result-item').forEach(item => {
-          item.addEventListener('click', () => {
-            window.location.href =
-              `viewer.html?model=${encodeURIComponent(item.dataset.model)}`;
-          });
-        });
-
       } else {
-        searchPopup.innerHTML = `
+        resultsHTML = `
+          <div class="search-popup-heading">
+            <span>Search results</span>
+            <span class="search-popup-count">0 results</span>
+          </div>
+
           <div class="search-no-results">
             <strong>No matching models</strong>
             <span>Try searching for another model or category.</span>
           </div>
         `;
       }
+
+      const footerHTML = `
+        <div class="search-popup-footer">
+          <span class="search-popup-footer-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <span>More models coming soon</span>
+        </div>
+      `;
+
+      searchPopup.innerHTML = resultsHTML + footerHTML;
+
+      searchPopup.querySelectorAll('.search-result-item').forEach(item => {
+        item.addEventListener('click', () => {
+          window.location.href =
+            `viewer.html?model=${encodeURIComponent(item.dataset.model)}`;
+        });
+      });
 
       openSearchPopup();
     }
