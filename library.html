@@ -524,6 +524,7 @@
       transition:color .2s;
     }
     .recent-clear:hover{color:var(--accent)}
+    .recent-clear:disabled{opacity:.45;cursor:not-allowed}
     .recent-grid{
       display:grid;
       grid-template-columns:repeat(4,minmax(0,1fr));
@@ -851,8 +852,6 @@
 
 <main>
 
-  <!-- LIBRARY INTRODUCTION -->
-
   <section class="page-intro">
     <div>
       <div class="eyebrow">The ModelMotion Collection</div>
@@ -881,8 +880,6 @@
       </div>
     </div>
   </section>
-
-  <!-- FEATURED MODEL -->
 
   <section class="featured-section">
     <div class="eyebrow" style="margin-bottom:15px;">Featured model</div>
@@ -937,7 +934,7 @@
       <div>
         <div class="eyebrow" style="margin-bottom:9px;">Your activity</div>
         <h2>Recently viewed</h2>
-        <p>Pick up where you left off.</p>
+        <p id="recentDescription">Your recently opened models, synced to your account.</p>
       </div>
 
       <button type="button" class="recent-clear" id="clearRecentBtn">
@@ -947,8 +944,6 @@
 
     <div class="recent-grid" id="recentGrid"></div>
   </section>
-
-  <!-- MODEL CATALOGUE -->
 
   <section class="catalogue-section">
 
@@ -963,8 +958,6 @@
         01 model in catalogue
       </div>
     </div>
-
-    <!-- FILTERS AND SORTING -->
 
     <div class="catalogue-tools">
 
@@ -998,8 +991,6 @@
       </div>
 
     </div>
-
-    <!-- MODEL GRID -->
 
     <div class="library-grid" id="libraryGrid">
 
@@ -1037,8 +1028,6 @@
         </div>
       </a>
 
-      <!-- MORE MODELS MESSAGE -->
-
       <div class="more-models" id="moreModels">
         <div class="more-models-icon">
           <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1059,8 +1048,6 @@
 
   </section>
 
-  <!-- FOOTER -->
-
   <footer class="library-footer">
     <div class="footer-brand">Model<span>Motion</span></div>
     <div class="footer-description">An interactive 3D model exploration platform.</div>
@@ -1071,83 +1058,79 @@
 
 <script type="module">
   import {
-    getLoggedInUserEmail,
-    getLoggedInUserName,
-    getSessionUser
+    supabase,
+    updateAccountUI,
+    getRecentlyViewed,
+    clearRecentlyViewed
   } from './auth.js';
 
-  /* THEME SYNCHRONISATION */
+  /* =========================================================
+     THEME SYNCHRONISATION
+  ========================================================= */
 
   function applyTheme(theme) {
     if (!theme) return;
 
     document.documentElement.style.setProperty('--accent', theme);
-
-    const accountBtn = document.getElementById('accountTriggerBtn');
-
-    if (accountBtn && accountBtn.classList.contains('active-account')) {
-      accountBtn.style.borderColor = theme;
-      accountBtn.style.color = theme;
-    }
   }
 
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'mm_global_theme' && e.newValue) {
-      applyTheme(e.newValue);
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'mm_global_theme' && event.newValue) {
+      applyTheme(event.newValue);
     }
   });
 
-  /* ACCOUNT BUTTON */
+  /* =========================================================
+     ACCOUNT BUTTON
+  ========================================================= */
 
-  async function checkAccountButton() {
+  const accountBtn = document.getElementById('accountTriggerBtn');
+
+  async function refreshAccountButton() {
     try {
-      const email = await getLoggedInUserEmail();
-      const name = await getLoggedInUserName();
-      const user = await getSessionUser();
-
-      const accountBtn = document.getElementById('accountTriggerBtn');
-
-      if (!accountBtn) return;
-
-      const userEmail = email || user?.email;
-
-      if (userEmail || name) {
-        const displayName =
-          name ||
-          localStorage.getItem(`mm_displayname_${userEmail}`) ||
-          (userEmail ? userEmail.split('@')[0] : 'User');
-
-        const initials = displayName
-          .trim()
-          .split(/\s+/)
-          .map(n => n[0])
-          .join('')
-          .toUpperCase()
-          .slice(0, 2);
-
-        const accent =
-          getComputedStyle(document.documentElement)
-            .getPropertyValue('--accent')
-            .trim() || '#e10600';
-
-        accountBtn.classList.add('active-account');
-        accountBtn.style.background = 'rgba(255,255,255,.045)';
-        accountBtn.style.border = `1.5px solid ${accent}`;
-        accountBtn.style.color = accent;
-        accountBtn.style.boxShadow = 'none';
-        accountBtn.style.fontWeight = '800';
-        accountBtn.style.fontSize = '.75rem';
-        accountBtn.innerHTML = initials;
-        accountBtn.title = `Signed in as ${userEmail || displayName}`;
+      if (typeof updateAccountUI === 'function') {
+        await updateAccountUI();
       }
-    } catch (err) {
-      console.error('Auth check failed:', err);
+    } catch (error) {
+      console.error('Could not update account button:', error);
+    }
+
+    /*
+      Enforce the Library's outlined account-button appearance.
+      This also prevents inline styles from auth.js from changing
+      the intended appearance.
+    */
+
+    if (accountBtn && accountBtn.classList.contains('active-account')) {
+      accountBtn.style.setProperty(
+        'background',
+        'rgba(255,255,255,.045)',
+        'important'
+      );
+
+      accountBtn.style.setProperty(
+        'border',
+        '1.5px solid var(--accent)',
+        'important'
+      );
+
+      accountBtn.style.setProperty(
+        'color',
+        'var(--accent)',
+        'important'
+      );
+
+      accountBtn.style.setProperty('box-shadow', 'none', 'important');
+      accountBtn.style.setProperty('font-weight', '800');
+      accountBtn.style.setProperty('font-size', '.75rem');
     }
   }
 
-  checkAccountButton();
+  await refreshAccountButton();
 
-  /* MODEL CATALOGUE */
+  /* =========================================================
+     MODEL CATALOGUE
+  ========================================================= */
 
   const modelCatalog = [
     {
@@ -1160,7 +1143,6 @@
     }
   ];
 
-  const RECENT_STORAGE_KEY = 'mm_recently_viewed_models';
   const MAX_RECENT_MODELS = 4;
 
   const searchForm = document.getElementById('headerSearchForm');
@@ -1169,6 +1151,7 @@
   const searchClearBtn = document.getElementById('searchClearBtn');
 
   const libraryGrid = document.getElementById('libraryGrid');
+
   const cards = Array.from(
     document.querySelectorAll('.library-grid .model-card')
   );
@@ -1181,50 +1164,132 @@
   const recentSection = document.getElementById('recentSection');
   const recentGrid = document.getElementById('recentGrid');
   const clearRecentBtn = document.getElementById('clearRecentBtn');
+  const recentDescription = document.getElementById('recentDescription');
 
   let activeFilter = 'all';
   let activeSearch = '';
 
-  /* RECENTLY VIEWED STORAGE */
+  let recentModelsCache = [];
+  let currentUserId = null;
+  let recentLoadVersion = 0;
+  let recentHistoryLoaded = false;
 
-  function getRecentModels() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || '[]');
+  /* =========================================================
+     RECENTLY VIEWED — SUPABASE
+  ========================================================= */
 
-      if (!Array.isArray(saved)) return [];
+  /*
+    Supabase rows are expected to contain:
+      user_id
+      model_id
+      viewed_at
 
-      return saved.filter(item =>
-        item &&
-        typeof item.id === 'string' &&
-        modelCatalog.some(model => model.file === item.id)
-      );
-    } catch (error) {
-      console.warn('Could not read recently viewed models:', error);
-      return [];
+    Only models that exist in the local catalogue are rendered.
+    This allows the database to contain history for models that
+    might not currently be displayed in this catalogue.
+  */
+
+  function normalizeRecentRows(rows) {
+    if (!Array.isArray(rows)) return [];
+
+    const validRows = rows
+      .map(row => {
+        if (!row) return null;
+
+        const id = row.model_id || row.id;
+
+        if (
+          typeof id !== 'string' ||
+          !modelCatalog.some(model => model.file === id)
+        ) {
+          return null;
+        }
+
+        return {
+          id,
+          viewedAt: row.viewed_at
+            ? new Date(row.viewed_at).getTime()
+            : Number(row.viewedAt) || 0
+        };
+      })
+      .filter(Boolean);
+
+    const uniqueRows = [];
+
+    for (const row of validRows) {
+      const existing = uniqueRows.find(item => item.id === row.id);
+
+      if (!existing) {
+        uniqueRows.push(row);
+      } else if (row.viewedAt > existing.viewedAt) {
+        existing.viewedAt = row.viewedAt;
+      }
     }
+
+    return uniqueRows
+      .sort((a, b) => b.viewedAt - a.viewedAt)
+      .slice(0, MAX_RECENT_MODELS);
   }
 
-  function saveRecentModel(modelId) {
-    const model = modelCatalog.find(item => item.file === modelId);
-    if (!model) return;
+  function getRecentModels() {
+    return recentModelsCache;
+  }
 
-    const recent = getRecentModels().filter(item => item.id !== modelId);
-
-    recent.unshift({
-      id: modelId,
-      viewedAt: Date.now()
-    });
+  async function loadRecentlyViewed() {
+    const thisLoad = ++recentLoadVersion;
 
     try {
-      localStorage.setItem(
-        RECENT_STORAGE_KEY,
-        JSON.stringify(recent.slice(0, MAX_RECENT_MODELS))
-      );
-    } catch (error) {
-      console.warn('Could not save recently viewed model:', error);
-    }
+      const {
+        data: { user },
+        error: authError
+      } = await supabase.auth.getUser();
 
-    renderRecentlyViewed();
+      if (authError) throw authError;
+
+      if (!user) {
+        currentUserId = null;
+        recentModelsCache = [];
+        recentHistoryLoaded = true;
+        renderRecentlyViewed();
+        sortCards();
+        return;
+      }
+
+      currentUserId = user.id;
+
+      const rows = await getRecentlyViewed(MAX_RECENT_MODELS);
+
+      /*
+        Prevent an older request from overwriting newer account
+        state if the user signs out or switches accounts while
+        the request is still running.
+      */
+
+      if (thisLoad !== recentLoadVersion) return;
+
+      const {
+        data: { user: latestUser }
+      } = await supabase.auth.getUser();
+
+      if (!latestUser || latestUser.id !== currentUserId) return;
+
+      recentModelsCache = normalizeRecentRows(rows);
+      recentHistoryLoaded = true;
+
+      renderRecentlyViewed();
+      sortCards();
+
+    } catch (error) {
+      console.error('Could not load recently viewed models:', error);
+
+      if (thisLoad !== recentLoadVersion) return;
+
+      recentModelsCache = [];
+      recentHistoryLoaded = true;
+
+      renderRecentlyViewed();
+      sortCards();
+    }
   }
 
   function renderRecentlyViewed() {
@@ -1235,12 +1300,25 @@
     if (recent.length === 0) {
       recentSection.classList.remove('visible');
       recentGrid.innerHTML = '';
+
+      if (recentDescription) {
+        recentDescription.textContent = currentUserId
+          ? 'Models you open will appear here.'
+          : 'Sign in to sync your recently viewed models across devices.';
+      }
+
       return;
     }
 
     const models = recent
       .map(item => modelCatalog.find(model => model.file === item.id))
       .filter(Boolean);
+
+    if (models.length === 0) {
+      recentSection.classList.remove('visible');
+      recentGrid.innerHTML = '';
+      return;
+    }
 
     recentGrid.innerHTML = models.map(model => `
       <a
@@ -1249,8 +1327,13 @@
         data-model-open="${model.file}"
       >
         <div class="recent-thumb">
-          <img src="${model.image}" alt="${model.name}" />
+          <img
+            src="${model.image}"
+            alt="${model.name}"
+            loading="lazy"
+          />
         </div>
+
         <div class="recent-copy">
           <strong>${model.name}</strong>
           <span>${model.category} · ${model.subtitle}</span>
@@ -1259,35 +1342,94 @@
     `).join('');
 
     recentSection.classList.add('visible');
+
+    if (recentDescription) {
+      recentDescription.textContent = 'Pick up where you left off on any device.';
+    }
   }
 
+  /* =========================================================
+     CLEAR CLOUD HISTORY
+  ========================================================= */
+
   if (clearRecentBtn) {
-    clearRecentBtn.addEventListener('click', () => {
-      try {
-        localStorage.removeItem(RECENT_STORAGE_KEY);
-      } catch (error) {
-        console.warn('Could not clear recently viewed models:', error);
+    clearRecentBtn.addEventListener('click', async () => {
+      if (!currentUserId) {
+        recentModelsCache = [];
+        renderRecentlyViewed();
+        return;
       }
 
-      renderRecentlyViewed();
+      clearRecentBtn.disabled = true;
+      clearRecentBtn.textContent = 'Clearing...';
+
+      try {
+        await clearRecentlyViewed();
+
+        recentModelsCache = [];
+
+        renderRecentlyViewed();
+        sortCards();
+
+        clearRecentBtn.textContent = 'Cleared';
+
+        setTimeout(() => {
+          clearRecentBtn.textContent = 'Clear history';
+        }, 1400);
+
+      } catch (error) {
+        console.error('Could not clear recently viewed history:', error);
+
+        clearRecentBtn.textContent = 'Could not clear';
+
+        setTimeout(() => {
+          clearRecentBtn.textContent = 'Clear history';
+        }, 1800);
+
+      } finally {
+        clearRecentBtn.disabled = false;
+      }
     });
   }
 
-  /* MODEL OPEN TRACKING */
+  /* =========================================================
+     AUTHENTICATION STATE CHANGES
+  ========================================================= */
 
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('[data-model-open]');
+  supabase.auth.onAuthStateChange((event, session) => {
+    const nextUserId = session?.user?.id || null;
 
-    if (!link) return;
+    /*
+      Refresh account UI after sign-in, sign-out or token refresh.
+      Only reload history when the actual account changes or the
+      user signs in again.
+    */
 
-    const modelId = link.dataset.modelOpen;
+    refreshAccountButton();
 
-    if (modelId) {
-      saveRecentModel(modelId);
+    if (
+      nextUserId !== currentUserId ||
+      event === 'SIGNED_IN' ||
+      event === 'SIGNED_OUT'
+    ) {
+      currentUserId = nextUserId;
+      recentModelsCache = [];
+      recentHistoryLoaded = false;
+
+      if (!nextUserId) {
+        recentLoadVersion++;
+        recentHistoryLoaded = true;
+        renderRecentlyViewed();
+        sortCards();
+      } else {
+        loadRecentlyViewed();
+      }
     }
   });
 
-  /* SEARCH HELPERS */
+  /* =========================================================
+     SEARCH HELPERS
+  ========================================================= */
 
   function updateClearButton() {
     if (!searchClearBtn || !searchInput) return;
@@ -1312,14 +1454,22 @@
     searchInput.setAttribute('aria-expanded', 'true');
   }
 
+  function findMatchingModels(query) {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    if (!normalizedQuery) return [];
+
+    return modelCatalog.filter(model =>
+      model.name.toLowerCase().includes(normalizedQuery) ||
+      model.category.toLowerCase().includes(normalizedQuery) ||
+      model.subtitle.toLowerCase().includes(normalizedQuery)
+    );
+  }
+
   function renderSearchResults(query) {
     if (!searchPopup) return;
 
-    const filtered = modelCatalog.filter(model =>
-      model.name.toLowerCase().includes(query) ||
-      model.category.toLowerCase().includes(query) ||
-      model.subtitle.toLowerCase().includes(query)
-    );
+    const filtered = findMatchingModels(query);
 
     let resultsHTML = '';
 
@@ -1389,7 +1539,12 @@
       item.addEventListener('click', () => {
         const modelId = item.dataset.model;
 
-        saveRecentModel(modelId);
+        if (!modelCatalog.some(model => model.file === modelId)) return;
+
+        /*
+          Do not write history here. The Viewer records the model
+          only after the 3D model has successfully loaded.
+        */
 
         window.location.href =
           `viewer.html?model=${encodeURIComponent(modelId)}`;
@@ -1399,11 +1554,13 @@
     openSearchPopup();
   }
 
-  /* SEARCH INPUT */
+  /* =========================================================
+     SEARCH INPUT
+  ========================================================= */
 
   if (searchInput && searchPopup) {
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.trim().toLowerCase();
+    searchInput.addEventListener('input', (event) => {
+      const query = event.target.value.trim().toLowerCase();
 
       activeSearch = query;
 
@@ -1427,33 +1584,35 @@
       }
     });
 
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
         closeSearchPopup();
         searchInput.blur();
       }
 
-      if (e.key === 'Enter') {
+      if (event.key === 'Enter') {
         const firstResult = searchPopup.querySelector('.search-result-item');
 
         if (firstResult && searchPopup.style.display === 'block') {
-          e.preventDefault();
+          event.preventDefault();
           firstResult.click();
         }
       }
     });
 
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', (event) => {
       if (
-        !searchInput.contains(e.target) &&
-        !searchPopup.contains(e.target)
+        !searchInput.contains(event.target) &&
+        !searchPopup.contains(event.target)
       ) {
         closeSearchPopup();
       }
     });
   }
 
-  /* CLEAR SEARCH */
+  /* =========================================================
+     CLEAR SEARCH
+  ========================================================= */
 
   if (searchClearBtn && searchInput) {
     searchClearBtn.addEventListener('click', () => {
@@ -1474,28 +1633,24 @@
     });
   }
 
-  /* SEARCH FORM */
+  /* =========================================================
+     SEARCH FORM
+  ========================================================= */
 
   if (searchForm) {
-    searchForm.addEventListener('submit', (e) => {
+    searchForm.addEventListener('submit', (event) => {
       const query = searchInput.value.trim();
 
       if (!query) {
-        e.preventDefault();
+        event.preventDefault();
         closeSearchPopup();
         return;
       }
 
-      const matchingModel = modelCatalog.find(model =>
-        model.name.toLowerCase().includes(query.toLowerCase()) ||
-        model.category.toLowerCase().includes(query.toLowerCase()) ||
-        model.subtitle.toLowerCase().includes(query.toLowerCase())
-      );
+      const matchingModel = findMatchingModels(query)[0];
 
       if (matchingModel) {
-        e.preventDefault();
-
-        saveRecentModel(matchingModel.file);
+        event.preventDefault();
 
         window.location.href =
           `viewer.html?model=${encodeURIComponent(matchingModel.file)}`;
@@ -1503,11 +1658,13 @@
     });
   }
 
-  /* COLLECTION FILTERS */
+  /* =========================================================
+     COLLECTION FILTERS
+  ========================================================= */
 
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
-      filterButtons.forEach(b => b.classList.remove('active'));
+      filterButtons.forEach(item => item.classList.remove('active'));
 
       button.classList.add('active');
 
@@ -1517,7 +1674,9 @@
     });
   });
 
-  /* SORTING */
+  /* =========================================================
+     SORTING
+  ========================================================= */
 
   function sortCards() {
     const sortMode = sortSelect?.value || 'newest';
@@ -1526,11 +1685,16 @@
       const nameA = (a.dataset.name || '').toLowerCase();
       const nameB = (b.dataset.name || '').toLowerCase();
 
-      const modelA = modelCatalog.find(m => m.file === a.dataset.modelId);
-      const modelB = modelCatalog.find(m => m.file === b.dataset.modelId);
+      const modelA = modelCatalog.find(model => model.file === a.dataset.modelId);
+      const modelB = modelCatalog.find(model => model.file === b.dataset.modelId);
 
-      if (sortMode === 'az') return nameA.localeCompare(nameB);
-      if (sortMode === 'za') return nameB.localeCompare(nameA);
+      if (sortMode === 'az') {
+        return nameA.localeCompare(nameB);
+      }
+
+      if (sortMode === 'za') {
+        return nameB.localeCompare(nameA);
+      }
 
       if (sortMode === 'oldest') {
         return (modelA?.added || 0) - (modelB?.added || 0);
@@ -1563,7 +1727,9 @@
     });
   }
 
-  /* LIBRARY FILTERING */
+  /* =========================================================
+     LIBRARY FILTERING
+  ========================================================= */
 
   function updateLibrary() {
     let visibleCount = 0;
@@ -1572,10 +1738,17 @@
       const name = (card.dataset.name || '').toLowerCase();
       const category = card.dataset.category || '';
 
+      const model = modelCatalog.find(
+        item => item.file === card.dataset.modelId
+      );
+
+      const subtitle = model?.subtitle?.toLowerCase() || '';
+
       const matchesSearch =
         !activeSearch ||
         name.includes(activeSearch) ||
-        category.toLowerCase().includes(activeSearch);
+        category.toLowerCase().includes(activeSearch) ||
+        subtitle.includes(activeSearch);
 
       const matchesCategory =
         activeFilter === 'all' ||
@@ -1606,7 +1779,9 @@
     }
   }
 
-  /* DYNAMIC MODEL AND COLLECTION COUNTS */
+  /* =========================================================
+     DYNAMIC MODEL AND COLLECTION COUNTS
+  ========================================================= */
 
   function updateCatalogueCounts() {
     const totalModels = modelCatalog.length;
@@ -1627,7 +1802,9 @@
     }
   }
 
-  /* URL SEARCH SUPPORT */
+  /* =========================================================
+     URL SEARCH SUPPORT
+  ========================================================= */
 
   const urlParams = new URLSearchParams(window.location.search);
   const qParam = urlParams.get('q');
@@ -1646,12 +1823,20 @@
     updateClearButton();
   }
 
-  /* INITIALISE LIBRARY */
+  /* =========================================================
+     INITIALISE LIBRARY
+  ========================================================= */
 
   updateCatalogueCounts();
-  renderRecentlyViewed();
-  sortCards();
   updateLibrary();
+  sortCards();
+
+  /*
+    Fetch history from Supabase on initial page load.
+    The auth listener above handles later sign-ins and sign-outs.
+  */
+
+  loadRecentlyViewed();
 
 </script>
 
