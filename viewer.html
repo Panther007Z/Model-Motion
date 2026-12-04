@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ModelMotion · Engineering Viewer</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+
 <style>
 :root{
 color-scheme:dark;
@@ -22,6 +24,7 @@ color-scheme:dark;
 --logo-light-secondary:#d1d5db;
 --font-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
 }
+
 :root[data-theme="light"]{
 color-scheme:light;
 --bg:#f1f3f6;
@@ -33,7 +36,9 @@ color-scheme:light;
 --logo-light:#171b23;
 --logo-light-secondary:#687180;
 }
+
 *{box-sizing:border-box}
+
 html,body{
 margin:0;
 width:100%;
@@ -43,6 +48,7 @@ background:var(--bg);
 color:var(--text);
 font:13px var(--font-sans);
 }
+
 header{
 height:70px;
 display:flex;
@@ -56,6 +62,7 @@ z-index:100;
 position:relative;
 gap:24px;
 }
+
 .brand{
 display:flex;
 align-items:center;
@@ -65,6 +72,7 @@ text-decoration:none;
 flex-shrink:0;
 white-space:nowrap;
 }
+
 .brand-wordmark{
 font-family:var(--font-sans);
 font-weight:800;
@@ -73,14 +81,20 @@ font-size:1.35rem;
 letter-spacing:-.02em;
 color:#fff;
 }
-:root[data-theme="light"] .brand-wordmark{color:var(--text)}
+
+:root[data-theme="light"] .brand-wordmark{
+color:var(--text);
+}
+
 .brand-wordmark span{color:var(--red)}
 .brand-logo .logo-light{fill:var(--logo-light)}
 .brand-logo .logo-light-secondary{fill:var(--logo-light-secondary)}
 .brand-logo .logo-accent{fill:var(--red)}
+
 .brand-logo .logo-accent-secondary{
 fill:color-mix(in srgb,var(--red) 75%,black);
 }
+
 .nav-links{
 display:flex;
 align-items:center;
@@ -89,6 +103,7 @@ margin:auto;
 white-space:nowrap;
 flex-shrink:0;
 }
+
 .nav-item{
 position:relative;
 font-size:.9rem;
@@ -98,7 +113,9 @@ padding:22px 0;
 text-decoration:none;
 transition:color .2s;
 }
+
 .nav-item:hover,.nav-item.active{color:var(--text)}
+
 .nav-item.active::after{
 content:"";
 position:absolute;
@@ -109,6 +126,7 @@ height:2px;
 background:var(--red);
 border-radius:2px;
 }
+
 .headright{
 display:flex;
 align-items:center;
@@ -117,6 +135,7 @@ white-space:nowrap;
 position:relative;
 flex:0 0 auto;
 }
+
 .search-pill{
 display:flex;
 align-items:center;
@@ -125,18 +144,22 @@ background:rgba(255,255,255,.04);
 border:1px solid var(--line);
 border-radius:99px;
 padding:8px 16px;
-width:220px;
+width:275px;
+height:43px;
 transition:border-color .2s;
 }
+
 .search-pill:focus-within{
 border-color:color-mix(in srgb,var(--red) 55%,transparent);
 }
+
 .search-pill svg{
 width:15px;
 height:15px;
 color:var(--muted);
 flex-shrink:0;
 }
+
 .search-pill input{
 background:transparent;
 border:none;
@@ -147,23 +170,36 @@ font-size:.84rem;
 width:100%;
 min-width:0;
 }
+
 .search-pill input::placeholder{color:var(--muted)}
+
+.headright .search-pill{
+box-sizing:border-box;
+flex:0 0 275px;
+width:275px;
+min-width:275px;
+height:43px;
+padding:8px 16px;
+}
+
 .search-results-popup{
 position:absolute;
 top:calc(100% + 10px);
-right:55px;
-width:260px;
+right:52px;
+width:320px;
 background:var(--panel);
 border:1px solid var(--line-hover);
-border-radius:10px;
+border-radius:12px;
 box-shadow:0 16px 32px rgba(0,0,0,.35);
 z-index:150;
-max-height:240px;
+max-height:300px;
 overflow-y:auto;
 display:none;
+backdrop-filter:blur(18px);
 }
+
 .search-result-item{
-padding:10px 14px;
+padding:11px 14px;
 font-size:.85rem;
 cursor:pointer;
 border-bottom:1px solid var(--line);
@@ -174,20 +210,24 @@ color:var(--text);
 text-decoration:none;
 transition:background .2s,color .2s;
 }
+
 .search-result-item:last-child{border-bottom:none}
+
 .search-result-item:hover{
 background:color-mix(in srgb,var(--red) 10%,transparent);
 color:var(--text);
 }
+
 .search-empty{
-padding:10px 14px;
+padding:12px 14px;
 color:var(--muted);
 font-size:.82rem;
 line-height:1.5;
 }
+
 .icon-circle-btn{
-width:38px;
-height:38px;
+width:40px;
+height:40px;
 border-radius:50%;
 background:rgba(255,255,255,.04);
 border:1px solid var(--line-hover);
@@ -200,64 +240,47 @@ transition:border-color .2s,background .2s,transform .15s;
 text-decoration:none;
 flex-shrink:0;
 }
+
 .icon-circle-btn:hover{
 border-color:var(--line-hover);
 background:rgba(255,255,255,.10);
 transform:translateY(-1px);
 }
-.icon-circle-btn.active-account{
-background:rgba(255,255,255,.06);
-border:1.5px solid var(--red);
-color:var(--red);
-box-shadow:0 0 12px color-mix(in srgb,var(--red) 25%,transparent);
-font-weight:800;
-font-size:.75rem;
-}
-.icon-circle-btn.active-account:hover{
-background:rgba(255,255,255,.10);
-border-color:var(--red);
-color:var(--red);
-box-shadow:0 0 16px color-mix(in srgb,var(--red) 35%,transparent);
-}
-.headright .search-pill{
-box-sizing:border-box;
-flex:0 0 220px;
-width:220px;
-min-width:220px;
-height:38px;
-padding:8px 16px;
-}
+
 .headright .icon-circle-btn{
 box-sizing:border-box;
 display:grid;
 place-items:center;
-flex:0 0 38px;
-width:38px;
-min-width:38px;
-max-width:38px;
-height:38px;
-min-height:38px;
+flex:0 0 40px;
+width:40px;
+min-width:40px;
+max-width:40px;
+height:40px;
+min-height:40px;
 padding:0;
 line-height:1;
 overflow:hidden;
 }
+
 .headright .icon-circle-btn.active-account,
 .headright .icon-circle-btn.active-account:hover{
-background:var(--red);
-border:1.5px solid rgba(255,255,255,.35);
-color:#fff;
-box-shadow:0 0 16px color-mix(in srgb,var(--red) 45%,transparent);
+background:rgba(255,255,255,.045)!important;
+border:1.5px solid var(--red)!important;
+color:var(--red)!important;
+box-shadow:none!important;
 font-size:.75rem;
 font-weight:800;
 letter-spacing:.02em;
 transform:none;
 }
+
 .headright .icon-circle-btn svg{
 display:block;
 width:18px;
 height:18px;
 flex:none;
 }
+
 main{
 height:calc(100% - 70px);
 padding:10px;
@@ -265,6 +288,7 @@ display:grid;
 grid-template-columns:300px minmax(300px,1fr) 270px;
 gap:10px;
 }
+
 .panel,.viewport{
 border:1px solid var(--line);
 border-radius:14px;
@@ -272,11 +296,13 @@ background:var(--panel);
 backdrop-filter:blur(16px);
 min-height:0;
 }
+
 .panel{
 padding:14px;
 overflow-y:auto;
 overflow-x:hidden;
 }
+
 .eyebrow{
 font-size:9px;
 letter-spacing:1.5px;
@@ -285,17 +311,21 @@ font-weight:800;
 text-transform:uppercase;
 margin-bottom:6px;
 }
+
 .modelname{
 font-size:14px;
 font-weight:750;
 margin:0 0 12px;
 word-break:break-word;
 }
+
 .section{
 border-top:1px solid var(--line);
 padding:10px 0;
 }
+
 .section:first-of-type{border-top:0}
+
 .section h3{
 font-size:10px;
 color:var(--muted);
@@ -303,12 +333,15 @@ letter-spacing:.7px;
 text-transform:uppercase;
 margin:0 0 8px;
 }
+
 .fieldlabel{
 font-size:10px;
 color:var(--muted);
 margin:8px 0 4px;
 }
+
 select,button{font:inherit}
+
 select{
 width:100%;
 height:32px;
@@ -321,10 +354,12 @@ outline:none;
 cursor:pointer;
 font-size:11px;
 }
+
 select option{
 background:var(--bg);
 color:var(--text);
 }
+
 button,.file-trigger{
 display:inline-flex;
 align-items:center;
@@ -345,27 +380,32 @@ position:relative;
 white-space:nowrap;
 font-family:inherit;
 }
+
 button:hover,.file-trigger:hover{
 border-color:var(--line-hover);
 background:rgba(255,255,255,.10);
 color:var(--text);
 }
+
 button.primary{
 background:var(--red);
 border-color:var(--red);
 color:#fff;
 }
+
 button.primary:hover{
 background:color-mix(in srgb,var(--red) 88%,white);
 border-color:var(--red);
 color:#fff;
 }
+
 button:focus-visible,
 .file-trigger:focus-visible,
 a:focus-visible{
 outline:2px solid var(--red);
 outline-offset:3px;
 }
+
 .kbd-badge{
 font-size:7.5px;
 background:rgba(255,255,255,.12);
@@ -375,20 +415,24 @@ border-radius:3px;
 margin-left:3px;
 font-family:monospace;
 }
+
 .btnrow{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:6px;
 }
+
 .btnrow.three{grid-template-columns:repeat(3,1fr)}
 .btnrow.four{grid-template-columns:repeat(2,1fr)}
 .btnrow .wide{grid-column:1/-1}
+
 .hint{
 color:var(--muted);
 font-size:10px;
 line-height:1.4;
 margin:6px 0 0;
 }
+
 .viewport{
 position:relative;
 overflow:hidden;
@@ -396,17 +440,20 @@ background:
 radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--red) 5%,transparent) 0%,transparent 60%),
 linear-gradient(180deg,#0b0c10 0%,#060709 100%);
 }
+
 :root[data-theme="light"] .viewport{
 background:
 radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--red) 7%,transparent) 0%,transparent 60%),
 linear-gradient(180deg,#f5f6f8 0%,#e9edf2 100%);
 }
+
 #canvas{
 display:block;
 width:100%;
 height:100%;
 touch-action:none;
 }
+
 .viewtop{
 position:absolute;
 top:12px;
@@ -416,6 +463,7 @@ display:flex;
 justify-content:space-between;
 pointer-events:none;
 }
+
 .pill{
 border:1px solid var(--line);
 background:var(--panel);
@@ -425,6 +473,7 @@ padding:5px 12px;
 font-size:10px;
 backdrop-filter:blur(16px);
 }
+
 .viewbottom{
 position:absolute;
 bottom:12px;
@@ -433,6 +482,7 @@ transform:translateX(-50%);
 white-space:nowrap;
 pointer-events:none;
 }
+
 .loading{
 position:absolute;
 inset:0;
@@ -441,10 +491,12 @@ place-items:center;
 background:rgba(6,7,9,.88);
 z-index:5;
 }
+
 .loadingbox{
 width:min(340px,80%);
 text-align:center;
 }
+
 .spinner{
 width:26px;
 height:26px;
@@ -454,7 +506,9 @@ border-radius:50%;
 animation:spin .8s linear infinite;
 margin:0 auto 12px;
 }
+
 @keyframes spin{to{transform:rotate(360deg)}}
+
 progress{
 width:100%;
 height:3px;
@@ -464,13 +518,16 @@ background:rgba(255,255,255,.05);
 border:none;
 border-radius:2px;
 }
+
 .status{font-size:10px;color:var(--muted)}
 .error{color:#ff7772;font-size:10px;line-height:1.4;margin-top:6px;white-space:pre-wrap}
+
 .statgrid{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:5px;
 }
+
 .stat{
 background:rgba(255,255,255,.03);
 border:1px solid var(--line);
@@ -478,9 +535,11 @@ border-radius:6px;
 padding:8px 4px;
 text-align:center;
 }
+
 .stat label{display:block;color:var(--muted);font-size:8.5px}
 .stat strong{display:block;font-size:12px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .stat small{color:var(--muted);font-size:8.5px}
+
 .check{
 display:flex;
 align-items:center;
@@ -490,35 +549,42 @@ font-size:10.5px;
 margin:6px 0;
 cursor:pointer;
 }
+
 .check input{
 accent-color:var(--red);
 width:13px;
 height:13px;
 }
+
 .table{
 width:100%;
 border-collapse:collapse;
 font-size:9.5px;
 }
+
 .table th,.table td{
 padding:6px 3px;
 text-align:left;
 border-bottom:1px solid var(--line);
 color:var(--muted);
 }
+
 .table th{color:var(--text);font-weight:700}
 .table td:last-child,.table th:last-child{text-align:right}
+
 .range{
 width:100%;
 accent-color:var(--red);
 margin-top:4px;
 cursor:pointer;
 }
+
 .axisnote{
 font-size:9.5px;
 color:var(--muted);
 line-height:1.4;
 }
+
 .modal-backdrop{
 position:fixed;
 inset:0;
@@ -530,7 +596,9 @@ align-items:center;
 justify-content:center;
 padding:20px;
 }
+
 .modal-backdrop.open{display:flex}
+
 .modal-box{
 width:100%;
 max-width:380px;
@@ -541,6 +609,7 @@ padding:20px;
 color:var(--text);
 box-shadow:0 20px 40px rgba(0,0,0,.35);
 }
+
 .layout-choice{
 display:flex;
 justify-content:space-between;
@@ -552,45 +621,71 @@ border-radius:6px;
 margin-bottom:6px;
 font-size:11px;
 }
+
 @media(max-width:1050px){
 main{grid-template-columns:260px minmax(250px,1fr)}
 .panel.right{display:none}
 }
+
 @media(max-width:820px){
 header{padding:0 20px;gap:16px}
 .nav-links{gap:20px}
-.search-pill{width:180px}
+.headright .search-pill{
+flex:0 0 220px;
+width:220px;
+min-width:220px;
 }
+}
+
 @media(max-width:700px){
 header{padding:0 14px;gap:10px}
 .brand-wordmark{font-size:1.15rem}
 .nav-links{gap:12px}
 .nav-item{font-size:11px;padding:22px 0}
-.search-pill{width:38px;padding:8px}
-.headright .search-pill{flex:0 0 38px;width:38px;min-width:38px;height:38px;padding:8px}
+.headright .search-pill{
+flex:0 0 38px;
+width:38px;
+min-width:38px;
+height:38px;
+padding:8px;
+}
 .search-pill input{display:none}
 .search-results-popup{display:none!important}
-main{grid-template-columns:1fr;height:calc(100% - 70px)}
+main{
+grid-template-columns:1fr;
+height:calc(100% - 70px);
+}
 .panel.left{display:none}
 }
 </style>
+
 <script>
 (function(){
 try{
 const savedTheme=localStorage.getItem('mm_global_theme')||'#e10600';
 document.documentElement.style.setProperty('--red',savedTheme);
+
 const mode=localStorage.getItem('mm_theme')||localStorage.getItem('mm_color_mode');
+
 if(mode==='light'||mode==='dark'){
 document.documentElement.dataset.theme=mode;
 }
 }catch(e){}
 })();
 </script>
+
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
 </script>
 </head>
+
 <body>
+
 <header>
 <a href="index.html" class="brand">
 <svg class="brand-logo" width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -601,22 +696,27 @@ document.documentElement.dataset.theme=mode;
 <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" class="logo-light"/>
 <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" class="logo-accent"/>
 </svg>
+
 <div class="brand-wordmark">Model<span>Motion</span></div>
 </a>
+
 <nav class="nav-links">
 <a href="index.html" class="nav-item">Explore</a>
 <a href="library.html" class="nav-item">Library</a>
 <a href="viewer.html" class="nav-item active">Viewer</a>
 </nav>
+
 <div class="headright">
-<form action="library.html" method="GET" class="search-pill">
+<form action="library.html" method="GET" class="search-pill" id="headerSearchForm">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <circle cx="11" cy="11" r="8"/>
 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
 </svg>
-<input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models"/>
+<input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models" aria-expanded="false">
 </form>
+
 <div class="search-results-popup" id="headerSearchPopup"></div>
+
 <a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -625,10 +725,13 @@ document.documentElement.dataset.theme=mode;
 </a>
 </div>
 </header>
+
 <main>
+
 <aside class="panel left">
 <div class="eyebrow">Model Structure</div>
 <div class="modelname" id="modelTitle">McLaren MP4/4</div>
+
 <div class="section">
 <h3>Assembly Hierarchy</h3>
 <div class="fieldlabel">Assembly</div>
@@ -636,6 +739,7 @@ document.documentElement.dataset.theme=mode;
 <div class="fieldlabel">Component</div>
 <select id="part"><option value="">Select a part</option></select>
 </div>
+
 <div class="section">
 <h3>Display Mode</h3>
 <div class="btnrow three">
@@ -646,11 +750,13 @@ document.documentElement.dataset.theme=mode;
 <div class="fieldlabel">Body Opacity <span id="opacityLabel">22%</span></div>
 <input class="range" id="opacity" type="range" min="5" max="100" value="22">
 </div>
+
 <div class="section">
 <h3>Exploded View</h3>
 <div class="fieldlabel">Expansion Factor <span id="explodeLabel">0%</span></div>
 <input class="range" id="explodeSlider" type="range" min="0" max="100" value="0">
 </div>
+
 <div class="section">
 <h3>Actions</h3>
 <div class="btnrow">
@@ -661,6 +767,7 @@ document.documentElement.dataset.theme=mode;
 </div>
 <p class="hint" id="keybindStatus">Loading your saved keybindings…</p>
 </div>
+
 <div class="section">
 <h3>Load Model</h3>
 <div class="btnrow">
@@ -670,6 +777,7 @@ document.documentElement.dataset.theme=mode;
 </div>
 <p class="hint">Load the default vehicle or select a custom GLB file.</p>
 </div>
+
 <div class="section">
 <h3>Status</h3>
 <div class="status" id="status">Preparing viewer…</div>
@@ -677,13 +785,17 @@ document.documentElement.dataset.theme=mode;
 <div class="error" id="error"></div>
 </div>
 </aside>
+
 <section class="viewport" id="viewport">
 <canvas id="canvas"></canvas>
+
 <div class="viewtop">
 <span class="pill" id="modePill">PART LOCK · ON</span>
 <span class="pill" id="triPill">Awaiting model</span>
 </div>
+
 <div class="viewbottom pill">Configure keybinds in Account Settings</div>
+
 <div class="loading" id="loading">
 <div class="loadingbox">
 <div class="spinner"></div>
@@ -692,20 +804,25 @@ document.documentElement.dataset.theme=mode;
 </div>
 </div>
 </section>
+
 <aside class="panel right">
 <div class="eyebrow">Inspector</div>
 <div class="modelname" id="partName">No component selected</div>
+
 <div class="statgrid">
 <div class="stat"><label>Length X</label><strong id="dimX">—</strong><small>mm</small></div>
 <div class="stat"><label>Width Y</label><strong id="dimY">—</strong><small>mm</small></div>
 <div class="stat"><label>Height Z</label><strong id="dimZ">—</strong><small>mm</small></div>
 </div>
+
 <p class="axisnote" id="bounds" style="margin-top:8px;">X = nose-tail; Y = lateral; Z = vertical.</p>
+
 <div class="section">
 <h3>Interaction</h3>
 <button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON <span class="kbd-badge" data-action="toggle_lock">L</span></button>
 <div class="status" id="displacement" style="margin-top:6px;">No component selected.</div>
 </div>
+
 <div class="section">
 <h3>Cross-Section Slicing</h3>
 <div class="fieldlabel">X Axis <span id="clipXVal">Off</span></div>
@@ -715,11 +832,13 @@ document.documentElement.dataset.theme=mode;
 <div class="fieldlabel">Z Axis <span id="clipZVal">Off</span></div>
 <input class="range" id="clipZ" type="range" min="-1" max="1" step="0.005" value="1">
 </div>
+
 <div class="section">
 <h3>Measurement Tool</h3>
 <button id="measureBtn" style="width:100%;margin-bottom:6px;">Point-to-Point <span class="kbd-badge" data-action="measure">M</span></button>
 <div class="status" id="measureResult">Click two surface points.</div>
 </div>
+
 <div class="section">
 <h3>Camera Presets</h3>
 <div class="btnrow">
@@ -729,6 +848,7 @@ document.documentElement.dataset.theme=mode;
 <button id="camIso">3/4</button>
 </div>
 </div>
+
 <div class="section">
 <h3>User Layouts</h3>
 <div class="btnrow" style="margin-bottom:6px;">
@@ -737,10 +857,12 @@ document.documentElement.dataset.theme=mode;
 </div>
 <p class="hint" id="layoutStatus">Saves custom positions to your account.</p>
 </div>
+
 <div class="section">
 <h3>Windscreen</h3>
 <label class="check"><input type="checkbox" id="clearGlass" checked> Clear windscreen <span class="kbd-badge" data-action="toggle_glass">G</span></label>
 </div>
+
 <div class="section">
 <h3>Scale Verification</h3>
 <table class="table">
@@ -748,11 +870,14 @@ document.documentElement.dataset.theme=mode;
 <tbody id="scaleRows"><tr><td>Model</td><td>—</td><td>—</td></tr></tbody>
 </table>
 </div>
+
 <div class="section">
 <button class="primary" id="export" style="width:100%">Export CSV</button>
 </div>
 </aside>
+
 </main>
+
 <div class="modal-backdrop" id="layoutModal">
 <div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -762,175 +887,302 @@ document.documentElement.dataset.theme=mode;
 <div id="modalLayoutList"><p style="color:var(--muted);font-size:11px;">No saved layouts found.</p></div>
 </div>
 </div>
+
 <script>
+/* -------------------------------------------------------
+   MODEL CATALOGUE AND HEADER SEARCH
+------------------------------------------------------- */
+
 const modelCatalog = [
 {
-name: 'McLaren MP4/4',
-category: 'Motorsport',
-file: 'mclaren-mp4-4'
+name:'McLaren MP4/4',
+category:'Motorsport',
+subtitle:'Formula 1 · 1988',
+file:'mclaren-mp4-4'
 }
 ];
-const searchInput = document.getElementById('headerSearchInput');
-const searchPopup = document.getElementById('headerSearchPopup');
-if (searchInput && searchPopup) {
-function closeSearch() {
-searchPopup.style.display = 'none';
+
+const searchInput=document.getElementById('headerSearchInput');
+const searchPopup=document.getElementById('headerSearchPopup');
+const searchForm=document.getElementById('headerSearchForm');
+
+function closeSearch(){
+if(!searchPopup||!searchInput)return;
+searchPopup.style.display='none';
 searchPopup.replaceChildren();
-searchInput.setAttribute('aria-expanded', 'false');
+searchInput.setAttribute('aria-expanded','false');
 }
-function showSearchResults(query) {
-searchPopup.replaceChildren();
-const normalizedQuery = query.trim().toLowerCase();
-if (!normalizedQuery) {
-closeSearch();
-return;
-}
-const filtered = modelCatalog.filter(model =>
-model.name.toLowerCase().includes(normalizedQuery) ||
-model.category.toLowerCase().includes(normalizedQuery)
+
+function getSearchMatches(query){
+const normalizedQuery=query.trim().toLowerCase();
+if(!normalizedQuery)return [];
+
+return modelCatalog.filter(model=>
+model.name.toLowerCase().includes(normalizedQuery)||
+model.category.toLowerCase().includes(normalizedQuery)||
+(model.subtitle||'').toLowerCase().includes(normalizedQuery)
 );
-if (!filtered.length) {
-const emptyMessage = document.createElement('div');
-emptyMessage.className = 'search-empty';
-emptyMessage.textContent =
-'No matching available models. More models are coming soon.';
+}
+
+function showSearchResults(query){
+if(!searchInput||!searchPopup)return [];
+
+searchPopup.replaceChildren();
+
+const normalizedQuery=query.trim().toLowerCase();
+
+if(!normalizedQuery){
+closeSearch();
+return [];
+}
+
+const filtered=getSearchMatches(query);
+
+if(!filtered.length){
+const emptyMessage=document.createElement('div');
+emptyMessage.className='search-empty';
+emptyMessage.textContent='No matching available models. More models are coming soon.';
 searchPopup.appendChild(emptyMessage);
-} else {
-filtered.forEach(model => {
-const link = document.createElement('a');
-link.className = 'search-result-item';
-link.href = `viewer.html?model=${encodeURIComponent(model.file)}`;
-const label = document.createElement('span');
-const name = document.createElement('strong');
-name.textContent = model.name;
-const category = document.createElement('small');
-category.textContent = ` (${model.category})`;
-category.style.color = 'var(--muted)';
-label.append(name, category);
-const arrow = document.createElement('span');
-arrow.textContent = '→';
-arrow.style.color = 'var(--red)';
-arrow.style.fontSize = '.7rem';
-arrow.style.fontWeight = '700';
-link.append(label, arrow);
+}else{
+filtered.forEach(model=>{
+const link=document.createElement('a');
+link.className='search-result-item';
+link.href=`viewer.html?model=${encodeURIComponent(model.file)}`;
+
+const label=document.createElement('span');
+
+const name=document.createElement('strong');
+name.textContent=model.name;
+
+const category=document.createElement('small');
+category.textContent=` · ${model.category}${model.subtitle?' · '+model.subtitle:''}`;
+category.style.color='var(--muted)';
+
+label.append(name,category);
+
+const arrow=document.createElement('span');
+arrow.textContent='→';
+arrow.style.color='var(--red)';
+arrow.style.fontSize='.7rem';
+arrow.style.fontWeight='700';
+
+link.append(label,arrow);
 searchPopup.appendChild(link);
 });
 }
-searchPopup.style.display = 'block';
-searchInput.setAttribute('aria-expanded', 'true');
+
+searchPopup.style.display='block';
+searchInput.setAttribute('aria-expanded','true');
+
+return filtered;
 }
-searchInput.addEventListener('input', event => {
+
+if(searchInput&&searchPopup){
+searchInput.addEventListener('input',event=>{
 showSearchResults(event.target.value);
 });
-searchInput.addEventListener('focus', () => {
-if (searchInput.value.trim()) showSearchResults(searchInput.value);
+
+searchInput.addEventListener('focus',()=>{
+if(searchInput.value.trim()){
+showSearchResults(searchInput.value);
+}
 });
-document.addEventListener('click', event => {
-if (!searchInput.contains(event.target) &&
-!searchPopup.contains(event.target)) {
+
+searchInput.addEventListener('keydown',event=>{
+if(event.key==='Enter'){
+const matches=getSearchMatches(searchInput.value);
+
+if(matches.length){
+event.preventDefault();
+window.location.href=`viewer.html?model=${encodeURIComponent(matches[0].file)}`;
+}
+}
+
+if(event.key==='Escape'){
+closeSearch();
+searchInput.blur();
+}
+});
+
+document.addEventListener('click',event=>{
+if(!searchInput.contains(event.target)&&
+!searchPopup.contains(event.target)){
 closeSearch();
 }
 });
-document.addEventListener('keydown', event => {
-if (event.key === 'Escape') closeSearch();
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape')closeSearch();
 });
 }
-function applyThemeMode(mode) {
-if (mode === 'light' || mode === 'dark') {
-document.documentElement.dataset.theme = mode;
+
+/* -------------------------------------------------------
+   THEME SYNCHRONISATION
+------------------------------------------------------- */
+
+function applyThemeMode(mode){
+if(mode==='light'||mode==='dark'){
+document.documentElement.dataset.theme=mode;
 }
 }
-window.addEventListener('storage', event => {
-if (event.key === 'mm_global_theme') {
-document.documentElement.style.setProperty(
-'--red',
-event.newValue || '#e10600'
-);
+
+window.addEventListener('storage',event=>{
+if(event.key==='mm_global_theme'){
+document.documentElement.style.setProperty('--red',event.newValue||'#e10600');
 }
-if (event.key === 'mm_theme' || event.key === 'mm_color_mode') {
+
+if(event.key==='mm_theme'||event.key==='mm_color_mode'){
 applyThemeMode(event.newValue);
 }
 });
 </script>
+
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {supabase, getLoggedInUserEmail, getLoggedInUserName, getSessionUser} from './auth.js';
+
+import {
+supabase,
+updateAccountUI,
+recordRecentlyViewed,
+getSessionUser
+} from './auth.js';
+
+/* -------------------------------------------------------
+   GENERAL HELPERS
+------------------------------------------------------- */
+
 const $=id=>document.getElementById(id);
-async function checkAccountButton(){
-const accountBtn=$('accountTriggerBtn');
-if(!accountBtn)return;
-let email=null;
-let name=null;
-try{
-email=await getLoggedInUserEmail().catch(()=>null);
-name=await getLoggedInUserName().catch(()=>null);
-if(!email||!name){
-const session=await getSessionUser().catch(()=>null);
-if(session){
-const user=session.user||session.data?.user||session;
-email=email||user.email||null;
-name=name||
-user.user_metadata?.full_name||
-user.user_metadata?.name||
-session.user_metadata?.full_name||
-null;
+
+function setStatus(message){
+$('status').textContent=message;
 }
+
+function setLoading(value){
+$('loading').style.display=value?'grid':'none';
+}
+
+function showError(error){
+console.error(error);
+setLoading(false);
+$('error').textContent=`Could not load model: ${error?.message||error}.`;
+setStatus('Awaiting model file.');
+}
+
+function escapeHtml(value){
+return String(value).replace(/[&<>"']/g,char=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[char]));
+}
+
+/* -------------------------------------------------------
+   ACCOUNT BUTTON
+------------------------------------------------------- */
+
+async function refreshAccountButton(){
+try{
+await updateAccountUI();
+const button=$('accountTriggerBtn');
+
+if(button&&button.classList.contains('active-account')){
+button.style.setProperty('background','rgba(255,255,255,.045)','important');
+button.style.setProperty('border','1.5px solid var(--red)','important');
+button.style.setProperty('color','var(--red)','important');
+button.style.setProperty('box-shadow','none','important');
 }
 }catch(error){
-console.warn('Could not retrieve account information:',error);
+console.warn('Could not update account button:',error);
 }
+}
+
+refreshAccountButton();
+
+/* -------------------------------------------------------
+   SUPABASE RECENTLY VIEWED
+------------------------------------------------------- */
+
+let currentAuthUser=null;
+let currentLoadedCatalogModel=null;
+let lastRecordedUserId=null;
+let lastRecordedModelId=null;
+
+async function recordCurrentModelForUser(force=false){
+if(!currentAuthUser?.id||!currentLoadedCatalogModel)return;
+
+const userId=currentAuthUser.id;
+const modelId=currentLoadedCatalogModel.file;
+
+if(!force&&
+lastRecordedUserId===userId&&
+lastRecordedModelId===modelId){
+return;
+}
+
 try{
-email=email||
-localStorage.getItem('mm_user_email')||
-localStorage.getItem('user_email');
-name=name||
-localStorage.getItem('mm_user_name')||
-localStorage.getItem('user_name');
+const result=await recordRecentlyViewed(modelId);
+
+if(result?.success){
+lastRecordedUserId=userId;
+lastRecordedModelId=modelId;
+console.info('Recently viewed model saved:',modelId);
+}else if(result?.error){
+console.warn('Recently viewed model could not be saved:',result.error);
+}
 }catch(error){
-console.warn('Could not retrieve local account information:',error);
+console.error('Recently viewed tracking failed:',error);
 }
-if(!email&&!name)return;
-const displayName=name||email?.split('@')[0]||'Account';
-const nameParts=displayName.trim().split(/\s+/).filter(Boolean);
-let initials=nameParts.length>=2
-? nameParts[0][0]+nameParts[nameParts.length-1][0]
-: displayName.slice(0,2);
-initials=initials.toUpperCase();
-accountBtn.classList.add('active-account');
-accountBtn.textContent=initials;
-accountBtn.setAttribute(
-'aria-label',
-`Account settings. Signed in as ${email||displayName}`
-);
-accountBtn.title=`Signed in as ${email||displayName}`;
 }
-checkAccountButton();
-const canvas=$('canvas'),viewport=$('viewport');
+
+function setCurrentLoadedModel(model){
+currentLoadedCatalogModel=model||null;
+lastRecordedUserId=null;
+lastRecordedModelId=null;
+
+if(currentLoadedCatalogModel){
+recordCurrentModelForUser(true);
+}
+}
+
+/* -------------------------------------------------------
+   THREE.JS SCENE
+------------------------------------------------------- */
+
+const canvas=$('canvas');
+const viewport=$('viewport');
+
 const renderer=new THREE.WebGLRenderer({
 canvas,
 antialias:true,
 alpha:false,
 powerPreference:'high-performance'
 });
+
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=.9;
 renderer.localClippingEnabled=true;
+
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x060709);
+
 const camera=new THREE.PerspectiveCamera(
 42,
 viewport.clientWidth/viewport.clientHeight,
 .001,
 100
 );
+
 camera.position.set(1.7,1.05,2.4);
+
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
 controls.dampingFactor=.075;
@@ -938,46 +1190,74 @@ controls.screenSpacePanning=true;
 controls.minDistance=.12;
 controls.maxDistance=20;
 controls.target.set(0,.35,0);
+
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 scene.environmentIntensity=.7;
+
 scene.add(new THREE.HemisphereLight(0xc9d8f2,0x303744,.5));
+
 const key=new THREE.DirectionalLight(0xffffff,1.3);
 key.position.set(3,5,4);
 scene.add(key);
+
 const fill=new THREE.DirectionalLight(0x9bb8ff,.5);
 fill.position.set(-4,2,-3);
 scene.add(fill);
+
 const rim=new THREE.DirectionalLight(0xffffff,.6);
 rim.position.set(0,3,-5);
 scene.add(rim);
+
 const grid=new THREE.GridHelper(3.2,32,0x303b4b,0x1b2430);
 grid.position.y=-.003;
 scene.add(grid);
+
 const axes=new THREE.AxesHelper(.35);
 axes.position.set(-.9,0,-.55);
 scene.add(axes);
+
 const transform=new TransformControls(camera,renderer.domElement);
 scene.add(transform.getHelper());
 transform.setMode('translate');
 transform.setSpace('local');
 transform.setSize(.75);
+
 const clipPlanes=[
 new THREE.Plane(new THREE.Vector3(-1,0,0),10),
 new THREE.Plane(new THREE.Vector3(0,-1,0),10),
 new THREE.Plane(new THREE.Vector3(0,0,-1),10)
 ];
-let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map();
-let selectedId=-1,partLocked=true,display='exterior',isolated=false;
-let assemblyFilter='',bodyOpacity=.22,clearGlass=true;
+
+let gltfRoot=null;
+let metadata=null;
+let parts=[];
+let partObjects=new Map();
+let initial=new Map();
+
+let selectedId=-1;
+let partLocked=true;
+let display='exterior';
+let isolated=false;
+let assemblyFilter='';
+let bodyOpacity=.22;
+let clearGlass=true;
+
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
+
 const initialWorld=new Map();
 const initialCenters=new Map();
+
 let measureMode=false;
 let measurePoints=[];
 let measureMarkers=[];
 let measureLine=null;
+
+/* -------------------------------------------------------
+   KEYBINDINGS
+------------------------------------------------------- */
+
 const DEFAULT_KEYBINDS={
 isolate:'h',
 fit:'f',
@@ -993,51 +1273,67 @@ view_side:'s',
 view_top:'t',
 view_iso:'i'
 };
+
 let userKeybinds={...DEFAULT_KEYBINDS};
-let currentAuthUser=null;
 let keybindLoadVersion=0;
+
 function normalizeKeybinds(saved){
 const normalized={...DEFAULT_KEYBINDS};
+
 if(!saved||typeof saved!=='object')return normalized;
+
 for(const action of Object.keys(DEFAULT_KEYBINDS)){
 const value=saved[action];
+
 if(typeof value==='string'&&value.trim().length===1){
 normalized[action]=value.trim().toLowerCase();
 }
 }
+
 return normalized;
 }
+
 function updateKeybindBadges(){
 document.querySelectorAll('.kbd-badge').forEach(badge=>{
 const action=badge.getAttribute('data-action');
+
 if(userKeybinds[action]){
 badge.textContent=userKeybinds[action].toUpperCase();
 }
 });
 }
+
 function setKeybindStatus(message,isError=false){
 const element=$('keybindStatus');
+
 if(!element)return;
+
 element.textContent=message;
 element.style.color=isError?'#ff7772':'var(--muted)';
 }
+
 async function loadKeybinds(user=currentAuthUser){
 const requestVersion=++keybindLoadVersion;
+
 if(!user?.id){
 userKeybinds={...DEFAULT_KEYBINDS};
 updateKeybindBadges();
 setKeybindStatus('Signed out · using default keybindings.');
 return userKeybinds;
 }
+
 setKeybindStatus('Loading keybindings from your account…');
+
 try{
 const {data,error}=await supabase
 .from('user_keybinds')
 .select('keybinds')
 .eq('user_id',user.id)
 .maybeSingle();
+
 if(requestVersion!==keybindLoadVersion)return userKeybinds;
 if(currentAuthUser?.id!==user.id)return userKeybinds;
+
 if(error){
 console.error('Could not load cloud keybindings:',error);
 userKeybinds={...DEFAULT_KEYBINDS};
@@ -1045,18 +1341,22 @@ updateKeybindBadges();
 setKeybindStatus('Could not load cloud keybindings. Check your connection and database permissions.',true);
 return userKeybinds;
 }
+
 if(data?.keybinds){
 userKeybinds=normalizeKeybinds(data.keybinds);
 updateKeybindBadges();
 setKeybindStatus('Keybindings loaded from your Supabase account.');
 return userKeybinds;
 }
+
 userKeybinds={...DEFAULT_KEYBINDS};
 updateKeybindBadges();
 setKeybindStatus('No saved keybindings found · using defaults.');
 return userKeybinds;
+
 }catch(error){
 if(requestVersion!==keybindLoadVersion)return userKeybinds;
+
 console.error('Keybinding load failed:',error);
 userKeybinds={...DEFAULT_KEYBINDS};
 updateKeybindBadges();
@@ -1064,12 +1364,25 @@ setKeybindStatus('Unable to connect to cloud keybindings.',true);
 return userKeybinds;
 }
 }
+
+/* -------------------------------------------------------
+   AUTH INITIALISATION AND AUTH STATE CHANGES
+------------------------------------------------------- */
+
 async function initializeCloudKeybinds(){
 try{
 const {data,error}=await supabase.auth.getUser();
+
 if(error)throw error;
+
 currentAuthUser=data?.user||null;
+
 await loadKeybinds(currentAuthUser);
+
+if(currentAuthUser){
+await recordCurrentModelForUser();
+}
+
 }catch(error){
 console.error('Could not identify signed-in user:',error);
 currentAuthUser=null;
@@ -1077,23 +1390,45 @@ userKeybinds={...DEFAULT_KEYBINDS};
 updateKeybindBadges();
 setKeybindStatus('Signed out · using default keybindings.');
 }
-supabase.auth.onAuthStateChange((_event,session)=>{
+
+supabase.auth.onAuthStateChange((event,session)=>{
+const previousUserId=currentAuthUser?.id||null;
 currentAuthUser=session?.user||null;
-queueMicrotask(()=>{
-loadKeybinds(currentAuthUser);
+
+queueMicrotask(async()=>{
+await loadKeybinds(currentAuthUser);
+await refreshAccountButton();
+
+if(currentAuthUser?.id&&currentAuthUser.id!==previousUserId){
+await recordCurrentModelForUser(true);
+}
+
+if(!currentAuthUser){
+lastRecordedUserId=null;
+lastRecordedModelId=null;
+}
 });
 });
 }
+
 initializeCloudKeybinds();
-transform.addEventListener('dragging-changed',e=>{
-controls.enabled=!e.value;
-if(!e.value&&transform.object){
+
+/* -------------------------------------------------------
+   TRANSFORM CONTROLS
+------------------------------------------------------- */
+
+transform.addEventListener('dragging-changed',event=>{
+controls.enabled=!event.value;
+
+if(!event.value&&transform.object){
 const activeObj=transform.object;
 const partName=activeObj.userData.mmPartName;
 const initialTransform=initial.get(partName);
 const initialWPos=initialWorld.get(partName);
+
 if(initialTransform&&initialWPos){
 const currentWPos=activeObj.getWorldPosition(new THREE.Vector3());
+
 if(currentWPos.distanceTo(initialWPos)<.015){
 activeObj.position.copy(initialTransform.position);
 activeObj.quaternion.copy(initialTransform.quaternion);
@@ -1103,549 +1438,911 @@ updateInspector();
 }
 }
 });
+
 transform.addEventListener('objectChange',()=>updateInspector());
-const isOuterName=n=>/^(Bodywork \/ (?!engine cover inner|inner lining|miscellaneous)|Nose cone \/|Intakes \/)/.test(n);
+
+/* -------------------------------------------------------
+   MODEL AND PART HELPERS
+------------------------------------------------------- */
+
+const isOuterName=name=>
+/^(Bodywork \/ (?!engine cover inner|inner lining|miscellaneous)|Nose cone \/|Intakes \/)/.test(name);
+
 const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|Cooling|Chassis)$/;
-const sanitizeName=n=>String(n).replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');
-function setStatus(s){$('status').textContent=s;}
-function setLoading(v){$('loading').style.display=v?'grid':'none';}
-function showError(e){
-console.error(e);
-setLoading(false);
-$('error').textContent=`Could not load model: ${e?.message||e}.`;
-setStatus('Awaiting model file.');
+
+const sanitizeName=name=>
+String(name).replace(/\s/g,'').replace(/[\[\]\.:\/]/g,'');
+
+function nameFor(object){
+let current=object;
+
+while(current&&current!==gltfRoot){
+if(current.userData&&current.userData.mmPartName){
+return current.userData.mmPartName;
 }
-function nameFor(o){
-let n=o;
-while(n&&n!==gltfRoot){
-if(n.userData&&n.userData.mmPartName)return n.userData.mmPartName;
-if(n.name&&partObjects.has(n.name))return n.name;
-n=n.parent;
+
+if(current.name&&partObjects.has(current.name)){
+return current.name;
 }
+
+current=current.parent;
+}
+
 return null;
 }
-function selectedPart(){return parts[selectedId]||null;}
+
+function selectedPart(){
+return parts[selectedId]||null;
+}
+
+/* -------------------------------------------------------
+   CLIPPING
+------------------------------------------------------- */
+
 function isClipAxisActive(axis){
 const slider=$('clip'+axis);
+
 if(!slider)return false;
+
 const value=Number(slider.value);
 const max=Number(slider.max);
 const step=Math.abs(Number(slider.step)||0);
+
 return value<max-Math.max(step*.5,1e-8);
 }
+
 function getActiveClipPlanes(){
 const active=[];
+
 ['X','Y','Z'].forEach((axis,index)=>{
 if(isClipAxisActive(axis)){
 active.push(clipPlanes[index]);
 }
 });
+
 return active;
 }
+
 function refreshMaterialClipping(){
 const activePlanes=getActiveClipPlanes();
+
 if(!gltfRoot)return;
+
 gltfRoot.traverse(object=>{
 if(!object.isMesh)return;
+
 const materials=Array.isArray(object.material)
 ?object.material
 :[object.material];
+
 materials.forEach(material=>{
 if(!material)return;
+
 material.clippingPlanes=activePlanes;
 material.clipShadows=activePlanes.length>0;
 material.needsUpdate=true;
 });
 });
 }
+
 function updateClipAxis(axis,index){
 const slider=$('clip'+axis);
 const label=$('clip'+axis+'Val');
+
 const value=Number(slider.value);
 const max=Number(slider.max);
-const min=Number(slider.min);
 const step=Math.abs(Number(slider.step)||0);
+
 clipPlanes[index].constant=value;
+
 const active=value<max-Math.max(step*.5,1e-8);
-label.textContent=active
-?value.toFixed(2)+'m'
-:'Off';
+
+label.textContent=active?value.toFixed(2)+'m':'Off';
+
 refreshMaterialClipping();
 }
+
 function resetClipping(){
 ['X','Y','Z'].forEach((axis,index)=>{
 const slider=$('clip'+axis);
+
 slider.value=slider.max;
 clipPlanes[index].constant=Number(slider.max);
 $('clip'+axis+'Val').textContent='Off';
 });
+
 refreshMaterialClipping();
 }
+
+/* -------------------------------------------------------
+   INSPECTOR
+------------------------------------------------------- */
+
 function updateInspector(){
-const p=selectedPart();
-$('partName').textContent=p?.name||'No component selected';
-$('dimX').textContent=Number.isFinite(p?.dimensions?.[0])?p.dimensions[0].toFixed(2):'—';
-$('dimY').textContent=Number.isFinite(p?.dimensions?.[1])?p.dimensions[1].toFixed(2):'—';
-$('dimZ').textContent=Number.isFinite(p?.dimensions?.[2])?p.dimensions[2].toFixed(2):'—';
-$('bounds').textContent=p
-?`X ${p.min?.[0]?.toFixed(2)} → ${p.max?.[0]?.toFixed(2)} · Y ${p.min?.[1]?.toFixed(2)} → ${p.max?.[1]?.toFixed(2)} · Z ${p.min?.[2]?.toFixed(2)} → ${p.max?.[2]?.toFixed(2)} mm · ${(p.triangles||0).toLocaleString()} triangles.`
+const part=selectedPart();
+
+$('partName').textContent=part?.name||'No component selected';
+
+$('dimX').textContent=Number.isFinite(part?.dimensions?.[0])
+?part.dimensions[0].toFixed(2)
+:'—';
+
+$('dimY').textContent=Number.isFinite(part?.dimensions?.[1])
+?part.dimensions[1].toFixed(2)
+:'—';
+
+$('dimZ').textContent=Number.isFinite(part?.dimensions?.[2])
+?part.dimensions[2].toFixed(2)
+:'—';
+
+$('bounds').textContent=part
+?`X ${part.min?.[0]?.toFixed(2)} → ${part.max?.[0]?.toFixed(2)} · Y ${part.min?.[1]?.toFixed(2)} → ${part.max?.[1]?.toFixed(2)} · Z ${part.min?.[2]?.toFixed(2)} → ${part.max?.[2]?.toFixed(2)} mm · ${(part.triangles||0).toLocaleString()} triangles.`
 :'X = nose-tail; Y = lateral; Z = vertical.';
-const obj=p?partObjects.get(p.name):null;
-if(p&&obj){
-const w=obj.getWorldPosition(new THREE.Vector3());
-const w0=initialWorld.get(p.name)||w;
-const d=w.clone().sub(w0).multiplyScalar(1000);
-$('displacement').textContent=`Moved: X ${d.x.toFixed(1)}, Y ${d.y.toFixed(1)}, Z ${d.z.toFixed(1)} mm`;
+
+const object=part?partObjects.get(part.name):null;
+
+if(part&&object){
+const worldPosition=object.getWorldPosition(new THREE.Vector3());
+const originalWorldPosition=initialWorld.get(part.name)||worldPosition;
+
+const displacement=worldPosition.clone()
+.sub(originalWorldPosition)
+.multiplyScalar(1000);
+
+$('displacement').textContent=
+`Moved: X ${displacement.x.toFixed(1)}, Y ${displacement.y.toFixed(1)}, Z ${displacement.z.toFixed(1)} mm`;
 }else{
 $('displacement').textContent='No component selected.';
 }
 }
+
+/* -------------------------------------------------------
+   SELECTION HIGHLIGHTING
+------------------------------------------------------- */
+
 function updateSelectionHighlight(){
-for(const p of parts){
-const o=partObjects.get(p.name);
-if(!o)continue;
-const sel=p.id===selectedId;
-o.traverse(n=>{
-if(!n.isMesh)return;
-(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{
-if(!m||!m.emissive)return;
-if(m.userData.mmEH===undefined){
-m.userData.mmEH=m.emissive.getHex();
-m.userData.mmEI=m.emissiveIntensity;
+for(const part of parts){
+const object=partObjects.get(part.name);
+
+if(!object)continue;
+
+const selected=part.id===selectedId;
+
+object.traverse(node=>{
+if(!node.isMesh)return;
+
+(Array.isArray(node.material)?node.material:[node.material]).forEach(material=>{
+if(!material||!material.emissive)return;
+
+if(material.userData.mmEH===undefined){
+material.userData.mmEH=material.emissive.getHex();
+material.userData.mmEI=material.emissiveIntensity;
 }
-if(sel){
-m.emissive.setHex(0xe10600);
-m.emissiveIntensity=.6;
+
+if(selected){
+material.emissive.setHex(0xe10600);
+material.emissiveIntensity=.6;
 }else{
-m.emissive.setHex(m.userData.mmEH);
-m.emissiveIntensity=m.userData.mmEI;
+material.emissive.setHex(material.userData.mmEH);
+material.emissiveIntensity=material.userData.mmEI;
 }
 });
 });
 }
 }
+
 function selectPart(id){
 selectedId=(Number.isInteger(id)&&id>=0&&id<parts.length)?id:-1;
-const p=selectedPart();
-if(p){
-$('part').value=p.name;
+
+const part=selectedPart();
+
+if(part){
+$('part').value=part.name;
 $('assembly').value=assemblyFilter;
 }else{
 $('part').value='';
 }
-const obj=p?partObjects.get(p.name):null;
-if(obj&&!partLocked)transform.attach(obj);
-else transform.detach();
+
+const object=part?partObjects.get(part.name):null;
+
+if(object&&!partLocked){
+transform.attach(object);
+}else{
+transform.detach();
+}
+
 updateInspector();
 updateSelectionHighlight();
 }
-function visiblePart(p){
-const isFrame=p.assembly==='Construction framework';
+
+/* -------------------------------------------------------
+   DISPLAY AND VISIBILITY
+------------------------------------------------------- */
+
+function visiblePart(part){
+const isFrame=part.assembly==='Construction framework';
+
 if(display==='framework')return isFrame;
 if(display==='exterior')return !isFrame;
-if(display==='xray')return isFrame||!(CLUTTER.test(p.assembly)&&!/windscreen/i.test(p.name));
+
+if(display==='xray'){
+return isFrame||!(CLUTTER.test(part.assembly)&&!/windscreen/i.test(part.name));
+}
+
 return true;
 }
+
 function applyVisibility(){
-for(const p of parts){
-const o=partObjects.get(p.name);
-if(!o)continue;
-o.visible=visiblePart(p)&&(!isolated||p.id===selectedId)&&(!assemblyFilter||p.assembly===assemblyFilter);
-const ghost=display==='xray'&&isOuterName(p.name);
-const glass=clearGlass&&/windscreen/i.test(p.name);
+for(const part of parts){
+const object=partObjects.get(part.name);
+
+if(!object)continue;
+
+object.visible=
+visiblePart(part)&&
+(!isolated||part.id===selectedId)&&
+(!assemblyFilter||part.assembly===assemblyFilter);
+
+const ghost=display==='xray'&&isOuterName(part.name);
+const glass=clearGlass&&/windscreen/i.test(part.name);
+
 const key=ghost?'g'+bodyOpacity:glass?'c':'n';
-o.traverse(n=>{
-if(!n.isMesh)return;
-if(!n.userData.mmBaseMaterials){
-n.userData.mmBaseMaterials=(Array.isArray(n.material)?n.material:[n.material]).map(m=>{
-const clone=m.clone();
+
+object.traverse(node=>{
+if(!node.isMesh)return;
+
+if(!node.userData.mmBaseMaterials){
+node.userData.mmBaseMaterials=
+(Array.isArray(node.material)?node.material:[node.material]).map(material=>{
+const clone=material.clone();
 clone.clippingPlanes=[];
 clone.clipShadows=false;
 return clone;
 });
 }
-if(n.userData.mmKey===key){
-const current=Array.isArray(n.material)?n.material:[n.material];
-current.forEach(m=>{
-if(m){
-m.clippingPlanes=getActiveClipPlanes();
-m.clipShadows=getActiveClipPlanes().length>0;
+
+if(node.userData.mmKey===key){
+const current=Array.isArray(node.material)?node.material:[node.material];
+
+current.forEach(material=>{
+if(material){
+material.clippingPlanes=getActiveClipPlanes();
+material.clipShadows=getActiveClipPlanes().length>0;
 }
 });
+
 return;
 }
-n.userData.mmKey=key;
-const old=Array.isArray(n.material)?n.material:[n.material];
+
+node.userData.mmKey=key;
+
+const old=Array.isArray(node.material)?node.material:[node.material];
 const activePlanes=getActiveClipPlanes();
-const mats=n.userData.mmBaseMaterials.map(base=>{
-const m=base.clone();
-m.clippingPlanes=activePlanes;
-m.clipShadows=activePlanes.length>0;
+
+const materials=node.userData.mmBaseMaterials.map(base=>{
+const material=base.clone();
+
+material.clippingPlanes=activePlanes;
+material.clipShadows=activePlanes.length>0;
+
 if(ghost){
-m.transparent=true;
-m.opacity=bodyOpacity;
-m.depthWrite=false;
+material.transparent=true;
+material.opacity=bodyOpacity;
+material.depthWrite=false;
 }else if(glass){
-m.transparent=true;
-m.opacity=.16;
-m.depthWrite=false;
+material.transparent=true;
+material.opacity=.16;
+material.depthWrite=false;
 }
-m.needsUpdate=true;
-return m;
+
+material.needsUpdate=true;
+return material;
 });
-n.material=Array.isArray(n.material)?mats:mats[0];
-old.forEach(m=>{
-if(!n.userData.mmBaseMaterials.includes(m))m.dispose();
+
+node.material=Array.isArray(node.material)?materials:materials[0];
+
+old.forEach(material=>{
+if(!node.userData.mmBaseMaterials.includes(material)){
+material.dispose();
+}
 });
 });
 }
-document.querySelectorAll('[data-display]').forEach(b=>{
-const active=b.dataset.display===display;
-b.classList.toggle('primary',active);
-b.setAttribute('aria-pressed',String(active));
+
+document.querySelectorAll('[data-display]').forEach(button=>{
+const active=button.dataset.display===display;
+
+button.classList.toggle('primary',active);
+button.setAttribute('aria-pressed',String(active));
 });
+
 updateSelectionHighlight();
 }
-function escapeHtml(s){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-}
+
+/* -------------------------------------------------------
+   ASSEMBLY AND PART LISTS
+------------------------------------------------------- */
+
 function updateLists(){
-const assemblies=[...new Set(parts.map(p=>p.assembly).filter(Boolean))].sort();
-$('assembly').innerHTML='<option value="">All assemblies</option>'+assemblies.map(a=>`<option>${escapeHtml(a)}</option>`).join('');
+const assemblies=[...new Set(parts.map(part=>part.assembly).filter(Boolean))].sort();
+
+$('assembly').innerHTML=
+'<option value="">All assemblies</option>'+
+assemblies.map(assembly=>`<option>${escapeHtml(assembly)}</option>`).join('');
+
 $('assembly').value=assemblyFilter;
-$('part').innerHTML='<option value="">Select a part</option>'+parts
-.filter(p=>!assemblyFilter||p.assembly===assemblyFilter)
-.map(p=>`<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`)
+
+$('part').innerHTML=
+'<option value="">Select a part</option>'+
+parts
+.filter(part=>!assemblyFilter||part.assembly===assemblyFilter)
+.map(part=>`<option value="${escapeHtml(part.name)}">${escapeHtml(part.name)}</option>`)
 .join('');
-if(selectedPart())$('part').value=selectedPart().name;
+
+if(selectedPart()){
+$('part').value=selectedPart().name;
 }
+}
+
+/* -------------------------------------------------------
+   CAMERA AND SCALE
+------------------------------------------------------- */
+
 function fitView(){
 if(!gltfRoot)return;
+
 const box=new THREE.Box3();
-for(const p of parts){
-const o=partObjects.get(p.name);
-if(o&&o.visible)box.expandByObject(o);
+
+for(const part of parts){
+const object=partObjects.get(part.name);
+
+if(object&&object.visible){
+box.expandByObject(object);
 }
-if(box.isEmpty())box.setFromObject(gltfRoot);
+}
+
+if(box.isEmpty()){
+box.setFromObject(gltfRoot);
+}
+
 const size=box.getSize(new THREE.Vector3());
 const center=box.getCenter(new THREE.Vector3());
 const maxDim=Math.max(size.x,size.y,size.z);
+
 controls.target.copy(center);
-camera.position.copy(center).add(new THREE.Vector3(maxDim*1.65,maxDim*1.05,maxDim*2.15));
+
+camera.position.copy(center).add(
+new THREE.Vector3(maxDim*1.65,maxDim*1.05,maxDim*2.15)
+);
+
 camera.near=Math.max(maxDim/1000,.001);
 camera.far=maxDim*100;
 camera.updateProjectionMatrix();
+
 controls.update();
 }
+
 function makeScaleRows(){
 if(!gltfRoot)return;
+
 const box=new THREE.Box3().setFromObject(gltfRoot);
-const s=box.getSize(new THREE.Vector3());
-const mm=[s.z*1000,s.x*1000,s.y*1000];
+const size=box.getSize(new THREE.Vector3());
+
+const mm=[size.z*1000,size.x*1000,size.y*1000];
+
 $('scaleRows').innerHTML=[
 ['Length X',metadata?.target_dimensions_mm?.[0]??'—',mm[0]],
 ['Width Y',metadata?.target_dimensions_mm?.[1]??'—',mm[1]],
 ['Height Z',metadata?.target_dimensions_mm?.[2]??'—',mm[2]]
-].map(r=>`<tr><td>${r[0]}</td><td>${typeof r[1]==='number'?r[1].toFixed(1):r[1]}</td><td>${r[2].toFixed(1)}</td></tr>`).join('');
+].map(row=>
+`<tr><td>${row[0]}</td><td>${typeof row[1]==='number'?row[1].toFixed(1):row[1]}</td><td>${row[2].toFixed(1)}</td></tr>`
+).join('');
 }
+
+/* -------------------------------------------------------
+   INITIAL PART POSITIONS
+------------------------------------------------------- */
+
 function cacheInitialCenters(){
 initialCenters.clear();
+
 if(!gltfRoot)return;
+
 gltfRoot.updateMatrixWorld(true);
-for(const [name,obj] of partObjects){
-const box=new THREE.Box3().setFromObject(obj);
+
+for(const [name,object] of partObjects){
+const box=new THREE.Box3().setFromObject(object);
 initialCenters.set(name,box.getCenter(new THREE.Vector3()));
 }
+
 }
+
 function setupParts(){
 partObjects.clear();
 initial.clear();
 initialWorld.clear();
+
 gltfRoot.updateMatrixWorld(true);
-const byName=new Map(parts.map((p,i)=>[p.name,i]));
-const bySan=new Map(parts.map((p,i)=>[sanitizeName(p.name),i]));
-const resolve=o=>{
-const id=o.userData&&o.userData.partId;
+
+const byName=new Map(parts.map((part,index)=>[part.name,index]));
+const bySan=new Map(parts.map((part,index)=>[sanitizeName(part.name),index]));
+
+const resolve=object=>{
+const id=object.userData&&object.userData.partId;
+
 if(Number.isInteger(id)&&parts[id])return id;
-if(byName.has(o.name))return byName.get(o.name);
-if(bySan.has(o.name))return bySan.get(o.name);
-const m=/^(.*)_\d+$/.exec(o.name||'');
-if(m&&bySan.has(m[1]))return bySan.get(m[1]);
+if(byName.has(object.name))return byName.get(object.name);
+if(bySan.has(object.name))return bySan.get(object.name);
+
+const match=/^(.*)_\d+$/.exec(object.name||'');
+
+if(match&&bySan.has(match[1]))return bySan.get(match[1]);
+
 return -1;
 };
-const register=(id,o)=>{
-const p=parts[id];
-o.traverse(n=>{
-if(n.isMesh)n.userData.mmPartName=p.name;
+
+const register=(id,object)=>{
+const part=parts[id];
+
+object.traverse(node=>{
+if(node.isMesh){
+node.userData.mmPartName=part.name;
+}
 });
-if(partObjects.has(p.name))return;
-partObjects.set(p.name,o);
-initial.set(p.name,{
-position:o.position.clone(),
-quaternion:o.quaternion.clone(),
-scale:o.scale.clone()
+
+if(partObjects.has(part.name))return;
+
+partObjects.set(part.name,object);
+
+initial.set(part.name,{
+position:object.position.clone(),
+quaternion:object.quaternion.clone(),
+scale:object.scale.clone()
 });
-initialWorld.set(p.name,o.getWorldPosition(new THREE.Vector3()));
+
+initialWorld.set(part.name,object.getWorldPosition(new THREE.Vector3()));
 };
-const visit=o=>{
-const id=o===gltfRoot?-1:resolve(o);
+
+const visit=object=>{
+const id=object===gltfRoot?-1:resolve(object);
+
 if(id>=0){
-register(id,o);
+register(id,object);
 return;
 }
-for(const c of o.children)visit(c);
+
+for(const child of object.children){
+visit(child);
+}
 };
+
 visit(gltfRoot);
 cacheInitialCenters();
+
 const box=new THREE.Box3().setFromObject(gltfRoot);
-const min=box.min,max=box.max;
-['X','Y','Z'].forEach((axis,i)=>{
+const min=box.min;
+const max=box.max;
+
+['X','Y','Z'].forEach((axis,index)=>{
 const slider=$('clip'+axis);
-const minVal=min.getComponent(i);
-const maxVal=max.getComponent(i);
-slider.min=minVal;
-slider.max=maxVal;
-slider.step=Math.max((maxVal-minVal)/200,0.000001);
-slider.value=maxVal;
-clipPlanes[i].constant=maxVal;
+const minValue=min.getComponent(index);
+const maxValue=max.getComponent(index);
+
+slider.min=minValue;
+slider.max=maxValue;
+slider.step=Math.max((maxValue-minValue)/200,0.000001);
+slider.value=maxValue;
+
+clipPlanes[index].constant=maxValue;
 $('clip'+axis+'Val').textContent='Off';
 });
+
 updateLists();
 applyVisibility();
 refreshMaterialClipping();
 makeScaleRows();
-$('triPill').textContent=parts.reduce((s,p)=>s+(p.triangles||0),0).toLocaleString()+' triangles';
+
+$('triPill').textContent=
+parts.reduce((sum,part)=>sum+(part.triangles||0),0).toLocaleString()+' triangles';
 }
-function deepVisible(o){
-for(let n=o;n;n=n.parent){
-if(!n.visible)return false;
+
+/* -------------------------------------------------------
+   MEASUREMENT TOOL
+------------------------------------------------------- */
+
+function deepVisible(object){
+for(let node=object;node;node=node.parent){
+if(!node.visible)return false;
 }
+
 return true;
 }
-function isGhost(p){
-return (display==='xray'&&isOuterName(p.name))||(clearGlass&&/windscreen/i.test(p.name));
-}
+
 function clearMeasurements(){
 measurePoints=[];
-measureMarkers.forEach(m=>scene.remove(m));
+
+measureMarkers.forEach(marker=>scene.remove(marker));
 measureMarkers=[];
+
 if(measureLine){
 scene.remove(measureLine);
+measureLine.geometry.dispose();
+measureLine.material.dispose();
 measureLine=null;
 }
+
 $('measureResult').textContent='Click two surface points.';
 }
-function handleCanvasClick(e){
+
+function handleCanvasClick(event){
 if(!gltfRoot)return;
+
 const rect=canvas.getBoundingClientRect();
-pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
-pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+
+pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+
 camera.updateMatrixWorld(true);
 gltfRoot.updateMatrixWorld(true);
+
 raycaster.setFromCamera(pointer,camera);
+
 if(measureMode){
 const meshes=[];
-gltfRoot.traverse(o=>{
-if(o.isMesh&&deepVisible(o))meshes.push(o);
+
+gltfRoot.traverse(object=>{
+if(object.isMesh&&deepVisible(object)){
+meshes.push(object);
+}
 });
+
 const hits=raycaster.intersectObjects(meshes,false);
+
 if(hits.length>0){
-const pt=hits[0].point;
-measurePoints.push(pt);
+const point=hits[0].point;
+
+measurePoints.push(point);
+
 const marker=new THREE.Mesh(
 new THREE.SphereGeometry(.005,16,16),
 new THREE.MeshBasicMaterial({color:0x00f0ff})
 );
-marker.position.copy(pt);
+
+marker.position.copy(point);
 scene.add(marker);
 measureMarkers.push(marker);
+
 if(measurePoints.length===1){
 $('measureResult').textContent='Point 1 set. Click second point.';
 }else if(measurePoints.length===2){
-const distMm=measurePoints[0].distanceTo(measurePoints[1])*1000;
-$('measureResult').textContent=`Distance: ${distMm.toFixed(1)} mm`;
+const distanceMm=measurePoints[0].distanceTo(measurePoints[1])*1000;
+
+$('measureResult').textContent=`Distance: ${distanceMm.toFixed(1)} mm`;
+
 measureLine=new THREE.Line(
 new THREE.BufferGeometry().setFromPoints(measurePoints),
 new THREE.LineBasicMaterial({color:0xffffff,linewidth:3})
 );
+
 scene.add(measureLine);
 }else{
 clearMeasurements();
-measurePoints.push(pt);
+measurePoints.push(point);
+
 const marker2=new THREE.Mesh(
 new THREE.SphereGeometry(.005,16,16),
 new THREE.MeshBasicMaterial({color:0x00f0ff})
 );
-marker2.position.copy(pt);
+
+marker2.position.copy(point);
 scene.add(marker2);
 measureMarkers.push(marker2);
+
 $('measureResult').textContent='Point 1 set. Click second point.';
 }
 }
+
 return;
 }
+
 const meshes=[];
-gltfRoot.traverse(o=>{
-if(o.isMesh&&deepVisible(o))meshes.push(o);
+
+gltfRoot.traverse(object=>{
+if(object.isMesh&&deepVisible(object)){
+meshes.push(object);
+}
 });
+
 const hits=raycaster.intersectObjects(meshes,false);
 let fallback=-1;
+
 for(const hit of hits){
 const name=nameFor(hit.object);
+
 if(!name)continue;
-const id=parts.findIndex(p=>p.name===name);
+
+const id=parts.findIndex(part=>part.name===name);
+
 if(id<0)continue;
-if(isGhost(parts[id])){
+
+const isGhostPart=
+(display==='xray'&&isOuterName(parts[id].name))||
+(clearGlass&&/windscreen/i.test(parts[id].name));
+
+if(isGhostPart){
 if(fallback<0)fallback=id;
 continue;
 }
+
 selectPart(id);
 return;
 }
+
 selectPart(fallback);
 }
+
 canvas.addEventListener('click',handleCanvasClick);
+
+/* -------------------------------------------------------
+   MODEL LOADING
+------------------------------------------------------- */
+
+const urlParams=new URLSearchParams(window.location.search);
+const modelParam=urlParams.get('model');
+
+const defaultCatalogModel=modelCatalog.find(
+model=>model.file==='mclaren-mp4-4'
+);
+
+let requestedCatalogModel=modelParam
+?modelCatalog.find(model=>model.file===modelParam)
+:defaultCatalogModel;
+
+let initialModelUrl=requestedCatalogModel
+?`./${requestedCatalogModel.file}.glb`
+:'./mclaren-mp4-4.glb';
+
+if(requestedCatalogModel){
+$('modelTitle').textContent=requestedCatalogModel.name;
+}else if(modelParam){
+$('modelTitle').textContent='Unknown Model';
+$('error').textContent='This model is not currently in the ModelMotion catalogue.';
+setStatus('Model not found.');
+}
+
 async function loadModel(modelFileOrUrl){
 setLoading(true);
 $('error').textContent='';
 $('progress').value=0;
 $('loadingProgress').value=0;
+$('loadingText').textContent='Loading 3D Model…';
 setStatus('Loading 3D model…');
+
 try{
 const loader=new GLTFLoader();
 let result;
+
 if(modelFileOrUrl instanceof File){
-const url=URL.createObjectURL(modelFileOrUrl);
+const objectUrl=URL.createObjectURL(modelFileOrUrl);
+
 try{
-result=await loader.loadAsync(url);
+result=await loader.loadAsync(objectUrl);
 }finally{
-URL.revokeObjectURL(url);
+URL.revokeObjectURL(objectUrl);
 }
 }else{
-result=await loader.loadAsync(modelFileOrUrl,e=>{
-if(e.total){
-const v=e.loaded/e.total*100;
-$('progress').value=v;
-$('loadingProgress').value=v;
+result=await loader.loadAsync(modelFileOrUrl,event=>{
+if(event.total){
+const value=event.loaded/event.total*100;
+
+$('progress').value=value;
+$('loadingProgress').value=value;
 }
 });
 }
-if(gltfRoot)scene.remove(gltfRoot);
+
+if(gltfRoot){
+scene.remove(gltfRoot);
+}
+
 transform.detach();
+
 gltfRoot=result.scene;
 scene.add(gltfRoot);
-metadata=result.parser?.json?.extras?.dimensionInspector||result.userData?.dimensionInspector||null;
+
+metadata=
+result.parser?.json?.extras?.dimensionInspector||
+result.userData?.dimensionInspector||
+null;
+
 parts=metadata?.parts||[];
+
 if(!parts.length){
 parts=[];
-gltfRoot.traverse(o=>{
-if(o.isMesh){
-const box=new THREE.Box3().setFromObject(o);
+
+gltfRoot.traverse(object=>{
+if(object.isMesh){
+const box=new THREE.Box3().setFromObject(object);
 const size=box.getSize(new THREE.Vector3());
-const tri=o.geometry?.index
-?o.geometry.index.count/3
-:(o.geometry?.attributes?.position?.count||0)/3;
+
+const triangles=object.geometry?.index
+?object.geometry.index.count/3
+:(object.geometry?.attributes?.position?.count||0)/3;
+
 parts.push({
 id:parts.length,
-name:o.name||`Component ${parts.length+1}`,
+name:object.name||`Component ${parts.length+1}`,
 assembly:'Uncategorised',
 min:[box.min.z*1000,box.min.x*1000,box.min.y*1000],
 max:[box.max.z*1000,box.max.x*1000,box.max.y*1000],
 dimensions:[size.z*1000,size.x*1000,size.y*1000],
-triangles:Math.round(tri)
+triangles:Math.round(triangles)
 });
 }
 });
 }
+
 setupParts();
+
 selectedId=-1;
 isolated=false;
 display='exterior';
 assemblyFilter='';
+
 applyVisibility();
 updateLists();
 resetClipping();
 fitView();
+
 $('explodeSlider').value=0;
 $('explodeLabel').textContent='0%';
+
 $('loadingProgress').value=100;
 $('progress').value=100;
+
 setStatus(`${partObjects.size} of ${parts.length} components selectable.`);
 setLoading(false);
-}catch(e){
-showError(e);
+
+/* Record only successfully loaded catalogue models.
+   Custom GLB uploads are deliberately excluded. */
+
+if(!(modelFileOrUrl instanceof File)){
+const loadedUrl=String(modelFileOrUrl);
+
+const loadedCatalogModel=modelCatalog.find(model=>
+loadedUrl.endsWith(`/${model.file}.glb`)||
+loadedUrl===`./${model.file}.glb`
+);
+
+setCurrentLoadedModel(loadedCatalogModel||null);
+}else{
+setCurrentLoadedModel(null);
+}
+
+}catch(error){
+setCurrentLoadedModel(null);
+showError(error);
 }
 }
-const urlParams=new URLSearchParams(window.location.search);
-const modelParam=urlParams.get('model');
-let initialModelUrl='./mclaren-mp4-4.glb';
-if(modelParam){
-initialModelUrl=`./${modelParam}.glb`;
-$('modelTitle').textContent=modelParam.replace(/-/g,' ').toUpperCase();
-}
+
+/* -------------------------------------------------------
+   INITIAL MODEL
+------------------------------------------------------- */
+
+if(requestedCatalogModel){
 loadModel(initialModelUrl);
-$('reload').onclick=()=>loadModel(initialModelUrl);
-$('file').onchange=e=>{
-const f=e.target.files?.[0];
-if(f)loadModel(f);
-e.target.value='';
+}
+
+/* -------------------------------------------------------
+   MODEL CONTROLS
+------------------------------------------------------- */
+
+$('reload').onclick=()=>{
+if(requestedCatalogModel){
+loadModel(initialModelUrl);
+}else{
+loadModel('./mclaren-mp4-4.glb');
+}
 };
-$('assembly').onchange=e=>{
-assemblyFilter=e.target.value;
+
+$('file').onchange=event=>{
+const file=event.target.files?.[0];
+
+if(file){
+loadModel(file);
+}
+
+event.target.value='';
+};
+
+$('assembly').onchange=event=>{
+assemblyFilter=event.target.value;
+
 updateLists();
 applyVisibility();
 fitView();
 };
-$('part').onchange=e=>{
-const id=parts.findIndex(p=>p.name===e.target.value);
+
+$('part').onchange=event=>{
+const id=parts.findIndex(part=>part.name===event.target.value);
 selectPart(id);
 };
-document.querySelectorAll('[data-display]').forEach(b=>{
-b.onclick=()=>{
-display=b.dataset.display;
+
+document.querySelectorAll('[data-display]').forEach(button=>{
+button.onclick=()=>{
+display=button.dataset.display;
 applyVisibility();
 fitView();
 };
 });
-$('opacity').oninput=e=>{
-bodyOpacity=+e.target.value/100;
-$('opacityLabel').textContent=e.target.value+'%';
-if(display==='xray')applyVisibility();
+
+$('opacity').oninput=event=>{
+bodyOpacity=Number(event.target.value)/100;
+$('opacityLabel').textContent=event.target.value+'%';
+
+if(display==='xray'){
+applyVisibility();
+}
 };
-$('clearGlass').onchange=e=>{
-clearGlass=e.target.checked;
+
+$('clearGlass').onchange=event=>{
+clearGlass=event.target.checked;
 applyVisibility();
 };
-$('explodeSlider').oninput=e=>{
-const val=+e.target.value/100;
-$('explodeLabel').textContent=e.target.value+'%';
-if(initialCenters.size===0)cacheInitialCenters();
-const modelCenter=new THREE.Vector3(0,.35,0);
-for(const [name,obj] of partObjects){
-const initPos=initial.get(name);
-const initCenter=initialCenters.get(name);
-if(!initPos||!initCenter)continue;
-const dir=initCenter.clone().sub(modelCenter).normalize();
-if(dir.lengthSq()===0)dir.set(0,0,1);
-obj.position.copy(initPos.position).add(dir.multiplyScalar(val*.6));
+
+$('explodeSlider').oninput=event=>{
+const value=Number(event.target.value)/100;
+
+$('explodeLabel').textContent=event.target.value+'%';
+
+if(initialCenters.size===0){
+cacheInitialCenters();
 }
+
+const modelCenter=new THREE.Vector3(0,.35,0);
+
+for(const [name,object] of partObjects){
+const initialPosition=initial.get(name);
+const initialCenter=initialCenters.get(name);
+
+if(!initialPosition||!initialCenter)continue;
+
+const direction=initialCenter.clone().sub(modelCenter).normalize();
+
+if(direction.lengthSq()===0){
+direction.set(0,0,1);
+}
+
+object.position.copy(initialPosition.position)
+.add(direction.multiplyScalar(value*.6));
+}
+
 updateInspector();
 };
+
 $('clipX').oninput=()=>updateClipAxis('X',0);
 $('clipY').oninput=()=>updateClipAxis('Y',1);
 $('clipZ').oninput=()=>updateClipAxis('Z',2);
+
+/* -------------------------------------------------------
+   MEASUREMENT BUTTON
+------------------------------------------------------- */
+
 $('measureBtn').onclick=()=>{
 measureMode=!measureMode;
-$('measureBtn').textContent=measureMode?'Disable Measurement':'Point-to-Point';
+
+$('measureBtn').textContent=
+measureMode?'Disable Measurement':'Point-to-Point';
+
 $('measureBtn').classList.toggle('primary',measureMode);
+
 clearMeasurements();
 };
+
+/* -------------------------------------------------------
+   ISOLATION AND REASSEMBLY
+------------------------------------------------------- */
+
 $('isolate').onclick=()=>{
 if(selectedId>=0){
 isolated=true;
@@ -1653,6 +2350,7 @@ applyVisibility();
 fitView();
 }
 };
+
 $('showAll').onclick=()=>{
 isolated=false;
 assemblyFilter='';
@@ -1660,123 +2358,205 @@ updateLists();
 applyVisibility();
 fitView();
 };
+
 $('return').onclick=()=>{
 if(selectedId>=0){
-const p=parts[selectedId];
-const o=partObjects.get(p.name);
-const s=initial.get(p.name);
-if(o&&s){
-o.position.copy(s.position);
-o.quaternion.copy(s.quaternion);
-o.scale.copy(s.scale);
+const part=parts[selectedId];
+const object=partObjects.get(part.name);
+const saved=initial.get(part.name);
+
+if(object&&saved){
+object.position.copy(saved.position);
+object.quaternion.copy(saved.quaternion);
+object.scale.copy(saved.scale);
 updateInspector();
 }
 }
 };
+
 $('reassemble').onclick=()=>{
-for(const [n,o] of partObjects){
-const s=initial.get(n);
-if(s){
-o.position.copy(s.position);
-o.quaternion.copy(s.quaternion);
-o.scale.copy(s.scale);
+for(const [name,object] of partObjects){
+const saved=initial.get(name);
+
+if(saved){
+object.position.copy(saved.position);
+object.quaternion.copy(saved.quaternion);
+object.scale.copy(saved.scale);
 }
 }
+
 isolated=false;
 assemblyFilter='';
+
 updateLists();
 applyVisibility();
 fitView();
+
 $('explodeSlider').value=0;
 $('explodeLabel').textContent='0%';
+
 updateInspector();
 };
+
+/* -------------------------------------------------------
+   PART LOCK
+------------------------------------------------------- */
+
 function setPartLock(locked){
 partLocked=!!locked;
-const b=$('partLock');
-b.innerHTML='Part Lock: '+(partLocked?'ON':'OFF')+' <span class="kbd-badge" data-action="toggle_lock">'+userKeybinds.toggle_lock.toUpperCase()+'</span>';
-b.classList.toggle('primary',partLocked);
-b.setAttribute('aria-pressed',String(partLocked));
+
+const button=$('partLock');
+
+button.innerHTML=
+'Part Lock: '+(partLocked?'ON':'OFF')+
+' <span class="kbd-badge" data-action="toggle_lock">'+
+userKeybinds.toggle_lock.toUpperCase()+'</span>';
+
+button.classList.toggle('primary',partLocked);
+button.setAttribute('aria-pressed',String(partLocked));
+
 $('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
-const p=selectedPart();
-const obj=p?partObjects.get(p.name):null;
-if(partLocked)transform.detach();
-else if(obj)transform.attach(obj);
+
+const part=selectedPart();
+const object=part?partObjects.get(part.name):null;
+
+if(partLocked){
+transform.detach();
+}else if(object){
+transform.attach(object);
 }
-$('partLock').onclick=()=>setPartLock(!partLocked);
+}
+
+$('partLock').onclick=()=>{
+setPartLock(!partLocked);
+};
+
+/* -------------------------------------------------------
+   SAVED LAYOUTS
+------------------------------------------------------- */
+
 $('saveLayout').onclick=async()=>{
 const {data,error}=await supabase.auth.getUser();
 const email=data?.user?.email;
+
 if(error||!email){
 alert('Please sign in on the Account page to save layouts.');
 return;
 }
+
 const layoutData={};
-for(const [name,obj] of partObjects){
+
+for(const [name,object] of partObjects){
 layoutData[name]={
-pos:[obj.position.x,obj.position.y,obj.position.z],
-rot:[obj.quaternion.x,obj.quaternion.y,obj.quaternion.z,obj.quaternion.w]
+pos:[object.position.x,object.position.y,object.position.z],
+rot:[
+object.quaternion.x,
+object.quaternion.y,
+object.quaternion.z,
+object.quaternion.w
+]
 };
 }
-const timestamp=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+
+const timestamp=new Date().toLocaleTimeString([],{
+hour:'2-digit',
+minute:'2-digit'
+});
+
 localStorage.setItem(
 `mm_layout_${email}_${modelParam||'mp4-4'}_${timestamp}`,
 JSON.stringify(layoutData)
 );
+
 $('layoutStatus').textContent='Layout saved!';
 };
+
 $('loadLayout').onclick=async()=>{
 const {data,error}=await supabase.auth.getUser();
 const email=data?.user?.email;
+
 if(error||!email){
 alert('Please sign in on the Account page to load layouts.');
 return;
 }
+
 const list=$('modalLayoutList');
 list.innerHTML='';
+
 let count=0;
-for(let i=0;i<localStorage.length;i++){
-const key=localStorage.key(i);
+
+for(let index=0;index<localStorage.length;index++){
+const key=localStorage.key(index);
+
 if(key&&key.startsWith(`mm_layout_${email}_${modelParam||'mp4-4'}`)){
 count++;
+
 const layoutName=key.split('_').slice(3).join('_');
+
 const div=document.createElement('div');
 div.className='layout-choice';
-div.innerHTML=`<span>${escapeHtml(layoutName)}</span><button class="primary" style="padding:4px 8px;font-size:10px;">Load</button>`;
+
+div.innerHTML=
+`<span>${escapeHtml(layoutName)}</span><button class="primary" style="padding:4px 8px;font-size:10px;">Load</button>`;
+
 div.querySelector('button').onclick=()=>{
 const saved=localStorage.getItem(key);
+
 if(saved){
 try{
 const layoutData=JSON.parse(saved);
-for(const [name,data] of Object.entries(layoutData)){
-const obj=partObjects.get(name);
-if(obj){
-obj.position.fromArray(data.pos);
-obj.quaternion.fromArray(data.rot);
+
+for(const [name,layout] of Object.entries(layoutData)){
+const object=partObjects.get(name);
+
+if(object){
+object.position.fromArray(layout.pos);
+object.quaternion.fromArray(layout.rot);
 }
 }
+
 $('explodeSlider').value=0;
 $('explodeLabel').textContent='0%';
+
 updateInspector();
 $('layoutStatus').textContent='Layout loaded!';
 $('layoutModal').classList.remove('open');
-}catch(err){
-console.error('Could not load saved layout:',err);
+
+}catch(error){
+console.error('Could not load saved layout:',error);
 $('layoutStatus').textContent='Could not load this layout.';
 }
 }
 };
+
 list.appendChild(div);
 }
 }
+
 if(count===0){
 list.innerHTML='<p style="color:var(--muted);font-size:11px;">No saved layouts for this model.</p>';
 }
+
 $('layoutModal').classList.add('open');
 };
-$('modalClose').onclick=()=>$('layoutModal').classList.remove('open');
-window.addEventListener('keydown',e=>{
-const target=e.target;
+
+$('modalClose').onclick=()=>{
+$('layoutModal').classList.remove('open');
+};
+
+$('layoutModal').addEventListener('click',event=>{
+if(event.target===$('layoutModal')){
+$('layoutModal').classList.remove('open');
+}
+});
+
+/* -------------------------------------------------------
+   KEYBOARD SHORTCUTS
+------------------------------------------------------- */
+
+window.addEventListener('keydown',event=>{
+const target=event.target;
+
 if(
 target instanceof HTMLElement&&
 (
@@ -1784,15 +2564,24 @@ target.isContentEditable||
 ['INPUT','SELECT','TEXTAREA'].includes(target.tagName)
 )
 )return;
-if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
-const keyPressed=e.key.toLowerCase();
+
+if(event.ctrlKey||event.altKey||event.metaKey||event.repeat)return;
+
+const keyPressed=event.key.toLowerCase();
+
 if(keyPressed==='escape'){
 selectPart(-1);
 clearMeasurements();
-if(measureMode)$('measureBtn').click();
+
+if(measureMode){
+$('measureBtn').click();
+}
+
 return;
 }
+
 const matches=action=>userKeybinds[action]===keyPressed;
+
 if(matches('isolate')&&selectedId>=0){
 isolated=!isolated;
 applyVisibility();
@@ -1823,60 +2612,109 @@ $('camIso').click();
 $('clearGlass').click();
 }
 });
-function setCameraPosition(pos,target){
-camera.position.copy(pos);
+
+/* -------------------------------------------------------
+   CAMERA PRESETS
+------------------------------------------------------- */
+
+function setCameraPosition(position,target){
+camera.position.copy(position);
 controls.target.copy(target);
 controls.update();
 }
-$('camFront').onclick=()=>setCameraPosition(
+
+$('camFront').onclick=()=>{
+setCameraPosition(
 new THREE.Vector3(0,.4,2.5),
 new THREE.Vector3(0,.35,0)
 );
-$('camSide').onclick=()=>setCameraPosition(
+};
+
+$('camSide').onclick=()=>{
+setCameraPosition(
 new THREE.Vector3(2.5,.4,0),
 new THREE.Vector3(0,.35,0)
 );
-$('camTop').onclick=()=>setCameraPosition(
+};
+
+$('camTop').onclick=()=>{
+setCameraPosition(
 new THREE.Vector3(0,3,.01),
 new THREE.Vector3(0,.35,0)
 );
-$('camIso').onclick=()=>setCameraPosition(
+};
+
+$('camIso').onclick=()=>{
+setCameraPosition(
 new THREE.Vector3(1.7,1.05,2.4),
 new THREE.Vector3(0,.35,0)
 );
+};
+
+/* -------------------------------------------------------
+   CSV EXPORT
+------------------------------------------------------- */
+
 $('export').onclick=()=>{
 const rows=[
-['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],
-...parts.map(p=>[
-p.name,
-p.assembly,
-...(p.dimensions||['','','']),
-p.triangles||0
+[
+'Component',
+'Assembly',
+'Length X mm',
+'Width Y mm',
+'Height Z mm',
+'Triangles'
+],
+...parts.map(part=>[
+part.name,
+part.assembly,
+...(part.dimensions||['','','']),
+part.triangles||0
 ])
 ];
-const csv=rows.map(r=>
-r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')
+
+const csv=rows.map(row=>
+row.map(value=>
+'"'+String(value??'').replace(/"/g,'""')+'"'
+).join(',')
 ).join('\n');
-const a=document.createElement('a');
-const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-a.href=url;
-a.download='model-dimensions.csv';
-a.click();
+
+const anchor=document.createElement('a');
+
+const url=URL.createObjectURL(
+new Blob([csv],{type:'text/csv'})
+);
+
+anchor.href=url;
+anchor.download='model-dimensions.csv';
+anchor.click();
+
 URL.revokeObjectURL(url);
 };
+
+/* -------------------------------------------------------
+   RESIZE AND RENDER LOOP
+------------------------------------------------------- */
+
 const resizeObserver=new ResizeObserver(()=>{
-const w=viewport.clientWidth;
-const h=viewport.clientHeight;
-if(!w||!h)return;
-renderer.setSize(w,h,false);
-camera.aspect=w/h;
+const width=viewport.clientWidth;
+const height=viewport.clientHeight;
+
+if(!width||!height)return;
+
+renderer.setSize(width,height,false);
+
+camera.aspect=width/height;
 camera.updateProjectionMatrix();
 });
+
 resizeObserver.observe(viewport);
+
 renderer.setAnimationLoop(()=>{
 controls.update();
 renderer.render(scene,camera);
 });
+
 </script>
 </body>
 </html>
