@@ -1,895 +1,897 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ModelMotion · Engineering Viewer</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
-
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#060709;
-  --panel:rgba(13,15,20,.85);
-  --line:rgba(255,255,255,.08);
-  --line-hover:rgba(255,255,255,.22);
-  --muted:#949ba8;
-  --text:#f4f5f7;
-  --red:#e10600;
-  --red2:#ff1e17;
-  --logo-light:#f4f5f7;
-  --logo-light-secondary:#d1d5db;
-  --font-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+color-scheme:dark;
+--bg:#060709;
+--panel:rgba(13,15,20,.85);
+--line:rgba(255,255,255,.08);
+--line-hover:rgba(255,255,255,.22);
+--muted:#949ba8;
+--text:#f4f5f7;
+--red:#e10600;
+--red2:#ff1e17;
+--logo-light:#f4f5f7;
+--logo-light-secondary:#d1d5db;
+--font-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
 }
-
 :root[data-theme="light"]{
-  color-scheme:light;
-  --bg:#f1f3f6;
-  --panel:rgba(255,255,255,.92);
-  --line:rgba(20,25,35,.11);
-  --line-hover:rgba(20,25,35,.25);
-  --muted:#687180;
-  --text:#171b23;
-  --logo-light:#171b23;
-  --logo-light-secondary:#687180;
+color-scheme:light;
+--bg:#f1f3f6;
+--panel:rgba(255,255,255,.92);
+--line:rgba(20,25,35,.11);
+--line-hover:rgba(20,25,35,.25);
+--muted:#687180;
+--text:#171b23;
+--logo-light:#171b23;
+--logo-light-secondary:#687180;
 }
-
 *{box-sizing:border-box}
-
 html,body{
-  margin:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  background:var(--bg);
-  color:var(--text);
-  font:13px var(--font-sans);
+margin:0;
+width:100%;
+height:100%;
+overflow:hidden;
+background:var(--bg);
+color:var(--text);
+font:13px var(--font-sans);
 }
-
 header{
-  height:70px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 36px;
-  border-bottom:1px solid var(--line);
-  background:var(--panel);
-  backdrop-filter:blur(14px);
-  z-index:100;
-  position:relative;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 36px;
+border-bottom:1px solid var(--line);
+background:var(--panel);
+backdrop-filter:blur(14px);
+z-index:100;
+position:relative;
+gap:24px;
 }
-
 .brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-size:1.35rem;
-  font-weight:800;
-  font-style:italic;
-  color:var(--text);
-  text-decoration:none;
-  font-family:var(--font-sans);
-  white-space:nowrap;
+display:flex;
+align-items:center;
+gap:12px;
+color:var(--text);
+text-decoration:none;
+flex-shrink:0;
+white-space:nowrap;
 }
-
-.brand span{color:var(--red)}
-
+.brand-wordmark{
+font-family:var(--font-sans);
+font-weight:800;
+font-style:italic;
+font-size:1.35rem;
+letter-spacing:-.02em;
+color:#fff;
+}
+:root[data-theme="light"] .brand-wordmark{color:var(--text)}
+.brand-wordmark span{color:var(--red)}
 .brand-logo .logo-light{fill:var(--logo-light)}
 .brand-logo .logo-light-secondary{fill:var(--logo-light-secondary)}
 .brand-logo .logo-accent{fill:var(--red)}
 .brand-logo .logo-accent-secondary{
-  fill:color-mix(in srgb,var(--red) 75%,black);
+fill:color-mix(in srgb,var(--red) 75%,black);
 }
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:32px;
-  margin:auto;
-  font-size:1rem;
-  font-weight:600;
+.nav-links{
+display:flex;
+align-items:center;
+gap:32px;
+margin:auto;
+white-space:nowrap;
 }
-
-nav a{
-  color:var(--muted);
-  text-decoration:none;
-  padding:22px 0;
-  position:relative;
-  transition:color .2s;
+.nav-item{
+position:relative;
+font-size:.9rem;
+font-weight:500;
+color:var(--muted);
+padding:22px 0;
+text-decoration:none;
+transition:color .2s;
 }
-
-nav a:hover,nav a.active{color:var(--text)}
-
-nav a.active::after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:14px;
-  height:2px;
-  background:var(--red);
-  border-radius:2px;
+.nav-item:hover,.nav-item.active{color:var(--text)}
+.nav-item.active::after{
+content:"";
+position:absolute;
+left:0;
+right:0;
+bottom:14px;
+height:2px;
+background:var(--red);
+border-radius:2px;
 }
-
 .headright{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  white-space:nowrap;
-  position:relative;
+display:flex;
+align-items:center;
+gap:12px;
+white-space:nowrap;
+position:relative;
+flex-shrink:0;
 }
-
 .search-pill{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--line);
-  border-radius:99px;
-  padding:8px 16px;
-  width:220px;
-  transition:border-color .2s;
+display:flex;
+align-items:center;
+gap:8px;
+background:rgba(255,255,255,.04);
+border:1px solid var(--line);
+border-radius:99px;
+padding:8px 16px;
+width:220px;
+transition:border-color .2s;
 }
-
 .search-pill:focus-within{
-  border-color:color-mix(in srgb,var(--red) 55%,transparent);
+border-color:color-mix(in srgb,var(--red) 55%,transparent);
 }
-
 .search-pill svg{
-  width:15px;
-  height:15px;
-  color:var(--muted);
-  flex-shrink:0;
+width:15px;
+height:15px;
+color:var(--muted);
+flex-shrink:0;
 }
-
 .search-pill input{
-  background:transparent;
-  border:none;
-  outline:none;
-  color:var(--text);
-  font-family:inherit;
-  font-size:.84rem;
-  width:100%;
+background:transparent;
+border:none;
+outline:none;
+color:var(--text);
+font-family:inherit;
+font-size:.84rem;
+width:100%;
+min-width:0;
 }
-
 .search-pill input::placeholder{color:var(--muted)}
-
 .search-results-popup{
-  position:absolute;
-  top:calc(100% + 10px);
-  right:55px;
-  width:260px;
-  background:var(--panel);
-  border:1px solid var(--line-hover);
-  border-radius:10px;
-  box-shadow:0 16px 32px rgba(0,0,0,.35);
-  z-index:150;
-  max-height:240px;
-  overflow-y:auto;
-  display:none;
+position:absolute;
+top:calc(100% + 10px);
+right:55px;
+width:260px;
+background:var(--panel);
+border:1px solid var(--line-hover);
+border-radius:10px;
+box-shadow:0 16px 32px rgba(0,0,0,.35);
+z-index:150;
+max-height:240px;
+overflow-y:auto;
+display:none;
 }
-
 .search-result-item{
-  padding:10px 14px;
-  font-size:.85rem;
-  cursor:pointer;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+padding:10px 14px;
+font-size:.85rem;
+cursor:pointer;
+border-bottom:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:var(--text);
+text-decoration:none;
+transition:background .2s,color .2s;
 }
-
 .search-result-item:last-child{border-bottom:none}
-
 .search-result-item:hover{
-  background:color-mix(in srgb,var(--red) 10%,transparent);
-  color:var(--text);
+background:color-mix(in srgb,var(--red) 10%,transparent);
+color:var(--text);
 }
-
+.search-empty{
+padding:10px 14px;
+color:var(--muted);
+font-size:.82rem;
+line-height:1.5;
+}
 .icon-circle-btn{
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--line-hover);
-  color:var(--text);
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  padding:0;
-  transition:border-color .2s,background .2s,transform .15s;
-  text-decoration:none;
+width:38px;
+height:38px;
+border-radius:50%;
+background:rgba(255,255,255,.04);
+border:1px solid var(--line-hover);
+color:var(--text);
+display:grid;
+place-items:center;
+cursor:pointer;
+padding:0;
+transition:border-color .2s,background .2s,transform .15s;
+text-decoration:none;
+flex-shrink:0;
 }
-
 .icon-circle-btn:hover{
-  border-color:var(--line-hover);
-  background:rgba(255,255,255,.10);
-  transform:translateY(-1px);
+border-color:var(--line-hover);
+background:rgba(255,255,255,.10);
+transform:translateY(-1px);
 }
-
+.icon-circle-btn.active-account{
+background:rgba(255,255,255,.06);
+border:1.5px solid var(--red);
+color:var(--red);
+box-shadow:0 0 12px color-mix(in srgb,var(--red) 25%,transparent);
+font-weight:800;
+font-size:.75rem;
+}
+.icon-circle-btn.active-account:hover{
+background:rgba(255,255,255,.10);
+border-color:var(--red);
+color:var(--red);
+box-shadow:0 0 16px color-mix(in srgb,var(--red) 35%,transparent);
+}
 main{
-  height:calc(100% - 70px);
-  padding:10px;
-  display:grid;
-  grid-template-columns:300px minmax(300px,1fr) 270px;
-  gap:10px;
+height:calc(100% - 70px);
+padding:10px;
+display:grid;
+grid-template-columns:300px minmax(300px,1fr) 270px;
+gap:10px;
 }
-
 .panel,.viewport{
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--panel);
-  backdrop-filter:blur(16px);
-  min-height:0;
+border:1px solid var(--line);
+border-radius:14px;
+background:var(--panel);
+backdrop-filter:blur(16px);
+min-height:0;
 }
-
 .panel{
-  padding:14px;
-  overflow-y:auto;
-  overflow-x:hidden;
+padding:14px;
+overflow-y:auto;
+overflow-x:hidden;
 }
-
 .eyebrow{
-  font-size:9px;
-  letter-spacing:1.5px;
-  color:var(--muted);
-  font-weight:800;
-  text-transform:uppercase;
-  margin-bottom:6px;
+font-size:9px;
+letter-spacing:1.5px;
+color:var(--muted);
+font-weight:800;
+text-transform:uppercase;
+margin-bottom:6px;
 }
-
 .modelname{
-  font-size:14px;
-  font-weight:750;
-  margin:0 0 12px;
-  word-break:break-word;
+font-size:14px;
+font-weight:750;
+margin:0 0 12px;
+word-break:break-word;
 }
-
 .section{
-  border-top:1px solid var(--line);
-  padding:10px 0;
+border-top:1px solid var(--line);
+padding:10px 0;
 }
-
 .section:first-of-type{border-top:0}
-
 .section h3{
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:.7px;
-  text-transform:uppercase;
-  margin:0 0 8px;
+font-size:10px;
+color:var(--muted);
+letter-spacing:.7px;
+text-transform:uppercase;
+margin:0 0 8px;
 }
-
 .fieldlabel{
-  font-size:10px;
-  color:var(--muted);
-  margin:8px 0 4px;
+font-size:10px;
+color:var(--muted);
+margin:8px 0 4px;
 }
-
 select,button{font:inherit}
-
 select{
-  width:100%;
-  height:32px;
-  padding:0 8px;
-  color:var(--text);
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:6px;
-  outline:none;
-  cursor:pointer;
-  font-size:11px;
+width:100%;
+height:32px;
+padding:0 8px;
+color:var(--text);
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:6px;
+outline:none;
+cursor:pointer;
+font-size:11px;
 }
-
 select option{
-  background:var(--bg);
-  color:var(--text);
+background:var(--bg);
+color:var(--text);
 }
-
 button,.file-trigger{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.04);
-  color:var(--text);
-  border-radius:6px;
-  padding:7px 10px;
-  font-size:10.5px;
-  font-weight:600;
-  cursor:pointer;
-  min-height:32px;
-  transition:background .2s,border-color .2s,color .2s;
-  user-select:none;
-  position:relative;
-  white-space:nowrap;
-  font-family:inherit;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:4px;
+border:1px solid var(--line);
+background:rgba(255,255,255,.04);
+color:var(--text);
+border-radius:6px;
+padding:7px 10px;
+font-size:10.5px;
+font-weight:600;
+cursor:pointer;
+min-height:32px;
+transition:background .2s,border-color .2s,color .2s;
+user-select:none;
+position:relative;
+white-space:nowrap;
+font-family:inherit;
 }
-
 button:hover,.file-trigger:hover{
-  border-color:var(--line-hover);
-  background:rgba(255,255,255,.10);
-  color:var(--text);
+border-color:var(--line-hover);
+background:rgba(255,255,255,.10);
+color:var(--text);
 }
-
 button.primary{
-  background:var(--red);
-  border-color:var(--red);
-  color:#fff;
+background:var(--red);
+border-color:var(--red);
+color:#fff;
 }
-
 button.primary:hover{
-  background:color-mix(in srgb,var(--red) 88%,white);
-  border-color:var(--red);
-  color:#fff;
+background:color-mix(in srgb,var(--red) 88%,white);
+border-color:var(--red);
+color:#fff;
 }
-
 button:focus-visible,
 .file-trigger:focus-visible,
 a:focus-visible{
-  outline:2px solid var(--red);
-  outline-offset:3px;
+outline:2px solid var(--red);
+outline-offset:3px;
 }
-
 .kbd-badge{
-  font-size:7.5px;
-  background:rgba(255,255,255,.12);
-  color:inherit;
-  padding:1px 3px;
-  border-radius:3px;
-  margin-left:3px;
-  font-family:monospace;
+font-size:7.5px;
+background:rgba(255,255,255,.12);
+color:inherit;
+padding:1px 3px;
+border-radius:3px;
+margin-left:3px;
+font-family:monospace;
 }
-
 .btnrow{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px;
 }
-
 .btnrow.three{grid-template-columns:repeat(3,1fr)}
 .btnrow.four{grid-template-columns:repeat(2,1fr)}
 .btnrow .wide{grid-column:1/-1}
-
 .hint{
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.4;
-  margin:6px 0 0;
+color:var(--muted);
+font-size:10px;
+line-height:1.4;
+margin:6px 0 0;
 }
-
 .viewport{
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--red) 5%,transparent) 0%,transparent 60%),
-    linear-gradient(180deg,#0b0c10 0%,#060709 100%);
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--red) 5%,transparent) 0%,transparent 60%),
+linear-gradient(180deg,#0b0c10 0%,#060709 100%);
 }
-
 :root[data-theme="light"] .viewport{
-  background:
-    radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--red) 7%,transparent) 0%,transparent 60%),
-    linear-gradient(180deg,#f5f6f8 0%,#e9edf2 100%);
+background:
+radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--red) 7%,transparent) 0%,transparent 60%),
+linear-gradient(180deg,#f5f6f8 0%,#e9edf2 100%);
 }
-
 #canvas{
-  display:block;
-  width:100%;
-  height:100%;
-  touch-action:none;
+display:block;
+width:100%;
+height:100%;
+touch-action:none;
 }
-
 .viewtop{
-  position:absolute;
-  top:12px;
-  left:12px;
-  right:12px;
-  display:flex;
-  justify-content:space-between;
-  pointer-events:none;
+position:absolute;
+top:12px;
+left:12px;
+right:12px;
+display:flex;
+justify-content:space-between;
+pointer-events:none;
 }
-
 .pill{
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--text);
-  border-radius:20px;
-  padding:5px 12px;
-  font-size:10px;
-  backdrop-filter:blur(16px);
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--text);
+border-radius:20px;
+padding:5px 12px;
+font-size:10px;
+backdrop-filter:blur(16px);
 }
-
 .viewbottom{
-  position:absolute;
-  bottom:12px;
-  left:50%;
-  transform:translateX(-50%);
-  white-space:nowrap;
-  pointer-events:none;
+position:absolute;
+bottom:12px;
+left:50%;
+transform:translateX(-50%);
+white-space:nowrap;
+pointer-events:none;
 }
-
 .loading{
-  position:absolute;
-  inset:0;
-  display:none;
-  place-items:center;
-  background:rgba(6,7,9,.88);
-  z-index:5;
+position:absolute;
+inset:0;
+display:none;
+place-items:center;
+background:rgba(6,7,9,.88);
+z-index:5;
 }
-
 .loadingbox{
-  width:min(340px,80%);
-  text-align:center;
+width:min(340px,80%);
+text-align:center;
 }
-
 .spinner{
-  width:26px;
-  height:26px;
-  border:2px solid rgba(255,255,255,.1);
-  border-top-color:var(--red);
-  border-radius:50%;
-  animation:spin .8s linear infinite;
-  margin:0 auto 12px;
+width:26px;
+height:26px;
+border:2px solid rgba(255,255,255,.1);
+border-top-color:var(--red);
+border-radius:50%;
+animation:spin .8s linear infinite;
+margin:0 auto 12px;
 }
-
 @keyframes spin{to{transform:rotate(360deg)}}
-
 progress{
-  width:100%;
-  height:3px;
-  accent-color:var(--red);
-  margin-top:10px;
-  background:rgba(255,255,255,.05);
-  border:none;
-  border-radius:2px;
+width:100%;
+height:3px;
+accent-color:var(--red);
+margin-top:10px;
+background:rgba(255,255,255,.05);
+border:none;
+border-radius:2px;
 }
-
 .status{font-size:10px;color:var(--muted)}
 .error{color:#ff7772;font-size:10px;line-height:1.4;margin-top:6px;white-space:pre-wrap}
-
 .statgrid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:5px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
 }
-
 .stat{
-  background:rgba(255,255,255,.03);
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:8px 4px;
-  text-align:center;
+background:rgba(255,255,255,.03);
+border:1px solid var(--line);
+border-radius:6px;
+padding:8px 4px;
+text-align:center;
 }
-
 .stat label{display:block;color:var(--muted);font-size:8.5px}
 .stat strong{display:block;font-size:12px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .stat small{color:var(--muted);font-size:8.5px}
-
 .check{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  color:var(--text);
-  font-size:10.5px;
-  margin:6px 0;
-  cursor:pointer;
+display:flex;
+align-items:center;
+gap:6px;
+color:var(--text);
+font-size:10.5px;
+margin:6px 0;
+cursor:pointer;
 }
-
 .check input{
-  accent-color:var(--red);
-  width:13px;
-  height:13px;
+accent-color:var(--red);
+width:13px;
+height:13px;
 }
-
 .table{
-  width:100%;
-  border-collapse:collapse;
-  font-size:9.5px;
+width:100%;
+border-collapse:collapse;
+font-size:9.5px;
 }
-
 .table th,.table td{
-  padding:6px 3px;
-  text-align:left;
-  border-bottom:1px solid var(--line);
-  color:var(--muted);
+padding:6px 3px;
+text-align:left;
+border-bottom:1px solid var(--line);
+color:var(--muted);
 }
-
 .table th{color:var(--text);font-weight:700}
 .table td:last-child,.table th:last-child{text-align:right}
-
 .range{
-  width:100%;
-  accent-color:var(--red);
-  margin-top:4px;
-  cursor:pointer;
+width:100%;
+accent-color:var(--red);
+margin-top:4px;
+cursor:pointer;
 }
-
 .axisnote{
-  font-size:9.5px;
-  color:var(--muted);
-  line-height:1.4;
+font-size:9.5px;
+color:var(--muted);
+line-height:1.4;
 }
-
 .modal-backdrop{
-  position:fixed;
-  inset:0;
-  z-index:200;
-  background:rgba(4,5,8,.8);
-  backdrop-filter:blur(8px);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+position:fixed;
+inset:0;
+z-index:200;
+background:rgba(4,5,8,.8);
+backdrop-filter:blur(8px);
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
-
 .modal-backdrop.open{display:flex}
-
 .modal-box{
-  width:100%;
-  max-width:380px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:20px;
-  color:var(--text);
-  box-shadow:0 20px 40px rgba(0,0,0,.35);
+width:100%;
+max-width:380px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+padding:20px;
+color:var(--text);
+box-shadow:0 20px 40px rgba(0,0,0,.35);
 }
-
 .layout-choice{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:8px 10px;
-  background:rgba(255,255,255,.03);
-  border:1px solid var(--line);
-  border-radius:6px;
-  margin-bottom:6px;
-  font-size:11px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 10px;
+background:rgba(255,255,255,.03);
+border:1px solid var(--line);
+border-radius:6px;
+margin-bottom:6px;
+font-size:11px;
 }
-
 @media(max-width:1050px){
-  main{grid-template-columns:260px minmax(250px,1fr)}
-  .panel.right{display:none}
+main{grid-template-columns:260px minmax(250px,1fr)}
+.panel.right{display:none}
 }
-
+@media(max-width:820px){
+header{padding:0 20px;gap:16px}
+.nav-links{gap:20px}
+.search-pill{width:180px}
+}
 @media(max-width:700px){
-  header{padding:0 14px}
-  nav{gap:12px}
-  nav a{font-size:11px}
-  .search-pill{width:38px;padding:8px}
-  .search-pill input{display:none}
-  main{grid-template-columns:1fr;height:calc(100% - 70px)}
-  .panel.left{display:none}
+header{padding:0 14px;gap:10px}
+.brand-wordmark{font-size:1.15rem}
+.nav-links{gap:12px}
+.nav-item{font-size:11px;padding:22px 0}
+.search-pill{width:38px;padding:8px}
+.search-pill input{display:none}
+.search-results-popup{display:none!important}
+main{grid-template-columns:1fr;height:calc(100% - 70px)}
+.panel.left{display:none}
 }
 </style>
-
 <script>
 (function(){
-  try{
-    const savedTheme=localStorage.getItem('mm_global_theme')||'#e10600';
-    document.documentElement.style.setProperty('--red',savedTheme);
-
-    const mode=localStorage.getItem('mm_theme')||localStorage.getItem('mm_color_mode');
-    if(mode==='light'||mode==='dark'){
-      document.documentElement.dataset.theme=mode;
-    }
-  }catch(e){}
+try{
+const savedTheme=localStorage.getItem('mm_global_theme')||'#e10600';
+document.documentElement.style.setProperty('--red',savedTheme);
+const mode=localStorage.getItem('mm_theme')||localStorage.getItem('mm_color_mode');
+if(mode==='light'||mode==='dark'){
+document.documentElement.dataset.theme=mode;
+}
+}catch(e){}
 })();
 </script>
-
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-
 <body>
 <header>
-  <a href="index.html" class="brand">
-    <svg class="brand-logo" width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M50 4L12 24L25 31L50 18V4Z" class="logo-light"/>
-      <path d="M50 32L37 25L25 31L50 44V32Z" class="logo-light-secondary"/>
-      <path d="M50 4L88 24L75 31L50 18V4Z" class="logo-accent"/>
-      <path d="M50 32L63 25L75 31L50 44V32Z" class="logo-accent-secondary"/>
-      <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" class="logo-light"/>
-      <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" class="logo-accent"/>
-    </svg>
-    Model<span>Motion</span>
-  </a>
-
-  <nav>
-    <a href="index.html" class="nav-item">Explore</a>
-    <a href="library.html" class="nav-item">Library</a>
-    <a href="viewer.html" class="nav-item active">Viewer</a>
-  </nav>
-
-  <div class="headright">
-    <form action="library.html" method="GET" class="search-pill">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"/>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models"/>
-    </form>
-
-    <div class="search-results-popup" id="headerSearchPopup"></div>
-
-    <a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-        <circle cx="12" cy="7" r="4"/>
-      </svg>
-    </a>
-  </div>
-</header>
-
-<main>
-  <aside class="panel left">
-    <div class="eyebrow">Model Structure</div>
-    <div class="modelname" id="modelTitle">McLaren MP4/4</div>
-
-    <div class="section">
-      <h3>Assembly Hierarchy</h3>
-      <div class="fieldlabel">Assembly</div>
-      <select id="assembly"><option value="">All assemblies</option></select>
-      <div class="fieldlabel">Component</div>
-      <select id="part"><option value="">Select a part</option></select>
-    </div>
-
-    <div class="section">
-      <h3>Display Mode</h3>
-      <div class="btnrow three">
-        <button data-display="exterior" class="primary" aria-pressed="true">Exterior <span class="kbd-badge" data-action="mode_exterior">1</span></button>
-        <button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
-        <button data-display="framework" aria-pressed="false">Frame <span class="kbd-badge" data-action="mode_framework">3</span></button>
-      </div>
-      <div class="fieldlabel">Body Opacity <span id="opacityLabel">22%</span></div>
-      <input class="range" id="opacity" type="range" min="5" max="100" value="22">
-    </div>
-
-    <div class="section">
-      <h3>Exploded View</h3>
-      <div class="fieldlabel">Expansion Factor <span id="explodeLabel">0%</span></div>
-      <input class="range" id="explodeSlider" type="range" min="0" max="100" value="0">
-    </div>
-
-    <div class="section">
-      <h3>Actions</h3>
-      <div class="btnrow">
-        <button id="isolate">Isolate <span class="kbd-badge" data-action="isolate">H</span></button>
-        <button id="showAll">Show All</button>
-        <button id="return">Return</button>
-        <button id="reassemble">Reassemble <span class="kbd-badge" data-action="reassemble">R</span></button>
-      </div>
-      <p class="hint" id="keybindStatus">Loading your saved keybindings…</p>
-    </div>
-
-    <div class="section">
-      <h3>Load Model</h3>
-      <div class="btnrow">
-        <button class="primary wide" id="reload">Load Full Car</button>
-        <label for="file" class="file-trigger wide" style="text-align:center;">Choose GLB</label>
-        <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
-      </div>
-      <p class="hint">Load the default vehicle or select a custom GLB file.</p>
-    </div>
-
-    <div class="section">
-      <h3>Status</h3>
-      <div class="status" id="status">Preparing viewer…</div>
-      <progress id="progress" max="100" value="0"></progress>
-      <div class="error" id="error"></div>
-    </div>
-  </aside>
-
-  <section class="viewport" id="viewport">
-    <canvas id="canvas"></canvas>
-
-    <div class="viewtop">
-      <span class="pill" id="modePill">PART LOCK · ON</span>
-      <span class="pill" id="triPill">Awaiting model</span>
-    </div>
-
-    <div class="viewbottom pill">Configure keybinds in Account Settings</div>
-
-    <div class="loading" id="loading">
-      <div class="loadingbox">
-        <div class="spinner"></div>
-        <div class="status" id="loadingText">Loading 3D Model…</div>
-        <progress id="loadingProgress" max="100" value="0"></progress>
-      </div>
-    </div>
-  </section>
-
-  <aside class="panel right">
-    <div class="eyebrow">Inspector</div>
-    <div class="modelname" id="partName">No component selected</div>
-
-    <div class="statgrid">
-      <div class="stat"><label>Length X</label><strong id="dimX">—</strong><small>mm</small></div>
-      <div class="stat"><label>Width Y</label><strong id="dimY">—</strong><small>mm</small></div>
-      <div class="stat"><label>Height Z</label><strong id="dimZ">—</strong><small>mm</small></div>
-    </div>
-
-    <p class="axisnote" id="bounds" style="margin-top:8px;">X = nose-tail; Y = lateral; Z = vertical.</p>
-
-    <div class="section">
-      <h3>Interaction</h3>
-      <button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON <span class="kbd-badge" data-action="toggle_lock">L</span></button>
-      <div class="status" id="displacement" style="margin-top:6px;">No component selected.</div>
-    </div>
-
-    <div class="section">
-      <h3>Cross-Section Slicing</h3>
-
-      <div class="fieldlabel">X Axis <span id="clipXVal">Off</span></div>
-      <input class="range" id="clipX" type="range" min="-1" max="1" step="0.005" value="1">
-
-      <div class="fieldlabel">Y Axis <span id="clipYVal">Off</span></div>
-      <input class="range" id="clipY" type="range" min="-1" max="1" step="0.005" value="1">
-
-      <div class="fieldlabel">Z Axis <span id="clipZVal">Off</span></div>
-      <input class="range" id="clipZ" type="range" min="-1" max="1" step="0.005" value="1">
-    </div>
-
-    <div class="section">
-      <h3>Measurement Tool</h3>
-      <button id="measureBtn" style="width:100%;margin-bottom:6px;">Point-to-Point <span class="kbd-badge" data-action="measure">M</span></button>
-      <div class="status" id="measureResult">Click two surface points.</div>
-    </div>
-
-    <div class="section">
-      <h3>Camera Presets</h3>
-      <div class="btnrow">
-        <button id="camFront">Front</button>
-        <button id="camSide">Side</button>
-        <button id="camTop">Top</button>
-        <button id="camIso">3/4</button>
-      </div>
-    </div>
-
-    <div class="section">
-      <h3>User Layouts</h3>
-      <div class="btnrow" style="margin-bottom:6px;">
-        <button id="saveLayout" class="primary">Save Layout</button>
-        <button id="loadLayout">Load Layout</button>
-      </div>
-      <p class="hint" id="layoutStatus">Saves custom positions to your account.</p>
-    </div>
-
-    <div class="section">
-      <h3>Windscreen</h3>
-      <label class="check"><input type="checkbox" id="clearGlass" checked> Clear windscreen <span class="kbd-badge" data-action="toggle_glass">G</span></label>
-    </div>
-
-    <div class="section">
-      <h3>Scale Verification</h3>
-      <table class="table">
-        <thead><tr><th>Dimension</th><th>Target</th><th>Mesh</th></tr></thead>
-        <tbody id="scaleRows"><tr><td>Model</td><td>—</td><td>—</td></tr></tbody>
-      </table>
-    </div>
-
-    <div class="section">
-      <button class="primary" id="export" style="width:100%">Export CSV</button>
-    </div>
-  </aside>
-</main>
-
-<div class="modal-backdrop" id="layoutModal">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:1rem;">Select Saved Layout</h3>
-      <button id="modalClose" style="padding:2px 8px;">✕</button>
-    </div>
-    <div id="modalLayoutList"><p style="color:var(--muted);font-size:11px;">No saved layouts found.</p></div>
-  </div>
+<a href="index.html" class="brand">
+<svg class="brand-logo" width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 4L12 24L25 31L50 18V4Z" class="logo-light"/>
+<path d="M50 32L37 25L25 31L50 44V32Z" class="logo-light-secondary"/>
+<path d="M50 4L88 24L75 31L50 18V4Z" class="logo-accent"/>
+<path d="M50 32L63 25L75 31L50 44V32Z" class="logo-accent-secondary"/>
+<path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" class="logo-light"/>
+<path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" class="logo-accent"/>
+</svg>
+<div class="brand-wordmark">Model<span>Motion</span></div>
+</a>
+<nav class="nav-links">
+<a href="index.html" class="nav-item">Explore</a>
+<a href="library.html" class="nav-item">Library</a>
+<a href="viewer.html" class="nav-item active">Viewer</a>
+</nav>
+<div class="headright">
+<form action="library.html" method="GET" class="search-pill">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="11" cy="11" r="8"/>
+<line x1="21" y1="21" x2="16.65" y2="16.65"/>
+</svg>
+<input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models"/>
+</form>
+<div class="search-results-popup" id="headerSearchPopup"></div>
+<a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+<circle cx="12" cy="7" r="4"/>
+</svg>
+</a>
 </div>
-
+</header>
+<main>
+<aside class="panel left">
+<div class="eyebrow">Model Structure</div>
+<div class="modelname" id="modelTitle">McLaren MP4/4</div>
+<div class="section">
+<h3>Assembly Hierarchy</h3>
+<div class="fieldlabel">Assembly</div>
+<select id="assembly"><option value="">All assemblies</option></select>
+<div class="fieldlabel">Component</div>
+<select id="part"><option value="">Select a part</option></select>
+</div>
+<div class="section">
+<h3>Display Mode</h3>
+<div class="btnrow three">
+<button data-display="exterior" class="primary" aria-pressed="true">Exterior <span class="kbd-badge" data-action="mode_exterior">1</span></button>
+<button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
+<button data-display="framework" aria-pressed="false">Frame <span class="kbd-badge" data-action="mode_framework">3</span></button>
+</div>
+<div class="fieldlabel">Body Opacity <span id="opacityLabel">22%</span></div>
+<input class="range" id="opacity" type="range" min="5" max="100" value="22">
+</div>
+<div class="section">
+<h3>Exploded View</h3>
+<div class="fieldlabel">Expansion Factor <span id="explodeLabel">0%</span></div>
+<input class="range" id="explodeSlider" type="range" min="0" max="100" value="0">
+</div>
+<div class="section">
+<h3>Actions</h3>
+<div class="btnrow">
+<button id="isolate">Isolate <span class="kbd-badge" data-action="isolate">H</span></button>
+<button id="showAll">Show All</button>
+<button id="return">Return</button>
+<button id="reassemble">Reassemble <span class="kbd-badge" data-action="reassemble">R</span></button>
+</div>
+<p class="hint" id="keybindStatus">Loading your saved keybindings…</p>
+</div>
+<div class="section">
+<h3>Load Model</h3>
+<div class="btnrow">
+<button class="primary wide" id="reload">Load Full Car</button>
+<label for="file" class="file-trigger wide" style="text-align:center;">Choose GLB</label>
+<input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
+</div>
+<p class="hint">Load the default vehicle or select a custom GLB file.</p>
+</div>
+<div class="section">
+<h3>Status</h3>
+<div class="status" id="status">Preparing viewer…</div>
+<progress id="progress" max="100" value="0"></progress>
+<div class="error" id="error"></div>
+</div>
+</aside>
+<section class="viewport" id="viewport">
+<canvas id="canvas"></canvas>
+<div class="viewtop">
+<span class="pill" id="modePill">PART LOCK · ON</span>
+<span class="pill" id="triPill">Awaiting model</span>
+</div>
+<div class="viewbottom pill">Configure keybinds in Account Settings</div>
+<div class="loading" id="loading">
+<div class="loadingbox">
+<div class="spinner"></div>
+<div class="status" id="loadingText">Loading 3D Model…</div>
+<progress id="loadingProgress" max="100" value="0"></progress>
+</div>
+</div>
+</section>
+<aside class="panel right">
+<div class="eyebrow">Inspector</div>
+<div class="modelname" id="partName">No component selected</div>
+<div class="statgrid">
+<div class="stat"><label>Length X</label><strong id="dimX">—</strong><small>mm</small></div>
+<div class="stat"><label>Width Y</label><strong id="dimY">—</strong><small>mm</small></div>
+<div class="stat"><label>Height Z</label><strong id="dimZ">—</strong><small>mm</small></div>
+</div>
+<p class="axisnote" id="bounds" style="margin-top:8px;">X = nose-tail; Y = lateral; Z = vertical.</p>
+<div class="section">
+<h3>Interaction</h3>
+<button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON <span class="kbd-badge" data-action="toggle_lock">L</span></button>
+<div class="status" id="displacement" style="margin-top:6px;">No component selected.</div>
+</div>
+<div class="section">
+<h3>Cross-Section Slicing</h3>
+<div class="fieldlabel">X Axis <span id="clipXVal">Off</span></div>
+<input class="range" id="clipX" type="range" min="-1" max="1" step="0.005" value="1">
+<div class="fieldlabel">Y Axis <span id="clipYVal">Off</span></div>
+<input class="range" id="clipY" type="range" min="-1" max="1" step="0.005" value="1">
+<div class="fieldlabel">Z Axis <span id="clipZVal">Off</span></div>
+<input class="range" id="clipZ" type="range" min="-1" max="1" step="0.005" value="1">
+</div>
+<div class="section">
+<h3>Measurement Tool</h3>
+<button id="measureBtn" style="width:100%;margin-bottom:6px;">Point-to-Point <span class="kbd-badge" data-action="measure">M</span></button>
+<div class="status" id="measureResult">Click two surface points.</div>
+</div>
+<div class="section">
+<h3>Camera Presets</h3>
+<div class="btnrow">
+<button id="camFront">Front</button>
+<button id="camSide">Side</button>
+<button id="camTop">Top</button>
+<button id="camIso">3/4</button>
+</div>
+</div>
+<div class="section">
+<h3>User Layouts</h3>
+<div class="btnrow" style="margin-bottom:6px;">
+<button id="saveLayout" class="primary">Save Layout</button>
+<button id="loadLayout">Load Layout</button>
+</div>
+<p class="hint" id="layoutStatus">Saves custom positions to your account.</p>
+</div>
+<div class="section">
+<h3>Windscreen</h3>
+<label class="check"><input type="checkbox" id="clearGlass" checked> Clear windscreen <span class="kbd-badge" data-action="toggle_glass">G</span></label>
+</div>
+<div class="section">
+<h3>Scale Verification</h3>
+<table class="table">
+<thead><tr><th>Dimension</th><th>Target</th><th>Mesh</th></tr></thead>
+<tbody id="scaleRows"><tr><td>Model</td><td>—</td><td>—</td></tr></tbody>
+</table>
+</div>
+<div class="section">
+<button class="primary" id="export" style="width:100%">Export CSV</button>
+</div>
+</aside>
+</main>
+<div class="modal-backdrop" id="layoutModal">
+<div class="modal-box">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+<h3 style="margin:0;font-size:1rem;">Select Saved Layout</h3>
+<button id="modalClose" style="padding:2px 8px;">✕</button>
+</div>
+<div id="modalLayoutList"><p style="color:var(--muted);font-size:11px;">No saved layouts found.</p></div>
+</div>
+</div>
 <script>
-const modelCatalog=[
-  {name:"McLaren MP4/4",category:"Motorsport",file:"mclaren-mp4-4"},
-  {name:"Rolls-Royce RB211",category:"Aviation",file:"rolls-royce-rb211"},
-  {name:"BMW S14 Engine",category:"Engineering",file:"bmw-s14"},
-  {name:"Space Shuttle",category:"Aerospace",file:"space-shuttle"},
-  {name:"1955 Mercedes 300SL",category:"Automotive",file:"mercedes-300sl"}
-];
-
-const searchInput=document.getElementById('headerSearchInput');
-const searchPopup=document.getElementById('headerSearchPopup');
-
-searchInput.addEventListener('input',e=>{
-  const query=e.target.value.trim().toLowerCase();
-
-  if(!query){
-    searchPopup.style.display='none';
-    searchPopup.innerHTML='';
-    return;
-  }
-
-  const filtered=modelCatalog.filter(m=>
-    m.name.toLowerCase().includes(query)||
-    m.category.toLowerCase().includes(query)
-  );
-
-  if(filtered.length){
-    searchPopup.innerHTML=filtered.map(m=>`
-      <div class="search-result-item" onclick="window.location.href='viewer.html?model=${m.file}'">
-        <span><strong>${m.name}</strong> <small style="color:var(--muted);margin-left:4px;">(${m.category})</small></span>
-        <span style="color:var(--red);font-size:.7rem;font-weight:700;">&rarr;</span>
-      </div>
-    `).join('');
-  }else{
-    searchPopup.innerHTML='<div style="padding:10px 14px;color:var(--muted);font-size:.82rem;">No matching models</div>';
-  }
-
-  searchPopup.style.display='block';
-});
-
-document.addEventListener('click',e=>{
-  if(!searchInput.contains(e.target)&&!searchPopup.contains(e.target)){
-    searchPopup.style.display='none';
-  }
-});
-
-function applyThemeMode(mode){
-  if(mode==='light'||mode==='dark'){
-    document.documentElement.dataset.theme=mode;
-  }
+/* Only models that are actually available should appear in Viewer search. */
+const modelCatalog = [
+{
+name: 'McLaren MP4/4',
+category: 'Motorsport',
+file: 'mclaren-mp4-4'
 }
-
-window.addEventListener('storage',e=>{
-  if(e.key==='mm_global_theme'&&e.newValue){
-    document.documentElement.style.setProperty('--red',e.newValue);
-  }
-
-  if(e.key==='mm_theme'||e.key==='mm_color_mode'){
-    applyThemeMode(e.newValue);
-  }
+];
+const searchInput = document.getElementById('headerSearchInput');
+const searchPopup = document.getElementById('headerSearchPopup');
+if (searchInput && searchPopup) {
+function closeSearch() {
+searchPopup.style.display = 'none';
+searchPopup.replaceChildren();
+searchInput.setAttribute('aria-expanded', 'false');
+}
+function showSearchResults(query) {
+searchPopup.replaceChildren();
+const normalizedQuery = query.trim().toLowerCase();
+if (!normalizedQuery) {
+closeSearch();
+return;
+}
+const filtered = modelCatalog.filter(model =>
+model.name.toLowerCase().includes(normalizedQuery) ||
+model.category.toLowerCase().includes(normalizedQuery)
+);
+if (!filtered.length) {
+const emptyMessage = document.createElement('div');
+emptyMessage.className = 'search-empty';
+emptyMessage.textContent =
+'No matching available models. More models are coming soon.';
+searchPopup.appendChild(emptyMessage);
+} else {
+filtered.forEach(model => {
+const link = document.createElement('a');
+link.className = 'search-result-item';
+link.href = `viewer.html?model=${encodeURIComponent(model.file)}`;
+const label = document.createElement('span');
+const name = document.createElement('strong');
+name.textContent = model.name;
+const category = document.createElement('small');
+category.textContent = ` (${model.category})`;
+category.style.color = 'var(--muted)';
+label.append(name, category);
+const arrow = document.createElement('span');
+arrow.textContent = '→';
+arrow.style.color = 'var(--red)';
+arrow.style.fontSize = '.7rem';
+arrow.style.fontWeight = '700';
+link.append(label, arrow);
+searchPopup.appendChild(link);
+});
+}
+searchPopup.style.display = 'block';
+searchInput.setAttribute('aria-expanded', 'true');
+}
+searchInput.addEventListener('input', event => {
+showSearchResults(event.target.value);
+});
+searchInput.addEventListener('focus', () => {
+if (searchInput.value.trim()) showSearchResults(searchInput.value);
+});
+document.addEventListener('click', event => {
+if (!searchInput.contains(event.target) &&
+!searchPopup.contains(event.target)) {
+closeSearch();
+}
+});
+document.addEventListener('keydown', event => {
+if (event.key === 'Escape') closeSearch();
+});
+}
+function applyThemeMode(mode) {
+if (mode === 'light' || mode === 'dark') {
+document.documentElement.dataset.theme = mode;
+}
+}
+window.addEventListener('storage', event => {
+if (event.key === 'mm_global_theme') {
+document.documentElement.style.setProperty(
+'--red',
+event.newValue || '#e10600'
+);
+}
+if (event.key === 'mm_theme' || event.key === 'mm_color_mode') {
+applyThemeMode(event.newValue);
+}
 });
 </script>
-
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {supabase} from './auth.js';
-
+import {supabase, getLoggedInUserEmail, getLoggedInUserName, getSessionUser} from './auth.js';
 const $=id=>document.getElementById(id);
+async function checkAccountButton(){
+const accountBtn=$('accountTriggerBtn');
+if(!accountBtn)return;
+let email=null;
+let name=null;
+try{
+email=await getLoggedInUserEmail().catch(()=>null);
+name=await getLoggedInUserName().catch(()=>null);
+if(!email||!name){
+const session=await getSessionUser().catch(()=>null);
+if(session){
+const user=session.user||session.data?.user||session;
+email=email||user.email||null;
+name=name||
+user.user_metadata?.full_name||
+user.user_metadata?.name||
+session.user_metadata?.full_name||
+null;
+}
+}
+}catch(error){
+console.warn('Could not retrieve account information:',error);
+}
+try{
+email=email||
+localStorage.getItem('mm_user_email')||
+localStorage.getItem('user_email');
+name=name||
+localStorage.getItem('mm_user_name')||
+localStorage.getItem('user_name');
+}catch(error){
+console.warn('Could not retrieve local account information:',error);
+}
+if(!email&&!name)return;
+const displayName=name||email?.split('@')[0]||'Account';
+const nameParts=displayName.trim().split(/\s+/).filter(Boolean);
+let initials=nameParts.length>=2
+? nameParts[0][0]+nameParts[nameParts.length-1][0]
+: displayName.slice(0,2);
+initials=initials.toUpperCase();
+accountBtn.classList.add('active-account');
+accountBtn.textContent=initials;
+accountBtn.setAttribute(
+'aria-label',
+`Account settings. Signed in as ${email||displayName}`
+);
+accountBtn.title=`Signed in as ${email||displayName}`;
+/* The active-account CSS uses --red, so accent changes update live. */
+}
+checkAccountButton();
 const canvas=$('canvas'),viewport=$('viewport');
-
 const renderer=new THREE.WebGLRenderer({
-  canvas,
-  antialias:true,
-  alpha:false,
-  powerPreference:'high-performance'
+canvas,
+antialias:true,
+alpha:false,
+powerPreference:'high-performance'
 });
-
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=.9;
 renderer.localClippingEnabled=true;
-
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x060709);
-
 const camera=new THREE.PerspectiveCamera(
-  42,
-  viewport.clientWidth/viewport.clientHeight,
-  .001,
-  100
+42,
+viewport.clientWidth/viewport.clientHeight,
+.001,
+100
 );
-
 camera.position.set(1.7,1.05,2.4);
-
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
 controls.dampingFactor=.075;
@@ -897,1274 +899,982 @@ controls.screenSpacePanning=true;
 controls.minDistance=.12;
 controls.maxDistance=20;
 controls.target.set(0,.35,0);
-
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 scene.environmentIntensity=.7;
-
 scene.add(new THREE.HemisphereLight(0xc9d8f2,0x303744,.5));
-
 const key=new THREE.DirectionalLight(0xffffff,1.3);
 key.position.set(3,5,4);
 scene.add(key);
-
 const fill=new THREE.DirectionalLight(0x9bb8ff,.5);
 fill.position.set(-4,2,-3);
 scene.add(fill);
-
 const rim=new THREE.DirectionalLight(0xffffff,.6);
 rim.position.set(0,3,-5);
 scene.add(rim);
-
 const grid=new THREE.GridHelper(3.2,32,0x303b4b,0x1b2430);
 grid.position.y=-.003;
 scene.add(grid);
-
 const axes=new THREE.AxesHelper(.35);
 axes.position.set(-.9,0,-.55);
 scene.add(axes);
-
 const transform=new TransformControls(camera,renderer.domElement);
 scene.add(transform.getHelper());
 transform.setMode('translate');
 transform.setSpace('local');
 transform.setSize(.75);
-
 const clipPlanes=[
-  new THREE.Plane(new THREE.Vector3(-1,0,0),10),
-  new THREE.Plane(new THREE.Vector3(0,-1,0),10),
-  new THREE.Plane(new THREE.Vector3(0,0,-1),10)
+new THREE.Plane(new THREE.Vector3(-1,0,0),10),
+new THREE.Plane(new THREE.Vector3(0,-1,0),10),
+new THREE.Plane(new THREE.Vector3(0,0,-1),10)
 ];
-
 let gltfRoot=null,metadata=null,parts=[],partObjects=new Map(),initial=new Map();
 let selectedId=-1,partLocked=true,display='exterior',isolated=false;
 let assemblyFilter='',bodyOpacity=.22,clearGlass=true;
-
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
 const initialWorld=new Map();
 const initialCenters=new Map();
-
 let measureMode=false;
 let measurePoints=[];
 let measureMarkers=[];
 let measureLine=null;
-
 /* =========================================================
-   SUPABASE KEYBINDINGS
-   ========================================================= */
-
+SUPABASE KEYBINDINGS
+========================================================= */
 const DEFAULT_KEYBINDS={
-  isolate:'h',
-  fit:'f',
-  toggle_lock:'l',
-  reassemble:'r',
-  measure:'m',
-  mode_exterior:'1',
-  mode_xray:'2',
-  mode_framework:'3',
-  toggle_glass:'g',
-  view_front:'v',
-  view_side:'s',
-  view_top:'t',
-  view_iso:'i'
+isolate:'h',
+fit:'f',
+toggle_lock:'l',
+reassemble:'r',
+measure:'m',
+mode_exterior:'1',
+mode_xray:'2',
+mode_framework:'3',
+toggle_glass:'g',
+view_front:'v',
+view_side:'s',
+view_top:'t',
+view_iso:'i'
 };
-
 let userKeybinds={...DEFAULT_KEYBINDS};
 let currentAuthUser=null;
 let keybindLoadVersion=0;
-
 function normalizeKeybinds(saved){
-  const normalized={...DEFAULT_KEYBINDS};
-
-  if(!saved||typeof saved!=='object')return normalized;
-
-  for(const action of Object.keys(DEFAULT_KEYBINDS)){
-    const value=saved[action];
-
-    if(typeof value==='string'&&value.trim().length===1){
-      normalized[action]=value.trim().toLowerCase();
-    }
-  }
-
-  return normalized;
+const normalized={...DEFAULT_KEYBINDS};
+if(!saved||typeof saved!=='object')return normalized;
+for(const action of Object.keys(DEFAULT_KEYBINDS)){
+const value=saved[action];
+if(typeof value==='string'&&value.trim().length===1){
+normalized[action]=value.trim().toLowerCase();
 }
-
+}
+return normalized;
+}
 function updateKeybindBadges(){
-  document.querySelectorAll('.kbd-badge').forEach(badge=>{
-    const action=badge.getAttribute('data-action');
-
-    if(userKeybinds[action]){
-      badge.textContent=userKeybinds[action].toUpperCase();
-    }
-  });
+document.querySelectorAll('.kbd-badge').forEach(badge=>{
+const action=badge.getAttribute('data-action');
+if(userKeybinds[action]){
+badge.textContent=userKeybinds[action].toUpperCase();
 }
-
-function setKeybindStatus(message,isError=false){
-  const element=$('keybindStatus');
-  if(!element)return;
-
-  element.textContent=message;
-  element.style.color=isError?'#ff7772':'var(--muted)';
-}
-
-async function loadKeybinds(user=currentAuthUser){
-  const requestVersion=++keybindLoadVersion;
-
-  if(!user?.id){
-    userKeybinds={...DEFAULT_KEYBINDS};
-    updateKeybindBadges();
-    setKeybindStatus('Signed out · using default keybindings.');
-    return userKeybinds;
-  }
-
-  setKeybindStatus('Loading keybindings from your account…');
-
-  try{
-    const {data,error}=await supabase
-      .from('user_keybinds')
-      .select('keybinds')
-      .eq('user_id',user.id)
-      .maybeSingle();
-
-    if(requestVersion!==keybindLoadVersion)return userKeybinds;
-    if(currentAuthUser?.id!==user.id)return userKeybinds;
-
-    if(error){
-      console.error('Could not load cloud keybindings:',error);
-      userKeybinds={...DEFAULT_KEYBINDS};
-      updateKeybindBadges();
-      setKeybindStatus('Could not load cloud keybindings. Check your connection and database permissions.',true);
-      return userKeybinds;
-    }
-
-    if(data?.keybinds){
-      userKeybinds=normalizeKeybinds(data.keybinds);
-      updateKeybindBadges();
-      setKeybindStatus('Keybindings loaded from your Supabase account.');
-      return userKeybinds;
-    }
-
-    userKeybinds={...DEFAULT_KEYBINDS};
-    updateKeybindBadges();
-    setKeybindStatus('No saved keybindings found · using defaults.');
-    return userKeybinds;
-
-  }catch(error){
-    if(requestVersion!==keybindLoadVersion)return userKeybinds;
-
-    console.error('Keybinding load failed:',error);
-    userKeybinds={...DEFAULT_KEYBINDS};
-    updateKeybindBadges();
-    setKeybindStatus('Unable to connect to cloud keybindings.',true);
-    return userKeybinds;
-  }
-}
-
-async function initializeCloudKeybinds(){
-  try{
-    const {data,error}=await supabase.auth.getUser();
-
-    if(error)throw error;
-
-    currentAuthUser=data?.user||null;
-    await loadKeybinds(currentAuthUser);
-
-  }catch(error){
-    console.error('Could not identify signed-in user:',error);
-    currentAuthUser=null;
-    userKeybinds={...DEFAULT_KEYBINDS};
-    updateKeybindBadges();
-    setKeybindStatus('Signed out · using default keybindings.');
-  }
-
-  supabase.auth.onAuthStateChange((_event,session)=>{
-    currentAuthUser=session?.user||null;
-
-    queueMicrotask(()=>{
-      loadKeybinds(currentAuthUser);
-    });
-  });
-}
-
-initializeCloudKeybinds();
-
-/* =========================================================
-   MODEL VIEWER
-   ========================================================= */
-
-transform.addEventListener('dragging-changed',e=>{
-  controls.enabled=!e.value;
-
-  if(!e.value&&transform.object){
-    const activeObj=transform.object;
-    const partName=activeObj.userData.mmPartName;
-    const initialTransform=initial.get(partName);
-    const initialWPos=initialWorld.get(partName);
-
-    if(initialTransform&&initialWPos){
-      const currentWPos=activeObj.getWorldPosition(new THREE.Vector3());
-
-      if(currentWPos.distanceTo(initialWPos)<.015){
-        activeObj.position.copy(initialTransform.position);
-        activeObj.quaternion.copy(initialTransform.quaternion);
-        activeObj.scale.copy(initialTransform.scale);
-        updateInspector();
-      }
-    }
-  }
 });
-
+}
+function setKeybindStatus(message,isError=false){
+const element=$('keybindStatus');
+if(!element)return;
+element.textContent=message;
+element.style.color=isError?'#ff7772':'var(--muted)';
+}
+async function loadKeybinds(user=currentAuthUser){
+const requestVersion=++keybindLoadVersion;
+if(!user?.id){
+userKeybinds={...DEFAULT_KEYBINDS};
+updateKeybindBadges();
+setKeybindStatus('Signed out · using default keybindings.');
+return userKeybinds;
+}
+setKeybindStatus('Loading keybindings from your account…');
+try{
+const {data,error}=await supabase
+.from('user_keybinds')
+.select('keybinds')
+.eq('user_id',user.id)
+.maybeSingle();
+if(requestVersion!==keybindLoadVersion)return userKeybinds;
+if(currentAuthUser?.id!==user.id)return userKeybinds;
+if(error){
+console.error('Could not load cloud keybindings:',error);
+userKeybinds={...DEFAULT_KEYBINDS};
+updateKeybindBadges();
+setKeybindStatus('Could not load cloud keybindings. Check your connection and database permissions.',true);
+return userKeybinds;
+}
+if(data?.keybinds){
+userKeybinds=normalizeKeybinds(data.keybinds);
+updateKeybindBadges();
+setKeybindStatus('Keybindings loaded from your Supabase account.');
+return userKeybinds;
+}
+userKeybinds={...DEFAULT_KEYBINDS};
+updateKeybindBadges();
+setKeybindStatus('No saved keybindings found · using defaults.');
+return userKeybinds;
+}catch(error){
+if(requestVersion!==keybindLoadVersion)return userKeybinds;
+console.error('Keybinding load failed:',error);
+userKeybinds={...DEFAULT_KEYBINDS};
+updateKeybindBadges();
+setKeybindStatus('Unable to connect to cloud keybindings.',true);
+return userKeybinds;
+}
+}
+async function initializeCloudKeybinds(){
+try{
+const {data,error}=await supabase.auth.getUser();
+if(error)throw error;
+currentAuthUser=data?.user||null;
+await loadKeybinds(currentAuthUser);
+}catch(error){
+console.error('Could not identify signed-in user:',error);
+currentAuthUser=null;
+userKeybinds={...DEFAULT_KEYBINDS};
+updateKeybindBadges();
+setKeybindStatus('Signed out · using default keybindings.');
+}
+supabase.auth.onAuthStateChange((_event,session)=>{
+currentAuthUser=session?.user||null;
+queueMicrotask(()=>{
+loadKeybinds(currentAuthUser);
+});
+});
+}
+initializeCloudKeybinds();
+/* =========================================================
+MODEL VIEWER
+========================================================= */
+transform.addEventListener('dragging-changed',e=>{
+controls.enabled=!e.value;
+if(!e.value&&transform.object){
+const activeObj=transform.object;
+const partName=activeObj.userData.mmPartName;
+const initialTransform=initial.get(partName);
+const initialWPos=initialWorld.get(partName);
+if(initialTransform&&initialWPos){
+const currentWPos=activeObj.getWorldPosition(new THREE.Vector3());
+if(currentWPos.distanceTo(initialWPos)<.015){
+activeObj.position.copy(initialTransform.position);
+activeObj.quaternion.copy(initialTransform.quaternion);
+activeObj.scale.copy(initialTransform.scale);
+updateInspector();
+}
+}
+}
+});
 transform.addEventListener('objectChange',()=>updateInspector());
-
 const isOuterName=n=>/^(Bodywork \/ (?!engine cover inner|inner lining|miscellaneous)|Nose cone \/|Intakes \/)/.test(n);
 const CLUTTER=/^(Cockpit|Rear mechanical|Floor|Sidepods|Engine|Exhaust|Gearbox|Cooling|Chassis)$/;
 const sanitizeName=n=>String(n).replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');
-
 function setStatus(s){$('status').textContent=s;}
 function setLoading(v){$('loading').style.display=v?'grid':'none';}
-
 function showError(e){
-  console.error(e);
-  setLoading(false);
-  $('error').textContent=`Could not load model: ${e?.message||e}.`;
-  setStatus('Awaiting model file.');
+console.error(e);
+setLoading(false);
+$('error').textContent=`Could not load model: ${e?.message||e}.`;
+setStatus('Awaiting model file.');
 }
-
 function nameFor(o){
-  let n=o;
-
-  while(n&&n!==gltfRoot){
-    if(n.userData&&n.userData.mmPartName)return n.userData.mmPartName;
-    if(n.name&&partObjects.has(n.name))return n.name;
-    n=n.parent;
-  }
-
-  return null;
+let n=o;
+while(n&&n!==gltfRoot){
+if(n.userData&&n.userData.mmPartName)return n.userData.mmPartName;
+if(n.name&&partObjects.has(n.name))return n.name;
+n=n.parent;
 }
-
+return null;
+}
 function selectedPart(){return parts[selectedId]||null;}
-
 /* =========================================================
-   CLIPPING PLANE MANAGEMENT
-   ========================================================= */
-
+CLIPPING PLANE MANAGEMENT
+========================================================= */
 /*
-  Each slider's maximum value represents its original,
-  unclipped position.
-
-  At that position the corresponding plane is removed from
-  every material's clippingPlanes array. This is important:
-  simply moving the plane away is not enough when parts are
-  exploded or transformed.
+Each slider's maximum value represents its original,
+unclipped position.
+At that position the corresponding plane is removed from
+every material's clippingPlanes array. This is important:
+simply moving the plane away is not enough when parts are
+exploded or transformed.
 */
-
 function isClipAxisActive(axis){
-  const slider=$('clip'+axis);
-  if(!slider)return false;
-
-  const value=Number(slider.value);
-  const max=Number(slider.max);
-  const step=Math.abs(Number(slider.step)||0);
-
-  return value<max-Math.max(step*.5,1e-8);
+const slider=$('clip'+axis);
+if(!slider)return false;
+const value=Number(slider.value);
+const max=Number(slider.max);
+const step=Math.abs(Number(slider.step)||0);
+return value<max-Math.max(step*.5,1e-8);
 }
-
 function getActiveClipPlanes(){
-  const active=[];
-
-  ['X','Y','Z'].forEach((axis,index)=>{
-    if(isClipAxisActive(axis)){
-      active.push(clipPlanes[index]);
-    }
-  });
-
-  return active;
+const active=[];
+['X','Y','Z'].forEach((axis,index)=>{
+if(isClipAxisActive(axis)){
+active.push(clipPlanes[index]);
 }
-
+});
+return active;
+}
 function refreshMaterialClipping(){
-  const activePlanes=getActiveClipPlanes();
-
-  if(!gltfRoot)return;
-
-  gltfRoot.traverse(object=>{
-    if(!object.isMesh)return;
-
-    const materials=Array.isArray(object.material)
-      ?object.material
-      :[object.material];
-
-    materials.forEach(material=>{
-      if(!material)return;
-
-      material.clippingPlanes=activePlanes;
-      material.clipShadows=activePlanes.length>0;
-      material.needsUpdate=true;
-    });
-  });
+const activePlanes=getActiveClipPlanes();
+if(!gltfRoot)return;
+gltfRoot.traverse(object=>{
+if(!object.isMesh)return;
+const materials=Array.isArray(object.material)
+?object.material
+:[object.material];
+materials.forEach(material=>{
+if(!material)return;
+material.clippingPlanes=activePlanes;
+material.clipShadows=activePlanes.length>0;
+material.needsUpdate=true;
+});
+});
 }
-
 function updateClipAxis(axis,index){
-  const slider=$('clip'+axis);
-  const label=$('clip'+axis+'Val');
-
-  const value=Number(slider.value);
-  const max=Number(slider.max);
-  const min=Number(slider.min);
-  const step=Math.abs(Number(slider.step)||0);
-
-  clipPlanes[index].constant=value;
-
-  const active=value<max-Math.max(step*.5,1e-8);
-
-  label.textContent=active
-    ?value.toFixed(2)+'m'
-    :'Off';
-
-  // Keep the plane's constant at the slider position, but
-  // remove it from materials when it is back at its maximum.
-  refreshMaterialClipping();
+const slider=$('clip'+axis);
+const label=$('clip'+axis+'Val');
+const value=Number(slider.value);
+const max=Number(slider.max);
+const min=Number(slider.min);
+const step=Math.abs(Number(slider.step)||0);
+clipPlanes[index].constant=value;
+const active=value<max-Math.max(step*.5,1e-8);
+label.textContent=active
+?value.toFixed(2)+'m'
+:'Off';
+// Keep the plane's constant at the slider position, but
+// remove it from materials when it is back at its maximum.
+refreshMaterialClipping();
 }
-
 function resetClipping(){
-  ['X','Y','Z'].forEach((axis,index)=>{
-    const slider=$('clip'+axis);
-    slider.value=slider.max;
-    clipPlanes[index].constant=Number(slider.max);
-    $('clip'+axis+'Val').textContent='Off';
-  });
-
-  refreshMaterialClipping();
+['X','Y','Z'].forEach((axis,index)=>{
+const slider=$('clip'+axis);
+slider.value=slider.max;
+clipPlanes[index].constant=Number(slider.max);
+$('clip'+axis+'Val').textContent='Off';
+});
+refreshMaterialClipping();
 }
-
 function updateInspector(){
-  const p=selectedPart();
-
-  $('partName').textContent=p?.name||'No component selected';
-  $('dimX').textContent=Number.isFinite(p?.dimensions?.[0])?p.dimensions[0].toFixed(2):'—';
-  $('dimY').textContent=Number.isFinite(p?.dimensions?.[1])?p.dimensions[1].toFixed(2):'—';
-  $('dimZ').textContent=Number.isFinite(p?.dimensions?.[2])?p.dimensions[2].toFixed(2):'—';
-
-  $('bounds').textContent=p
-    ?`X ${p.min?.[0]?.toFixed(2)} → ${p.max?.[0]?.toFixed(2)} · Y ${p.min?.[1]?.toFixed(2)} → ${p.max?.[1]?.toFixed(2)} · Z ${p.min?.[2]?.toFixed(2)} → ${p.max?.[2]?.toFixed(2)} mm · ${(p.triangles||0).toLocaleString()} triangles.`
-    :'X = nose-tail; Y = lateral; Z = vertical.';
-
-  const obj=p?partObjects.get(p.name):null;
-
-  if(p&&obj){
-    const w=obj.getWorldPosition(new THREE.Vector3());
-    const w0=initialWorld.get(p.name)||w;
-    const d=w.clone().sub(w0).multiplyScalar(1000);
-
-    $('displacement').textContent=`Moved: X ${d.x.toFixed(1)}, Y ${d.y.toFixed(1)}, Z ${d.z.toFixed(1)} mm`;
-  }else{
-    $('displacement').textContent='No component selected.';
-  }
+const p=selectedPart();
+$('partName').textContent=p?.name||'No component selected';
+$('dimX').textContent=Number.isFinite(p?.dimensions?.[0])?p.dimensions[0].toFixed(2):'—';
+$('dimY').textContent=Number.isFinite(p?.dimensions?.[1])?p.dimensions[1].toFixed(2):'—';
+$('dimZ').textContent=Number.isFinite(p?.dimensions?.[2])?p.dimensions[2].toFixed(2):'—';
+$('bounds').textContent=p
+?`X ${p.min?.[0]?.toFixed(2)} → ${p.max?.[0]?.toFixed(2)} · Y ${p.min?.[1]?.toFixed(2)} → ${p.max?.[1]?.toFixed(2)} · Z ${p.min?.[2]?.toFixed(2)} → ${p.max?.[2]?.toFixed(2)} mm · ${(p.triangles||0).toLocaleString()} triangles.`
+:'X = nose-tail; Y = lateral; Z = vertical.';
+const obj=p?partObjects.get(p.name):null;
+if(p&&obj){
+const w=obj.getWorldPosition(new THREE.Vector3());
+const w0=initialWorld.get(p.name)||w;
+const d=w.clone().sub(w0).multiplyScalar(1000);
+$('displacement').textContent=`Moved: X ${d.x.toFixed(1)}, Y ${d.y.toFixed(1)}, Z ${d.z.toFixed(1)} mm`;
+}else{
+$('displacement').textContent='No component selected.';
 }
-
+}
 function updateSelectionHighlight(){
-  for(const p of parts){
-    const o=partObjects.get(p.name);
-    if(!o)continue;
-
-    const sel=p.id===selectedId;
-
-    o.traverse(n=>{
-      if(!n.isMesh)return;
-
-      (Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{
-        if(!m||!m.emissive)return;
-
-        if(m.userData.mmEH===undefined){
-          m.userData.mmEH=m.emissive.getHex();
-          m.userData.mmEI=m.emissiveIntensity;
-        }
-
-        if(sel){
-          m.emissive.setHex(0xe10600);
-          m.emissiveIntensity=.6;
-        }else{
-          m.emissive.setHex(m.userData.mmEH);
-          m.emissiveIntensity=m.userData.mmEI;
-        }
-      });
-    });
-  }
+for(const p of parts){
+const o=partObjects.get(p.name);
+if(!o)continue;
+const sel=p.id===selectedId;
+o.traverse(n=>{
+if(!n.isMesh)return;
+(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{
+if(!m||!m.emissive)return;
+if(m.userData.mmEH===undefined){
+m.userData.mmEH=m.emissive.getHex();
+m.userData.mmEI=m.emissiveIntensity;
 }
-
+if(sel){
+m.emissive.setHex(0xe10600);
+m.emissiveIntensity=.6;
+}else{
+m.emissive.setHex(m.userData.mmEH);
+m.emissiveIntensity=m.userData.mmEI;
+}
+});
+});
+}
+}
 function selectPart(id){
-  selectedId=(Number.isInteger(id)&&id>=0&&id<parts.length)?id:-1;
-  const p=selectedPart();
-
-  if(p){
-    $('part').value=p.name;
-    $('assembly').value=assemblyFilter;
-  }else{
-    $('part').value='';
-  }
-
-  const obj=p?partObjects.get(p.name):null;
-
-  if(obj&&!partLocked)transform.attach(obj);
-  else transform.detach();
-
-  updateInspector();
-  updateSelectionHighlight();
+selectedId=(Number.isInteger(id)&&id>=0&&id<parts.length)?id:-1;
+const p=selectedPart();
+if(p){
+$('part').value=p.name;
+$('assembly').value=assemblyFilter;
+}else{
+$('part').value='';
 }
-
+const obj=p?partObjects.get(p.name):null;
+if(obj&&!partLocked)transform.attach(obj);
+else transform.detach();
+updateInspector();
+updateSelectionHighlight();
+}
 function visiblePart(p){
-  const isFrame=p.assembly==='Construction framework';
-
-  if(display==='framework')return isFrame;
-  if(display==='exterior')return !isFrame;
-  if(display==='xray')return isFrame||!(CLUTTER.test(p.assembly)&&!/windscreen/i.test(p.name));
-
-  return true;
+const isFrame=p.assembly==='Construction framework';
+if(display==='framework')return isFrame;
+if(display==='exterior')return !isFrame;
+if(display==='xray')return isFrame||!(CLUTTER.test(p.assembly)&&!/windscreen/i.test(p.name));
+return true;
 }
-
 function applyVisibility(){
-  for(const p of parts){
-    const o=partObjects.get(p.name);
-    if(!o)continue;
-
-    o.visible=visiblePart(p)&&(!isolated||p.id===selectedId)&&(!assemblyFilter||p.assembly===assemblyFilter);
-
-    const ghost=display==='xray'&&isOuterName(p.name);
-    const glass=clearGlass&&/windscreen/i.test(p.name);
-    const key=ghost?'g'+bodyOpacity:glass?'c':'n';
-
-    o.traverse(n=>{
-      if(!n.isMesh)return;
-
-      if(!n.userData.mmBaseMaterials){
-        n.userData.mmBaseMaterials=(Array.isArray(n.material)?n.material:[n.material]).map(m=>{
-          const clone=m.clone();
-          clone.clippingPlanes=[];
-          clone.clipShadows=false;
-          return clone;
-        });
-      }
-
-      if(n.userData.mmKey===key){
-        const current=Array.isArray(n.material)?n.material:[n.material];
-        current.forEach(m=>{
-          if(m){
-            m.clippingPlanes=getActiveClipPlanes();
-            m.clipShadows=getActiveClipPlanes().length>0;
-          }
-        });
-        return;
-      }
-
-      n.userData.mmKey=key;
-      const old=Array.isArray(n.material)?n.material:[n.material];
-
-      const activePlanes=getActiveClipPlanes();
-
-      const mats=n.userData.mmBaseMaterials.map(base=>{
-        const m=base.clone();
-        m.clippingPlanes=activePlanes;
-        m.clipShadows=activePlanes.length>0;
-
-        if(ghost){
-          m.transparent=true;
-          m.opacity=bodyOpacity;
-          m.depthWrite=false;
-        }else if(glass){
-          m.transparent=true;
-          m.opacity=.16;
-          m.depthWrite=false;
-        }
-
-        m.needsUpdate=true;
-        return m;
-      });
-
-      n.material=Array.isArray(n.material)?mats:mats[0];
-
-      old.forEach(m=>{
-        if(!n.userData.mmBaseMaterials.includes(m))m.dispose();
-      });
-    });
-  }
-
-  document.querySelectorAll('[data-display]').forEach(b=>{
-    const active=b.dataset.display===display;
-    b.classList.toggle('primary',active);
-    b.setAttribute('aria-pressed',String(active));
-  });
-
-  updateSelectionHighlight();
+for(const p of parts){
+const o=partObjects.get(p.name);
+if(!o)continue;
+o.visible=visiblePart(p)&&(!isolated||p.id===selectedId)&&(!assemblyFilter||p.assembly===assemblyFilter);
+const ghost=display==='xray'&&isOuterName(p.name);
+const glass=clearGlass&&/windscreen/i.test(p.name);
+const key=ghost?'g'+bodyOpacity:glass?'c':'n';
+o.traverse(n=>{
+if(!n.isMesh)return;
+if(!n.userData.mmBaseMaterials){
+n.userData.mmBaseMaterials=(Array.isArray(n.material)?n.material:[n.material]).map(m=>{
+const clone=m.clone();
+clone.clippingPlanes=[];
+clone.clipShadows=false;
+return clone;
+});
 }
-
+if(n.userData.mmKey===key){
+const current=Array.isArray(n.material)?n.material:[n.material];
+current.forEach(m=>{
+if(m){
+m.clippingPlanes=getActiveClipPlanes();
+m.clipShadows=getActiveClipPlanes().length>0;
+}
+});
+return;
+}
+n.userData.mmKey=key;
+const old=Array.isArray(n.material)?n.material:[n.material];
+const activePlanes=getActiveClipPlanes();
+const mats=n.userData.mmBaseMaterials.map(base=>{
+const m=base.clone();
+m.clippingPlanes=activePlanes;
+m.clipShadows=activePlanes.length>0;
+if(ghost){
+m.transparent=true;
+m.opacity=bodyOpacity;
+m.depthWrite=false;
+}else if(glass){
+m.transparent=true;
+m.opacity=.16;
+m.depthWrite=false;
+}
+m.needsUpdate=true;
+return m;
+});
+n.material=Array.isArray(n.material)?mats:mats[0];
+old.forEach(m=>{
+if(!n.userData.mmBaseMaterials.includes(m))m.dispose();
+});
+});
+}
+document.querySelectorAll('[data-display]').forEach(b=>{
+const active=b.dataset.display===display;
+b.classList.toggle('primary',active);
+b.setAttribute('aria-pressed',String(active));
+});
+updateSelectionHighlight();
+}
 function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
 }
-
 function updateLists(){
-  const assemblies=[...new Set(parts.map(p=>p.assembly).filter(Boolean))].sort();
-
-  $('assembly').innerHTML='<option value="">All assemblies</option>'+assemblies.map(a=>`<option>${escapeHtml(a)}</option>`).join('');
-  $('assembly').value=assemblyFilter;
-
-  $('part').innerHTML='<option value="">Select a part</option>'+parts
-    .filter(p=>!assemblyFilter||p.assembly===assemblyFilter)
-    .map(p=>`<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`)
-    .join('');
-
-  if(selectedPart())$('part').value=selectedPart().name;
+const assemblies=[...new Set(parts.map(p=>p.assembly).filter(Boolean))].sort();
+$('assembly').innerHTML='<option value="">All assemblies</option>'+assemblies.map(a=>`<option>${escapeHtml(a)}</option>`).join('');
+$('assembly').value=assemblyFilter;
+$('part').innerHTML='<option value="">Select a part</option>'+parts
+.filter(p=>!assemblyFilter||p.assembly===assemblyFilter)
+.map(p=>`<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`)
+.join('');
+if(selectedPart())$('part').value=selectedPart().name;
 }
-
 function fitView(){
-  if(!gltfRoot)return;
-
-  const box=new THREE.Box3();
-
-  for(const p of parts){
-    const o=partObjects.get(p.name);
-    if(o&&o.visible)box.expandByObject(o);
-  }
-
-  if(box.isEmpty())box.setFromObject(gltfRoot);
-
-  const size=box.getSize(new THREE.Vector3());
-  const center=box.getCenter(new THREE.Vector3());
-  const maxDim=Math.max(size.x,size.y,size.z);
-
-  controls.target.copy(center);
-  camera.position.copy(center).add(new THREE.Vector3(maxDim*1.65,maxDim*1.05,maxDim*2.15));
-  camera.near=Math.max(maxDim/1000,.001);
-  camera.far=maxDim*100;
-  camera.updateProjectionMatrix();
-  controls.update();
+if(!gltfRoot)return;
+const box=new THREE.Box3();
+for(const p of parts){
+const o=partObjects.get(p.name);
+if(o&&o.visible)box.expandByObject(o);
 }
-
+if(box.isEmpty())box.setFromObject(gltfRoot);
+const size=box.getSize(new THREE.Vector3());
+const center=box.getCenter(new THREE.Vector3());
+const maxDim=Math.max(size.x,size.y,size.z);
+controls.target.copy(center);
+camera.position.copy(center).add(new THREE.Vector3(maxDim*1.65,maxDim*1.05,maxDim*2.15));
+camera.near=Math.max(maxDim/1000,.001);
+camera.far=maxDim*100;
+camera.updateProjectionMatrix();
+controls.update();
+}
 function makeScaleRows(){
-  if(!gltfRoot)return;
-
-  const box=new THREE.Box3().setFromObject(gltfRoot);
-  const s=box.getSize(new THREE.Vector3());
-  const mm=[s.z*1000,s.x*1000,s.y*1000];
-
-  $('scaleRows').innerHTML=[
-    ['Length X',metadata?.target_dimensions_mm?.[0]??'—',mm[0]],
-    ['Width Y',metadata?.target_dimensions_mm?.[1]??'—',mm[1]],
-    ['Height Z',metadata?.target_dimensions_mm?.[2]??'—',mm[2]]
-  ].map(r=>`<tr><td>${r[0]}</td><td>${typeof r[1]==='number'?r[1].toFixed(1):r[1]}</td><td>${r[2].toFixed(1)}</td></tr>`).join('');
+if(!gltfRoot)return;
+const box=new THREE.Box3().setFromObject(gltfRoot);
+const s=box.getSize(new THREE.Vector3());
+const mm=[s.z*1000,s.x*1000,s.y*1000];
+$('scaleRows').innerHTML=[
+['Length X',metadata?.target_dimensions_mm?.[0]??'—',mm[0]],
+['Width Y',metadata?.target_dimensions_mm?.[1]??'—',mm[1]],
+['Height Z',metadata?.target_dimensions_mm?.[2]??'—',mm[2]]
+].map(r=>`<tr><td>${r[0]}</td><td>${typeof r[1]==='number'?r[1].toFixed(1):r[1]}</td><td>${r[2].toFixed(1)}</td></tr>`).join('');
 }
-
 function cacheInitialCenters(){
-  initialCenters.clear();
-  if(!gltfRoot)return;
-
-  gltfRoot.updateMatrixWorld(true);
-
-  for(const [name,obj] of partObjects){
-    const box=new THREE.Box3().setFromObject(obj);
-    initialCenters.set(name,box.getCenter(new THREE.Vector3()));
-  }
+initialCenters.clear();
+if(!gltfRoot)return;
+gltfRoot.updateMatrixWorld(true);
+for(const [name,obj] of partObjects){
+const box=new THREE.Box3().setFromObject(obj);
+initialCenters.set(name,box.getCenter(new THREE.Vector3()));
 }
-
+}
 function setupParts(){
-  partObjects.clear();
-  initial.clear();
-  initialWorld.clear();
-
-  gltfRoot.updateMatrixWorld(true);
-
-  const byName=new Map(parts.map((p,i)=>[p.name,i]));
-  const bySan=new Map(parts.map((p,i)=>[sanitizeName(p.name),i]));
-
-  const resolve=o=>{
-    const id=o.userData&&o.userData.partId;
-    if(Number.isInteger(id)&&parts[id])return id;
-    if(byName.has(o.name))return byName.get(o.name);
-    if(bySan.has(o.name))return bySan.get(o.name);
-
-    const m=/^(.*)_\d+$/.exec(o.name||'');
-    if(m&&bySan.has(m[1]))return bySan.get(m[1]);
-
-    return -1;
-  };
-
-  const register=(id,o)=>{
-    const p=parts[id];
-
-    o.traverse(n=>{
-      if(n.isMesh)n.userData.mmPartName=p.name;
-    });
-
-    if(partObjects.has(p.name))return;
-
-    partObjects.set(p.name,o);
-
-    initial.set(p.name,{
-      position:o.position.clone(),
-      quaternion:o.quaternion.clone(),
-      scale:o.scale.clone()
-    });
-
-    initialWorld.set(p.name,o.getWorldPosition(new THREE.Vector3()));
-  };
-
-  const visit=o=>{
-    const id=o===gltfRoot?-1:resolve(o);
-
-    if(id>=0){
-      register(id,o);
-      return;
-    }
-
-    for(const c of o.children)visit(c);
-  };
-
-  visit(gltfRoot);
-  cacheInitialCenters();
-
-  const box=new THREE.Box3().setFromObject(gltfRoot);
-  const min=box.min,max=box.max;
-
-  ['X','Y','Z'].forEach((axis,i)=>{
-    const slider=$('clip'+axis);
-    const minVal=min.getComponent(i);
-    const maxVal=max.getComponent(i);
-
-    slider.min=minVal;
-    slider.max=maxVal;
-    slider.step=Math.max((maxVal-minVal)/200,0.000001);
-    slider.value=maxVal;
-
-    clipPlanes[i].constant=maxVal;
-    $('clip'+axis+'Val').textContent='Off';
-  });
-
-  updateLists();
-  applyVisibility();
-  refreshMaterialClipping();
-  makeScaleRows();
-
-  $('triPill').textContent=parts.reduce((s,p)=>s+(p.triangles||0),0).toLocaleString()+' triangles';
+partObjects.clear();
+initial.clear();
+initialWorld.clear();
+gltfRoot.updateMatrixWorld(true);
+const byName=new Map(parts.map((p,i)=>[p.name,i]));
+const bySan=new Map(parts.map((p,i)=>[sanitizeName(p.name),i]));
+const resolve=o=>{
+const id=o.userData&&o.userData.partId;
+if(Number.isInteger(id)&&parts[id])return id;
+if(byName.has(o.name))return byName.get(o.name);
+if(bySan.has(o.name))return bySan.get(o.name);
+const m=/^(.*)_\d+$/.exec(o.name||'');
+if(m&&bySan.has(m[1]))return bySan.get(m[1]);
+return -1;
+};
+const register=(id,o)=>{
+const p=parts[id];
+o.traverse(n=>{
+if(n.isMesh)n.userData.mmPartName=p.name;
+});
+if(partObjects.has(p.name))return;
+partObjects.set(p.name,o);
+initial.set(p.name,{
+position:o.position.clone(),
+quaternion:o.quaternion.clone(),
+scale:o.scale.clone()
+});
+initialWorld.set(p.name,o.getWorldPosition(new THREE.Vector3()));
+};
+const visit=o=>{
+const id=o===gltfRoot?-1:resolve(o);
+if(id>=0){
+register(id,o);
+return;
 }
-
+for(const c of o.children)visit(c);
+};
+visit(gltfRoot);
+cacheInitialCenters();
+const box=new THREE.Box3().setFromObject(gltfRoot);
+const min=box.min,max=box.max;
+['X','Y','Z'].forEach((axis,i)=>{
+const slider=$('clip'+axis);
+const minVal=min.getComponent(i);
+const maxVal=max.getComponent(i);
+slider.min=minVal;
+slider.max=maxVal;
+slider.step=Math.max((maxVal-minVal)/200,0.000001);
+slider.value=maxVal;
+clipPlanes[i].constant=maxVal;
+$('clip'+axis+'Val').textContent='Off';
+});
+updateLists();
+applyVisibility();
+refreshMaterialClipping();
+makeScaleRows();
+$('triPill').textContent=parts.reduce((s,p)=>s+(p.triangles||0),0).toLocaleString()+' triangles';
+}
 function deepVisible(o){
-  for(let n=o;n;n=n.parent){
-    if(!n.visible)return false;
-  }
-  return true;
+for(let n=o;n;n=n.parent){
+if(!n.visible)return false;
 }
-
+return true;
+}
 function isGhost(p){
-  return (display==='xray'&&isOuterName(p.name))||(clearGlass&&/windscreen/i.test(p.name));
+return (display==='xray'&&isOuterName(p.name))||(clearGlass&&/windscreen/i.test(p.name));
 }
-
 function clearMeasurements(){
-  measurePoints=[];
-  measureMarkers.forEach(m=>scene.remove(m));
-  measureMarkers=[];
-
-  if(measureLine){
-    scene.remove(measureLine);
-    measureLine=null;
-  }
-
-  $('measureResult').textContent='Click two surface points.';
+measurePoints=[];
+measureMarkers.forEach(m=>scene.remove(m));
+measureMarkers=[];
+if(measureLine){
+scene.remove(measureLine);
+measureLine=null;
 }
-
+$('measureResult').textContent='Click two surface points.';
+}
 function handleCanvasClick(e){
-  if(!gltfRoot)return;
-
-  const rect=canvas.getBoundingClientRect();
-  pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
-  pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
-
-  camera.updateMatrixWorld(true);
-  gltfRoot.updateMatrixWorld(true);
-  raycaster.setFromCamera(pointer,camera);
-
-  if(measureMode){
-    const meshes=[];
-
-    gltfRoot.traverse(o=>{
-      if(o.isMesh&&deepVisible(o))meshes.push(o);
-    });
-
-    const hits=raycaster.intersectObjects(meshes,false);
-
-    if(hits.length>0){
-      const pt=hits[0].point;
-      measurePoints.push(pt);
-
-      const marker=new THREE.Mesh(
-        new THREE.SphereGeometry(.005,16,16),
-        new THREE.MeshBasicMaterial({color:0x00f0ff})
-      );
-
-      marker.position.copy(pt);
-      scene.add(marker);
-      measureMarkers.push(marker);
-
-      if(measurePoints.length===1){
-        $('measureResult').textContent='Point 1 set. Click second point.';
-      }else if(measurePoints.length===2){
-        const distMm=measurePoints[0].distanceTo(measurePoints[1])*1000;
-        $('measureResult').textContent=`Distance: ${distMm.toFixed(1)} mm`;
-
-        measureLine=new THREE.Line(
-          new THREE.BufferGeometry().setFromPoints(measurePoints),
-          new THREE.LineBasicMaterial({color:0xffffff,linewidth:3})
-        );
-
-        scene.add(measureLine);
-      }else{
-        clearMeasurements();
-        measurePoints.push(pt);
-
-        const marker2=new THREE.Mesh(
-          new THREE.SphereGeometry(.005,16,16),
-          new THREE.MeshBasicMaterial({color:0x00f0ff})
-        );
-
-        marker2.position.copy(pt);
-        scene.add(marker2);
-        measureMarkers.push(marker2);
-
-        $('measureResult').textContent='Point 1 set. Click second point.';
-      }
-    }
-
-    return;
-  }
-
-  const meshes=[];
-
-  gltfRoot.traverse(o=>{
-    if(o.isMesh&&deepVisible(o))meshes.push(o);
-  });
-
-  const hits=raycaster.intersectObjects(meshes,false);
-  let fallback=-1;
-
-  for(const hit of hits){
-    const name=nameFor(hit.object);
-    if(!name)continue;
-
-    const id=parts.findIndex(p=>p.name===name);
-    if(id<0)continue;
-
-    if(isGhost(parts[id])){
-      if(fallback<0)fallback=id;
-      continue;
-    }
-
-    selectPart(id);
-    return;
-  }
-
-  selectPart(fallback);
+if(!gltfRoot)return;
+const rect=canvas.getBoundingClientRect();
+pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+camera.updateMatrixWorld(true);
+gltfRoot.updateMatrixWorld(true);
+raycaster.setFromCamera(pointer,camera);
+if(measureMode){
+const meshes=[];
+gltfRoot.traverse(o=>{
+if(o.isMesh&&deepVisible(o))meshes.push(o);
+});
+const hits=raycaster.intersectObjects(meshes,false);
+if(hits.length>0){
+const pt=hits[0].point;
+measurePoints.push(pt);
+const marker=new THREE.Mesh(
+new THREE.SphereGeometry(.005,16,16),
+new THREE.MeshBasicMaterial({color:0x00f0ff})
+);
+marker.position.copy(pt);
+scene.add(marker);
+measureMarkers.push(marker);
+if(measurePoints.length===1){
+$('measureResult').textContent='Point 1 set. Click second point.';
+}else if(measurePoints.length===2){
+const distMm=measurePoints[0].distanceTo(measurePoints[1])*1000;
+$('measureResult').textContent=`Distance: ${distMm.toFixed(1)} mm`;
+measureLine=new THREE.Line(
+new THREE.BufferGeometry().setFromPoints(measurePoints),
+new THREE.LineBasicMaterial({color:0xffffff,linewidth:3})
+);
+scene.add(measureLine);
+}else{
+clearMeasurements();
+measurePoints.push(pt);
+const marker2=new THREE.Mesh(
+new THREE.SphereGeometry(.005,16,16),
+new THREE.MeshBasicMaterial({color:0x00f0ff})
+);
+marker2.position.copy(pt);
+scene.add(marker2);
+measureMarkers.push(marker2);
+$('measureResult').textContent='Point 1 set. Click second point.';
 }
-
+}
+return;
+}
+const meshes=[];
+gltfRoot.traverse(o=>{
+if(o.isMesh&&deepVisible(o))meshes.push(o);
+});
+const hits=raycaster.intersectObjects(meshes,false);
+let fallback=-1;
+for(const hit of hits){
+const name=nameFor(hit.object);
+if(!name)continue;
+const id=parts.findIndex(p=>p.name===name);
+if(id<0)continue;
+if(isGhost(parts[id])){
+if(fallback<0)fallback=id;
+continue;
+}
+selectPart(id);
+return;
+}
+selectPart(fallback);
+}
 canvas.addEventListener('click',handleCanvasClick);
-
 async function loadModel(modelFileOrUrl){
-  setLoading(true);
-  $('error').textContent='';
-  $('progress').value=0;
-  $('loadingProgress').value=0;
-  setStatus('Loading 3D model…');
-
-  try{
-    const loader=new GLTFLoader();
-    let result;
-
-    if(modelFileOrUrl instanceof File){
-      const url=URL.createObjectURL(modelFileOrUrl);
-
-      try{
-        result=await loader.loadAsync(url);
-      }finally{
-        URL.revokeObjectURL(url);
-      }
-    }else{
-      result=await loader.loadAsync(modelFileOrUrl,e=>{
-        if(e.total){
-          const v=e.loaded/e.total*100;
-          $('progress').value=v;
-          $('loadingProgress').value=v;
-        }
-      });
-    }
-
-    if(gltfRoot)scene.remove(gltfRoot);
-
-    transform.detach();
-    gltfRoot=result.scene;
-    scene.add(gltfRoot);
-
-    metadata=result.parser?.json?.extras?.dimensionInspector||result.userData?.dimensionInspector||null;
-    parts=metadata?.parts||[];
-
-    if(!parts.length){
-      parts=[];
-
-      gltfRoot.traverse(o=>{
-        if(o.isMesh){
-          const box=new THREE.Box3().setFromObject(o);
-          const size=box.getSize(new THREE.Vector3());
-
-          const tri=o.geometry?.index
-            ?o.geometry.index.count/3
-            :(o.geometry?.attributes?.position?.count||0)/3;
-
-          parts.push({
-            id:parts.length,
-            name:o.name||`Component ${parts.length+1}`,
-            assembly:'Uncategorised',
-            min:[box.min.z*1000,box.min.x*1000,box.min.y*1000],
-            max:[box.max.z*1000,box.max.x*1000,box.max.y*1000],
-            dimensions:[size.z*1000,size.x*1000,size.y*1000],
-            triangles:Math.round(tri)
-          });
-        }
-      });
-    }
-
-    setupParts();
-
-    selectedId=-1;
-    isolated=false;
-    display='exterior';
-    assemblyFilter='';
-
-    applyVisibility();
-    updateLists();
-    resetClipping();
-    fitView();
-
-    $('explodeSlider').value=0;
-    $('explodeLabel').textContent='0%';
-    $('loadingProgress').value=100;
-    $('progress').value=100;
-
-    setStatus(`${partObjects.size} of ${parts.length} components selectable.`);
-    setLoading(false);
-
-  }catch(e){
-    showError(e);
-  }
+setLoading(true);
+$('error').textContent='';
+$('progress').value=0;
+$('loadingProgress').value=0;
+setStatus('Loading 3D model…');
+try{
+const loader=new GLTFLoader();
+let result;
+if(modelFileOrUrl instanceof File){
+const url=URL.createObjectURL(modelFileOrUrl);
+try{
+result=await loader.loadAsync(url);
+}finally{
+URL.revokeObjectURL(url);
 }
-
+}else{
+result=await loader.loadAsync(modelFileOrUrl,e=>{
+if(e.total){
+const v=e.loaded/e.total*100;
+$('progress').value=v;
+$('loadingProgress').value=v;
+}
+});
+}
+if(gltfRoot)scene.remove(gltfRoot);
+transform.detach();
+gltfRoot=result.scene;
+scene.add(gltfRoot);
+metadata=result.parser?.json?.extras?.dimensionInspector||result.userData?.dimensionInspector||null;
+parts=metadata?.parts||[];
+if(!parts.length){
+parts=[];
+gltfRoot.traverse(o=>{
+if(o.isMesh){
+const box=new THREE.Box3().setFromObject(o);
+const size=box.getSize(new THREE.Vector3());
+const tri=o.geometry?.index
+?o.geometry.index.count/3
+:(o.geometry?.attributes?.position?.count||0)/3;
+parts.push({
+id:parts.length,
+name:o.name||`Component ${parts.length+1}`,
+assembly:'Uncategorised',
+min:[box.min.z*1000,box.min.x*1000,box.min.y*1000],
+max:[box.max.z*1000,box.max.x*1000,box.max.y*1000],
+dimensions:[size.z*1000,size.x*1000,size.y*1000],
+triangles:Math.round(tri)
+});
+}
+});
+}
+setupParts();
+selectedId=-1;
+isolated=false;
+display='exterior';
+assemblyFilter='';
+applyVisibility();
+updateLists();
+resetClipping();
+fitView();
+$('explodeSlider').value=0;
+$('explodeLabel').textContent='0%';
+$('loadingProgress').value=100;
+$('progress').value=100;
+setStatus(`${partObjects.size} of ${parts.length} components selectable.`);
+setLoading(false);
+}catch(e){
+showError(e);
+}
+}
 const urlParams=new URLSearchParams(window.location.search);
 const modelParam=urlParams.get('model');
-
 let initialModelUrl='./mclaren-mp4-4.glb';
-
 if(modelParam){
-  initialModelUrl=`./${modelParam}.glb`;
-  $('modelTitle').textContent=modelParam.replace(/-/g,' ').toUpperCase();
+initialModelUrl=`./${modelParam}.glb`;
+$('modelTitle').textContent=modelParam.replace(/-/g,' ').toUpperCase();
 }
-
 loadModel(initialModelUrl);
-
 /* =========================================================
-   VIEWER CONTROLS
-   ========================================================= */
-
+VIEWER CONTROLS
+========================================================= */
 $('reload').onclick=()=>loadModel(initialModelUrl);
-
 $('file').onchange=e=>{
-  const f=e.target.files?.[0];
-  if(f)loadModel(f);
-  e.target.value='';
+const f=e.target.files?.[0];
+if(f)loadModel(f);
+e.target.value='';
 };
-
 $('assembly').onchange=e=>{
-  assemblyFilter=e.target.value;
-  updateLists();
-  applyVisibility();
-  fitView();
+assemblyFilter=e.target.value;
+updateLists();
+applyVisibility();
+fitView();
 };
-
 $('part').onchange=e=>{
-  const id=parts.findIndex(p=>p.name===e.target.value);
-  selectPart(id);
+const id=parts.findIndex(p=>p.name===e.target.value);
+selectPart(id);
 };
-
 document.querySelectorAll('[data-display]').forEach(b=>{
-  b.onclick=()=>{
-    display=b.dataset.display;
-    applyVisibility();
-    fitView();
-  };
+b.onclick=()=>{
+display=b.dataset.display;
+applyVisibility();
+fitView();
+};
 });
-
 $('opacity').oninput=e=>{
-  bodyOpacity=+e.target.value/100;
-  $('opacityLabel').textContent=e.target.value+'%';
-
-  if(display==='xray')applyVisibility();
+bodyOpacity=+e.target.value/100;
+$('opacityLabel').textContent=e.target.value+'%';
+if(display==='xray')applyVisibility();
 };
-
 $('clearGlass').onchange=e=>{
-  clearGlass=e.target.checked;
-  applyVisibility();
+clearGlass=e.target.checked;
+applyVisibility();
 };
-
 $('explodeSlider').oninput=e=>{
-  const val=+e.target.value/100;
-  $('explodeLabel').textContent=e.target.value+'%';
-
-  if(initialCenters.size===0)cacheInitialCenters();
-
-  const modelCenter=new THREE.Vector3(0,.35,0);
-
-  for(const [name,obj] of partObjects){
-    const initPos=initial.get(name);
-    const initCenter=initialCenters.get(name);
-
-    if(!initPos||!initCenter)continue;
-
-    const dir=initCenter.clone().sub(modelCenter).normalize();
-
-    if(dir.lengthSq()===0)dir.set(0,0,1);
-
-    obj.position.copy(initPos.position).add(dir.multiplyScalar(val*.6));
-  }
-
-  updateInspector();
+const val=+e.target.value/100;
+$('explodeLabel').textContent=e.target.value+'%';
+if(initialCenters.size===0)cacheInitialCenters();
+const modelCenter=new THREE.Vector3(0,.35,0);
+for(const [name,obj] of partObjects){
+const initPos=initial.get(name);
+const initCenter=initialCenters.get(name);
+if(!initPos||!initCenter)continue;
+const dir=initCenter.clone().sub(modelCenter).normalize();
+if(dir.lengthSq()===0)dir.set(0,0,1);
+obj.position.copy(initPos.position).add(dir.multiplyScalar(val*.6));
+}
+updateInspector();
 };
-
 $('clipX').oninput=()=>updateClipAxis('X',0);
 $('clipY').oninput=()=>updateClipAxis('Y',1);
 $('clipZ').oninput=()=>updateClipAxis('Z',2);
-
 $('measureBtn').onclick=()=>{
-  measureMode=!measureMode;
-  $('measureBtn').textContent=measureMode?'Disable Measurement':'Point-to-Point';
-  $('measureBtn').classList.toggle('primary',measureMode);
-  clearMeasurements();
+measureMode=!measureMode;
+$('measureBtn').textContent=measureMode?'Disable Measurement':'Point-to-Point';
+$('measureBtn').classList.toggle('primary',measureMode);
+clearMeasurements();
 };
-
 $('isolate').onclick=()=>{
-  if(selectedId>=0){
-    isolated=true;
-    applyVisibility();
-    fitView();
-  }
+if(selectedId>=0){
+isolated=true;
+applyVisibility();
+fitView();
+}
 };
-
 $('showAll').onclick=()=>{
-  isolated=false;
-  assemblyFilter='';
-  updateLists();
-  applyVisibility();
-  fitView();
+isolated=false;
+assemblyFilter='';
+updateLists();
+applyVisibility();
+fitView();
 };
-
 $('return').onclick=()=>{
-  if(selectedId>=0){
-    const p=parts[selectedId];
-    const o=partObjects.get(p.name);
-    const s=initial.get(p.name);
-
-    if(o&&s){
-      o.position.copy(s.position);
-      o.quaternion.copy(s.quaternion);
-      o.scale.copy(s.scale);
-      updateInspector();
-    }
-  }
+if(selectedId>=0){
+const p=parts[selectedId];
+const o=partObjects.get(p.name);
+const s=initial.get(p.name);
+if(o&&s){
+o.position.copy(s.position);
+o.quaternion.copy(s.quaternion);
+o.scale.copy(s.scale);
+updateInspector();
+}
+}
 };
-
 $('reassemble').onclick=()=>{
-  for(const [n,o] of partObjects){
-    const s=initial.get(n);
-
-    if(s){
-      o.position.copy(s.position);
-      o.quaternion.copy(s.quaternion);
-      o.scale.copy(s.scale);
-    }
-  }
-
-  isolated=false;
-  assemblyFilter='';
-
-  updateLists();
-  applyVisibility();
-  fitView();
-
-  $('explodeSlider').value=0;
-  $('explodeLabel').textContent='0%';
-  updateInspector();
+for(const [n,o] of partObjects){
+const s=initial.get(n);
+if(s){
+o.position.copy(s.position);
+o.quaternion.copy(s.quaternion);
+o.scale.copy(s.scale);
+}
+}
+isolated=false;
+assemblyFilter='';
+updateLists();
+applyVisibility();
+fitView();
+$('explodeSlider').value=0;
+$('explodeLabel').textContent='0%';
+updateInspector();
 };
-
 function setPartLock(locked){
-  partLocked=!!locked;
-
-  const b=$('partLock');
-  b.innerHTML='Part Lock: '+(partLocked?'ON':'OFF')+' <span class="kbd-badge" data-action="toggle_lock">'+userKeybinds.toggle_lock.toUpperCase()+'</span>';
-
-  b.classList.toggle('primary',partLocked);
-  b.setAttribute('aria-pressed',String(partLocked));
-
-  $('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
-
-  const p=selectedPart();
-  const obj=p?partObjects.get(p.name):null;
-
-  if(partLocked)transform.detach();
-  else if(obj)transform.attach(obj);
+partLocked=!!locked;
+const b=$('partLock');
+b.innerHTML='Part Lock: '+(partLocked?'ON':'OFF')+' <span class="kbd-badge" data-action="toggle_lock">'+userKeybinds.toggle_lock.toUpperCase()+'</span>';
+b.classList.toggle('primary',partLocked);
+b.setAttribute('aria-pressed',String(partLocked));
+$('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
+const p=selectedPart();
+const obj=p?partObjects.get(p.name):null;
+if(partLocked)transform.detach();
+else if(obj)transform.attach(obj);
 }
-
 $('partLock').onclick=()=>setPartLock(!partLocked);
-
 /* =========================================================
-   SAVED LAYOUTS
-   Existing localStorage layout behaviour is preserved.
-   ========================================================= */
-
+SAVED LAYOUTS
+Existing localStorage layout behaviour is preserved.
+========================================================= */
 $('saveLayout').onclick=async()=>{
-  const {data,error}=await supabase.auth.getUser();
-  const email=data?.user?.email;
-
-  if(error||!email){
-    alert('Please sign in on the Account page to save layouts.');
-    return;
-  }
-
-  const layoutData={};
-
-  for(const [name,obj] of partObjects){
-    layoutData[name]={
-      pos:[obj.position.x,obj.position.y,obj.position.z],
-      rot:[obj.quaternion.x,obj.quaternion.y,obj.quaternion.z,obj.quaternion.w]
-    };
-  }
-
-  const timestamp=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-
-  localStorage.setItem(
-    `mm_layout_${email}_${modelParam||'mp4-4'}_${timestamp}`,
-    JSON.stringify(layoutData)
-  );
-
-  $('layoutStatus').textContent='Layout saved!';
-};
-
-$('loadLayout').onclick=async()=>{
-  const {data,error}=await supabase.auth.getUser();
-  const email=data?.user?.email;
-
-  if(error||!email){
-    alert('Please sign in on the Account page to load layouts.');
-    return;
-  }
-
-  const list=$('modalLayoutList');
-  list.innerHTML='';
-
-  let count=0;
-
-  for(let i=0;i<localStorage.length;i++){
-    const key=localStorage.key(i);
-
-    if(key&&key.startsWith(`mm_layout_${email}_${modelParam||'mp4-4'}`)){
-      count++;
-
-      const layoutName=key.split('_').slice(3).join('_');
-      const div=document.createElement('div');
-
-      div.className='layout-choice';
-      div.innerHTML=`<span>${escapeHtml(layoutName)}</span><button class="primary" style="padding:4px 8px;font-size:10px;">Load</button>`;
-
-      div.querySelector('button').onclick=()=>{
-        const saved=localStorage.getItem(key);
-
-        if(saved){
-          try{
-            const layoutData=JSON.parse(saved);
-
-            for(const [name,data] of Object.entries(layoutData)){
-              const obj=partObjects.get(name);
-
-              if(obj){
-                obj.position.fromArray(data.pos);
-                obj.quaternion.fromArray(data.rot);
-              }
-            }
-
-            $('explodeSlider').value=0;
-            $('explodeLabel').textContent='0%';
-            updateInspector();
-
-            $('layoutStatus').textContent='Layout loaded!';
-            $('layoutModal').classList.remove('open');
-
-          }catch(err){
-            console.error('Could not load saved layout:',err);
-            $('layoutStatus').textContent='Could not load this layout.';
-          }
-        }
-      };
-
-      list.appendChild(div);
-    }
-  }
-
-  if(count===0){
-    list.innerHTML='<p style="color:var(--muted);font-size:11px;">No saved layouts for this model.</p>';
-  }
-
-  $('layoutModal').classList.add('open');
-};
-
-$('modalClose').onclick=()=>$('layoutModal').classList.remove('open');
-
-/* =========================================================
-   KEYBOARD SHORTCUTS
-   ========================================================= */
-
-window.addEventListener('keydown',e=>{
-  const target=e.target;
-
-  if(
-    target instanceof HTMLElement&&
-    (
-      target.isContentEditable||
-      ['INPUT','SELECT','TEXTAREA'].includes(target.tagName)
-    )
-  )return;
-
-  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
-
-  const keyPressed=e.key.toLowerCase();
-
-  if(keyPressed==='escape'){
-    selectPart(-1);
-    clearMeasurements();
-
-    if(measureMode)$('measureBtn').click();
-
-    return;
-  }
-
-  const matches=action=>userKeybinds[action]===keyPressed;
-
-  if(matches('isolate')&&selectedId>=0){
-    isolated=!isolated;
-    applyVisibility();
-    fitView();
-  }else if(matches('fit')){
-    fitView();
-  }else if(matches('toggle_lock')){
-    setPartLock(!partLocked);
-  }else if(matches('reassemble')){
-    $('reassemble').click();
-  }else if(matches('measure')){
-    $('measureBtn').click();
-  }else if(matches('mode_exterior')){
-    document.querySelector('[data-display="exterior"]').click();
-  }else if(matches('mode_xray')){
-    document.querySelector('[data-display="xray"]').click();
-  }else if(matches('mode_framework')){
-    document.querySelector('[data-display="framework"]').click();
-  }else if(matches('view_front')){
-    $('camFront').click();
-  }else if(matches('view_side')){
-    $('camSide').click();
-  }else if(matches('view_top')){
-    $('camTop').click();
-  }else if(matches('view_iso')){
-    $('camIso').click();
-  }else if(matches('toggle_glass')){
-    $('clearGlass').click();
-  }
-});
-
-/* =========================================================
-   CAMERA PRESETS
-   ========================================================= */
-
-function setCameraPosition(pos,target){
-  camera.position.copy(pos);
-  controls.target.copy(target);
-  controls.update();
+const {data,error}=await supabase.auth.getUser();
+const email=data?.user?.email;
+if(error||!email){
+alert('Please sign in on the Account page to save layouts.');
+return;
 }
-
-$('camFront').onclick=()=>setCameraPosition(
-  new THREE.Vector3(0,.4,2.5),
-  new THREE.Vector3(0,.35,0)
-);
-
-$('camSide').onclick=()=>setCameraPosition(
-  new THREE.Vector3(2.5,.4,0),
-  new THREE.Vector3(0,.35,0)
-);
-
-$('camTop').onclick=()=>setCameraPosition(
-  new THREE.Vector3(0,3,.01),
-  new THREE.Vector3(0,.35,0)
-);
-
-$('camIso').onclick=()=>setCameraPosition(
-  new THREE.Vector3(1.7,1.05,2.4),
-  new THREE.Vector3(0,.35,0)
-);
-
-/* =========================================================
-   CSV EXPORT
-   ========================================================= */
-
-$('export').onclick=()=>{
-  const rows=[
-    ['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],
-    ...parts.map(p=>[
-      p.name,
-      p.assembly,
-      ...(p.dimensions||['','','']),
-      p.triangles||0
-    ])
-  ];
-
-  const csv=rows.map(r=>
-    r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')
-  ).join('\n');
-
-  const a=document.createElement('a');
-  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  a.href=url;
-  a.download='model-dimensions.csv';
-  a.click();
-
-  URL.revokeObjectURL(url);
+const layoutData={};
+for(const [name,obj] of partObjects){
+layoutData[name]={
+pos:[obj.position.x,obj.position.y,obj.position.z],
+rot:[obj.quaternion.x,obj.quaternion.y,obj.quaternion.z,obj.quaternion.w]
 };
-
+}
+const timestamp=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+localStorage.setItem(
+`mm_layout_${email}_${modelParam||'mp4-4'}_${timestamp}`,
+JSON.stringify(layoutData)
+);
+$('layoutStatus').textContent='Layout saved!';
+};
+$('loadLayout').onclick=async()=>{
+const {data,error}=await supabase.auth.getUser();
+const email=data?.user?.email;
+if(error||!email){
+alert('Please sign in on the Account page to load layouts.');
+return;
+}
+const list=$('modalLayoutList');
+list.innerHTML='';
+let count=0;
+for(let i=0;i<localStorage.length;i++){
+const key=localStorage.key(i);
+if(key&&key.startsWith(`mm_layout_${email}_${modelParam||'mp4-4'}`)){
+count++;
+const layoutName=key.split('_').slice(3).join('_');
+const div=document.createElement('div');
+div.className='layout-choice';
+div.innerHTML=`<span>${escapeHtml(layoutName)}</span><button class="primary" style="padding:4px 8px;font-size:10px;">Load</button>`;
+div.querySelector('button').onclick=()=>{
+const saved=localStorage.getItem(key);
+if(saved){
+try{
+const layoutData=JSON.parse(saved);
+for(const [name,data] of Object.entries(layoutData)){
+const obj=partObjects.get(name);
+if(obj){
+obj.position.fromArray(data.pos);
+obj.quaternion.fromArray(data.rot);
+}
+}
+$('explodeSlider').value=0;
+$('explodeLabel').textContent='0%';
+updateInspector();
+$('layoutStatus').textContent='Layout loaded!';
+$('layoutModal').classList.remove('open');
+}catch(err){
+console.error('Could not load saved layout:',err);
+$('layoutStatus').textContent='Could not load this layout.';
+}
+}
+};
+list.appendChild(div);
+}
+}
+if(count===0){
+list.innerHTML='<p style="color:var(--muted);font-size:11px;">No saved layouts for this model.</p>';
+}
+$('layoutModal').classList.add('open');
+};
+$('modalClose').onclick=()=>$('layoutModal').classList.remove('open');
 /* =========================================================
-   RESIZE AND RENDER LOOP
-   ========================================================= */
-
-const resizeObserver=new ResizeObserver(()=>{
-  const w=viewport.clientWidth;
-  const h=viewport.clientHeight;
-
-  if(!w||!h)return;
-
-  renderer.setSize(w,h,false);
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
+KEYBOARD SHORTCUTS
+========================================================= */
+window.addEventListener('keydown',e=>{
+const target=e.target;
+if(
+target instanceof HTMLElement&&
+(
+target.isContentEditable||
+['INPUT','SELECT','TEXTAREA'].includes(target.tagName)
+)
+)return;
+if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+const keyPressed=e.key.toLowerCase();
+if(keyPressed==='escape'){
+selectPart(-1);
+clearMeasurements();
+if(measureMode)$('measureBtn').click();
+return;
+}
+const matches=action=>userKeybinds[action]===keyPressed;
+if(matches('isolate')&&selectedId>=0){
+isolated=!isolated;
+applyVisibility();
+fitView();
+}else if(matches('fit')){
+fitView();
+}else if(matches('toggle_lock')){
+setPartLock(!partLocked);
+}else if(matches('reassemble')){
+$('reassemble').click();
+}else if(matches('measure')){
+$('measureBtn').click();
+}else if(matches('mode_exterior')){
+document.querySelector('[data-display="exterior"]').click();
+}else if(matches('mode_xray')){
+document.querySelector('[data-display="xray"]').click();
+}else if(matches('mode_framework')){
+document.querySelector('[data-display="framework"]').click();
+}else if(matches('view_front')){
+$('camFront').click();
+}else if(matches('view_side')){
+$('camSide').click();
+}else if(matches('view_top')){
+$('camTop').click();
+}else if(matches('view_iso')){
+$('camIso').click();
+}else if(matches('toggle_glass')){
+$('clearGlass').click();
+}
 });
-
+/* =========================================================
+CAMERA PRESETS
+========================================================= */
+function setCameraPosition(pos,target){
+camera.position.copy(pos);
+controls.target.copy(target);
+controls.update();
+}
+$('camFront').onclick=()=>setCameraPosition(
+new THREE.Vector3(0,.4,2.5),
+new THREE.Vector3(0,.35,0)
+);
+$('camSide').onclick=()=>setCameraPosition(
+new THREE.Vector3(2.5,.4,0),
+new THREE.Vector3(0,.35,0)
+);
+$('camTop').onclick=()=>setCameraPosition(
+new THREE.Vector3(0,3,.01),
+new THREE.Vector3(0,.35,0)
+);
+$('camIso').onclick=()=>setCameraPosition(
+new THREE.Vector3(1.7,1.05,2.4),
+new THREE.Vector3(0,.35,0)
+);
+/* =========================================================
+CSV EXPORT
+========================================================= */
+$('export').onclick=()=>{
+const rows=[
+['Component','Assembly','Length X mm','Width Y mm','Height Z mm','Triangles'],
+...parts.map(p=>[
+p.name,
+p.assembly,
+...(p.dimensions||['','','']),
+p.triangles||0
+])
+];
+const csv=rows.map(r=>
+r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')
+).join('\n');
+const a=document.createElement('a');
+const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+a.href=url;
+a.download='model-dimensions.csv';
+a.click();
+URL.revokeObjectURL(url);
+};
+/* =========================================================
+RESIZE AND RENDER LOOP
+========================================================= */
+const resizeObserver=new ResizeObserver(()=>{
+const w=viewport.clientWidth;
+const h=viewport.clientHeight;
+if(!w||!h)return;
+renderer.setSize(w,h,false);
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+});
 resizeObserver.observe(viewport);
-
 renderer.setAnimationLoop(()=>{
-  controls.update();
-  renderer.render(scene,camera);
+controls.update();
+renderer.render(scene,camera);
 });
 </script>
 </body>
