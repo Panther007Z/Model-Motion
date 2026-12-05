@@ -432,6 +432,10 @@
       box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
     }
 
+    .password-input-wrap{display:flex;align-items:center;gap:8px;position:relative}
+    .password-input-wrap input{flex:1;min-width:0;padding-right:14px}
+    .password-visibility-btn{flex:0 0 auto;min-width:66px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.055);color:#cbd0d9;font:700 .76rem var(--font-sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+    .password-visibility-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
     .password-strength{margin:12px 0 18px;padding:15px 16px 14px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
     .password-strength-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .password-strength-copy{display:flex;flex-direction:column;gap:3px}
@@ -1158,14 +1162,17 @@
 
           <div class="field">
             <label for="newPassInput">New Password</label>
-            <input
-              type="password"
-              id="newPassInput"
-              required
-              minlength="6"
-              placeholder="Enter new password"
-              autocomplete="new-password"
-            />
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="newPassInput"
+                required
+                minlength="6"
+                placeholder="Enter new password"
+                autocomplete="new-password"
+              />
+              <button type="button" class="password-visibility-btn" id="togglePasswordVisibility" aria-controls="newPassInput" aria-pressed="false">Show</button>
+            </div>
           </div>
 
           <div class="password-strength" id="passwordStrength" data-strength="empty" aria-live="polite">
@@ -2348,11 +2355,17 @@
       const meter = $('passwordStrength');
       const segments = [...lights.querySelectorAll('[data-rev-light]')];
 
+      // Use explicit character tests so digits are detected reliably.
+      const hasDigit = /[0-9]/.test(password);
+      const hasSymbol = /[^A-Za-z0-9]/.test(password);
+      const hasLowercase = /[a-z]/.test(password);
+      const hasUppercase = /[A-Z]/.test(password);
+
       const checks = {
         length12: password.length >= 12,
-        mixedCase: /[a-z]/.test(password) && /[A-Z]/.test(password),
-        number: /\\d/.test(password),
-        symbol: /[^A-Za-z0-9]/.test(password)
+        mixedCase: hasLowercase && hasUppercase,
+        number: hasDigit,
+        symbol: hasSymbol
       };
 
       Object.entries(checks).forEach(([name, passed]) => {
@@ -2363,23 +2376,23 @@
         }
       });
 
-      // Build the 12-light rev counter progressively rather than adding
-      // three lights at a time for each completed requirement.
-      const hasLowercase = /[a-z]/.test(password);
-      const hasUppercase = /[A-Z]/.test(password);
-      const lengthPoints = Math.min(6, Math.floor(password.length / 2));
-      const casePoints = Number(hasLowercase) + Number(hasUppercase);
-      const numberPoints = /\\d/.test(password) ? 2 : 0;
-      const symbolPoints = /[^A-Za-z0-9]/.test(password) ? 2 : 0;
-      const activeCount = Math.min(12, lengthPoints + casePoints + numberPoints + symbolPoints);
+      // The meter fills in single-light increments. Length contributes
+      // gradually, while character variety adds smaller increments.
+      const lengthPoints = Math.min(7, Math.floor(password.length * 7 / 12));
+      const varietyPoints =
+        Number(hasLowercase) +
+        Number(hasUppercase) +
+        Number(hasDigit) * 2 +
+        Number(hasSymbol) * 2;
+      const activeCount = Math.min(12, lengthPoints + varietyPoints);
 
-      const labels = [
+      const stages = [
         { threshold: 9, text: 'GO', strength: 'strong' },
         { threshold: 6, text: 'GET SET', strength: 'good' },
         { threshold: 3, text: 'HOLD YOUR MARKS', strength: 'fair' },
         { threshold: 0, text: 'START YOUR ENGINES', strength: password ? 'weak' : 'empty' }
       ];
-      const stage = labels.find(item => activeCount >= item.threshold);
+      const stage = stages.find(item => activeCount >= item.threshold);
 
       label.textContent = stage.text;
       meter.dataset.strength = stage.strength;
@@ -2396,6 +2409,17 @@
         : completed + ' of 4 requirements met. Complete the remaining checks above.';
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
+
+    $('togglePasswordVisibility').addEventListener('click', () => {
+      const input = $('newPassInput');
+      const button = $('togglePasswordVisibility');
+      const isVisible = input.type === 'text';
+
+      input.type = isVisible ? 'password' : 'text';
+      button.textContent = isVisible ? 'Show' : 'Hide';
+      button.setAttribute('aria-pressed', String(!isVisible));
+      input.focus();
+    });
 
     // ==========================================
     // PASSWORD UPDATE
