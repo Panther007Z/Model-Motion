@@ -876,6 +876,39 @@
 .password-strength[data-strength="good"] .password-strength-heading{border-color:transparent!important;box-shadow:none!important}
 @media(max-width:520px){.password-strength{padding:10px!important}.password-rev-lights{gap:clamp(3px,1vw,5px)!important;padding:8px 0 10px!important}.password-rev-light{width:clamp(14px,4.4vw,18px)!important;height:clamp(14px,4.4vw,18px)!important;flex-basis:clamp(14px,4.4vw,18px)!important}}
 
+
+/* Final spacing pass: keep the stage label close to the LEDs and collapse empty status rows. */
+.password-strength{
+  margin:6px 0 7px!important;
+  padding:7px 12px 7px!important;
+}
+.password-strength-heading{
+  min-height:0!important;
+  margin:0!important;
+  line-height:1!important;
+}
+.password-strength-state{
+  line-height:1.15!important;
+  font-size:.66rem!important;
+}
+.password-rev-lights{
+  padding:5px 3px 6px!important;
+  margin:0!important;
+}
+.password-checks{
+  margin-top:1px!important;
+}
+#passError:empty,
+#passSuccess:empty{
+  display:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+#updateAccessKeyBtn{
+  margin-top:0!important;
+}
+
 </style>
 
   <script>
