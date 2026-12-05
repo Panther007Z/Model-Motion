@@ -443,9 +443,22 @@
     .password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,13px);padding:14px 4px 12px}
     .password-rev-light{display:block;width:clamp(11px,2.1vw,15px);height:clamp(11px,2.1vw,15px);flex:0 0 auto;border-radius:50%;background:#272b32;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 2px rgba(0,0,0,.2);opacity:.48;transition:background .18s ease,box-shadow .18s ease,opacity .18s ease,transform .18s ease}
     .password-rev-light:nth-child(-n+3){--rev-color:#f0443e}
-    .password-rev-light:nth-child(n+4):nth-child(-n+5){--rev-color:#ff812b}
-    .password-rev-light:nth-child(n+6):nth-child(-n+8){--rev-color:#ffd43b}
-    .password-rev-light:nth-child(n+9){--rev-color:#42d879}
+    .password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff812b}
+    .password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffd43b}
+    .password-rev-light:nth-child(n+10){--rev-color:#42d879}
+    .password-rev-light{border-color:color-mix(in srgb,var(--rev-color) 72%,#252932);transition:background .22s ease,box-shadow .22s ease,opacity .22s ease,transform .22s ease,border-color .22s ease}
+    .password-rev-light:nth-child(1){transition-delay:0ms}
+    .password-rev-light:nth-child(2){transition-delay:25ms}
+    .password-rev-light:nth-child(3){transition-delay:50ms}
+    .password-rev-light:nth-child(4){transition-delay:75ms}
+    .password-rev-light:nth-child(5){transition-delay:100ms}
+    .password-rev-light:nth-child(6){transition-delay:125ms}
+    .password-rev-light:nth-child(7){transition-delay:150ms}
+    .password-rev-light:nth-child(8){transition-delay:175ms}
+    .password-rev-light:nth-child(9){transition-delay:200ms}
+    .password-rev-light:nth-child(10){transition-delay:225ms}
+    .password-rev-light:nth-child(11){transition-delay:250ms}
+    .password-rev-light:nth-child(12){transition-delay:275ms}
     .password-rev-light.active{background:var(--rev-color);border-color:color-mix(in srgb,var(--rev-color) 75%,white);opacity:1;transform:translateY(-1px);box-shadow:0 0 7px color-mix(in srgb,var(--rev-color) 70%,transparent),0 0 16px color-mix(in srgb,var(--rev-color) 28%,transparent),inset 0 1px 1px rgba(255,255,255,.5)}
     .password-rev-scale{letter-spacing:.09em}
     .password-strength p{margin:9px 0 0;font-size:.7rem;line-height:1.45;color:#858b96}
@@ -2338,10 +2351,9 @@
       const checks = {
         length12: password.length >= 12,
         mixedCase: /[a-z]/.test(password) && /[A-Z]/.test(password),
-        number: /\d/.test(password),
+        number: /\\d/.test(password),
         symbol: /[^A-Za-z0-9]/.test(password)
       };
-      const score = Object.values(checks).filter(Boolean).length;
 
       Object.entries(checks).forEach(([name, passed]) => {
         const item = meter.querySelector('[data-check="' + name + '"]');
@@ -2351,29 +2363,37 @@
         }
       });
 
-      if (!password) {
-        label.textContent = 'START UR ENGINES';
-        meter.dataset.strength = 'empty';
-        segments.forEach(segment => segment.classList.remove('active'));
-        lights.setAttribute('aria-label', 'No password entered');
-        hint.textContent = 'Enter a password to see which requirements are met.';
-        return;
-      }
+      // Build the 12-light rev counter progressively rather than adding
+      // three lights at a time for each completed requirement.
+      const hasLowercase = /[a-z]/.test(password);
+      const hasUppercase = /[A-Z]/.test(password);
+      const lengthPoints = Math.min(6, Math.floor(password.length / 2));
+      const casePoints = Number(hasLowercase) + Number(hasUppercase);
+      const numberPoints = /\\d/.test(password) ? 2 : 0;
+      const symbolPoints = /[^A-Za-z0-9]/.test(password) ? 2 : 0;
+      const activeCount = Math.min(12, lengthPoints + casePoints + numberPoints + symbolPoints);
 
-      const strength = score === 0 ? 'weak' : score === 1 ? 'fair' : score === 2 ? 'good' : 'strong';
-      const labels = {weak:'START UR ENGINES',fair:'ON UR MARKS',good:'GET SET',strong:'GO'};
-      const activeCount = score === 0 ? 0 : score * 3;
+      const labels = [
+        { threshold: 9, text: 'GO', strength: 'strong' },
+        { threshold: 6, text: 'GET SET', strength: 'good' },
+        { threshold: 3, text: 'HOLD YOUR MARKS', strength: 'fair' },
+        { threshold: 0, text: 'START YOUR ENGINES', strength: password ? 'weak' : 'empty' }
+      ];
+      const stage = labels.find(item => activeCount >= item.threshold);
 
-      label.textContent = labels[strength];
-      meter.dataset.strength = strength;
+      label.textContent = stage.text;
+      meter.dataset.strength = stage.strength;
+
       segments.forEach((segment, index) => {
         segment.classList.toggle('active', index < activeCount);
       });
-      lights.setAttribute('aria-label', labels[strength] + ' password strength');
 
-      hint.textContent = score === 4
+      lights.setAttribute('aria-label', activeCount + ' of 12 shift lights illuminated');
+
+      const completed = Object.values(checks).filter(Boolean).length;
+      hint.textContent = completed === 4
         ? 'All four requirements are met.'
-        : score + ' of 4 requirements met. Complete the remaining checks above.';
+        : completed + ' of 4 requirements met. Complete the remaining checks above.';
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
 
