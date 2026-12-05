@@ -1848,7 +1848,9 @@ main{max-width:1440px;padding:42px 36px 80px}
       searchClearBtn.addEventListener('click',()=>{
         searchInput.value='';
         searchClearBtn.classList.remove('visible');
-        closeSearch();
+        searchPopup.style.display='none';
+        searchPopup.replaceChildren();
+        searchInput.setAttribute('aria-expanded','false');
         searchInput.focus();
       });
     }
