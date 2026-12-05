@@ -1199,6 +1199,23 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 @media(max-width:720px){.explore-main{padding:34px 20px 22px}.explore-intro{align-items:flex-start}.explore-index{display:none}.featured-model-panel{grid-template-columns:1fr}.featured-model-copy{padding:27px 22px 22px}.featured-model-copy h2{font-size:2.8rem}.featured-model-visual{min-height:270px;padding:20px}.featured-model-visual img{max-height:225px}.feature-facts{gap:20px}.explore-section-heading{align-items:flex-start;flex-direction:column}.explore-section-heading>p{text-align:left}.capability-grid{grid-template-columns:1fr 1fr}.explore-bottom{align-items:flex-start;flex-direction:column;padding:23px}.collection-link{width:100%}.explore-footer{flex-wrap:wrap}.explore-footer span:nth-child(2){display:none}}
 @media(max-width:470px){.capability-grid{grid-template-columns:1fr}.capability-card{min-height:250px}.feature-facts{gap:16px}.feature-facts span{font-size:.55rem}.feature-actions{width:100%}.feature-primary,.feature-secondary{flex:1}.explore-intro h2{font-size:1.8rem}}
 
+
+/* Match the shared Library header dimensions and search control */
+.nav-links{gap:32px}
+.nav-item{font-size:.88rem;font-weight:600}
+.search-pill{position:relative;width:275px;height:43px;padding:0 15px;gap:11px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+.search-pill:hover{background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.15)}
+.search-pill:focus-within{background:#11141b;border-color:color-mix(in srgb,var(--accent) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+.search-icon{width:17px;height:17px;color:#9299a7}
+.search-pill:focus-within .search-icon{color:var(--accent)}
+.search-pill input{font-size:.79rem;font-weight:600}
+.search-clear{width:25px;height:25px;min-height:0;padding:0;position:static;white-space:normal;flex-shrink:0;display:none;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:#aab0bb;cursor:pointer}
+.search-clear.visible{display:grid}
+.search-clear:hover{color:#fff;background:rgba(255,255,255,.14)}
+.search-clear svg{width:13px;height:13px}
+.search-results-popup{top:calc(100% + 12px);right:52px;width:325px;max-height:390px;border-radius:17px;padding:8px}
+@media(max-width:820px){.nav-links,.search-pill{display:none}}
+
 </style>
 
   <script>
