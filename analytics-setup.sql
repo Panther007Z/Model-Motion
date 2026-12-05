@@ -100,10 +100,8 @@ begin
   select pg_catalog.jsonb_build_object(
     'period_days', greatest(1, least(coalesce(p_days, 30), 90)),
     'metrics', pg_catalog.jsonb_build_object(
-      'unique_visitors', (
-        select count(distinct e.visitor_id)
-        from public.mm_analytics_events e
-        where e.event_name = 'page_view' and e.page <> 'admin' and e.created_at >= v_since
+      'total_accounts', (
+        select count(*) from auth.users
       ),
       'explore_visitors', (
         select count(distinct e.visitor_id)
@@ -117,8 +115,8 @@ begin
       ),
       'registrations', (
         select count(*)
-        from public.mm_analytics_events e
-        where e.event_name = 'signup_completed' and e.created_at >= v_since
+        from auth.users u
+        where u.created_at >= v_since
       ),
       'avg_viewer_seconds', coalesce((
         select pg_catalog.round(pg_catalog.avg(e.duration_seconds))::integer
