@@ -436,6 +436,17 @@
       border-color: rgba(225, 6, 0, 0.5);
     }
 
+    .password-strength{margin:10px 0 16px}
+    .password-strength-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--text-muted)}
+    .password-strength-head strong{font-size:.78rem;color:var(--text-main)}
+    .password-strength-track{height:6px;margin-top:8px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+    .password-strength-track span{display:block;width:0;height:100%;border-radius:99px;background:#737b89;transition:width .2s ease,background .2s ease}
+    .password-strength[data-strength="weak"] .password-strength-track span{background:#ef4444}
+    .password-strength[data-strength="fair"] .password-strength-track span{background:#f59e0b}
+    .password-strength[data-strength="good"] .password-strength-track span{background:#3b82f6}
+    .password-strength[data-strength="strong"] .password-strength-track span{background:#22c55e}
+    .password-strength p{margin:7px 0 0;font-size:.72rem;line-height:1.45;color:var(--text-muted)}
+
     .msg {
       font-size: 0.85rem;
       margin-bottom: 14px;
@@ -838,7 +849,7 @@
           </div>
 
           <div class="keybind-row">
-            <label for="key-measure">Measure Tool</label>
+            <label for="key-measure">Point-to-Point Measurement</label>
             <input id="key-measure" type="text" maxlength="1" data-action="measure" value="M">
           </div>
 
@@ -935,6 +946,15 @@
               placeholder="Enter new password"
               autocomplete="new-password"
             />
+          </div>
+
+          <div class="password-strength" id="passwordStrength" aria-live="polite">
+            <div class="password-strength-head">
+              <span>Password strength</span>
+              <strong id="passwordStrengthLabel">Enter a password</strong>
+            </div>
+            <div class="password-strength-track"><span id="passwordStrengthFill"></span></div>
+            <p id="passwordStrengthHint">Use at least 8 characters with a mix of character types.</p>
           </div>
 
           <div class="msg error" id="passError" role="alert"></div>
@@ -2149,6 +2169,48 @@
     }
 
     // ==========================================
+    // PASSWORD STRENGTH
+    // ==========================================
+
+    function updatePasswordStrength() {
+      const password = $('newPassInput').value;
+      const label = $('passwordStrengthLabel');
+      const fill = $('passwordStrengthFill');
+      const hint = $('passwordStrengthHint');
+      const meter = $('passwordStrength');
+
+      if (!password) {
+        label.textContent = 'Enter a password';
+        fill.style.width = '0%';
+        meter.dataset.strength = 'empty';
+        hint.textContent = 'Use at least 8 characters with a mix of character types.';
+        return;
+      }
+
+      let score = 0;
+      if (password.length >= 8) score++;
+      if (password.length >= 12) score++;
+      if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+      if (/\d/.test(password)) score++;
+      if (/[^A-Za-z0-9]/.test(password)) score++;
+
+      const strength = score <= 1 ? 'weak' : score === 2 ? 'fair' : score <= 4 ? 'good' : 'strong';
+      const labels = {weak:'Weak',fair:'Fair',good:'Good',strong:'Strong'};
+      const widths = {weak:'25%',fair:'50%',good:'75%',strong:'100%'};
+      label.textContent = labels[strength];
+      fill.style.width = widths[strength];
+      meter.dataset.strength = strength;
+
+      hint.textContent = password.length < 8
+        ? 'Add more characters. Longer passwords are generally harder to guess.'
+        : strength === 'strong'
+          ? 'Good mix of length and character types.'
+          : 'Consider adding length and a mix of uppercase, lowercase, numbers and symbols.';
+    }
+
+    $('newPassInput').addEventListener('input', updatePasswordStrength);
+
+    // ==========================================
     // PASSWORD UPDATE
     // ==========================================
 
@@ -2195,6 +2257,7 @@
         );
 
         $('newPassInput').value = '';
+        updatePasswordStrength();
 
       } catch (error) {
         console.error('Password update error:', error);
