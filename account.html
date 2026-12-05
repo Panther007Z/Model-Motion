@@ -862,6 +862,39 @@
             <input id="key-glass" type="text" maxlength="1" data-action="toggle_glass" value="G">
           </div>
 
+          <div class="keybind-row">
+            <label for="key-show-all">Show All Parts</label>
+            <input id="key-show-all" type="text" maxlength="1" data-action="show_all" value="A">
+          </div>
+          <div class="keybind-row">
+            <label for="key-return">Return Selected Part</label>
+            <input id="key-return" type="text" maxlength="1" data-action="return" value="U">
+          </div>
+          <div class="keybind-row">
+            <label for="key-front">Front Camera</label>
+            <input id="key-front" type="text" maxlength="1" data-action="view_front" value="V">
+          </div>
+          <div class="keybind-row">
+            <label for="key-side">Side Camera</label>
+            <input id="key-side" type="text" maxlength="1" data-action="view_side" value="S">
+          </div>
+          <div class="keybind-row">
+            <label for="key-top">Top Camera</label>
+            <input id="key-top" type="text" maxlength="1" data-action="view_top" value="T">
+          </div>
+          <div class="keybind-row">
+            <label for="key-iso">3/4 Camera</label>
+            <input id="key-iso" type="text" maxlength="1" data-action="view_iso" value="I">
+          </div>
+          <div class="keybind-row">
+            <label for="key-save-layout">Save User Layout</label>
+            <input id="key-save-layout" type="text" maxlength="1" data-action="save_layout" value="B">
+          </div>
+          <div class="keybind-row">
+            <label for="key-load-layout">Load User Layout</label>
+            <input id="key-load-layout" type="text" maxlength="1" data-action="load_layout" value="N">
+          </div>
+
         </div>
 
         <div style="display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap;">
@@ -1291,7 +1324,15 @@
       mode_exterior: '1',
       mode_xray: '2',
       mode_framework: '3',
-      toggle_glass: 'G'
+      toggle_glass: 'G',
+      show_all: 'A',
+      return: 'U',
+      view_front: 'V',
+      view_side: 'S',
+      view_top: 'T',
+      view_iso: 'I',
+      save_layout: 'B',
+      load_layout: 'N'
     });
 
     function getKeybindInputs() {
