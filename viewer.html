@@ -147,6 +147,10 @@ font:13px var(--font-sans);
     }
     .search-pill input::placeholder{color:#737b89;font-weight:500}
     .search-clear{
+      min-height:0;
+      padding:0;
+      position:static;
+      white-space:normal;
       width:25px;height:25px;
       flex-shrink:0;
       display:none;
@@ -353,6 +357,9 @@ text-transform:uppercase;
 margin:0 0 8px;
 }
 
+.opacity-control{display:none}
+.opacity-control.visible{display:block}
+
 .fieldlabel{
 font-size:10px;
 color:var(--muted);
@@ -427,10 +434,10 @@ outline-offset:3px;
 
 .kbd-badge{
 display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;
-padding:0 5px;margin-left:5px;border:1px solid #34445a;border-radius:5px;
-background:linear-gradient(180deg,#26364b 0%,#1a2637 100%);color:#c6d2e2;
+padding:0 5px;margin-left:5px;border:1px solid rgba(255,255,255,.14);border-radius:5px;
+background:rgba(255,255,255,.07);color:#aab0bb;
 font:700 9px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
-box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.24);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
 }
 
 .btnrow{
@@ -712,8 +719,8 @@ document.documentElement.dataset.theme=mode;
       <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
         <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
-        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--accent)"/>
-        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--accent) 70%,black)"/>
+        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--red)"/>
+        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--red) 70%,black)"/>
         <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
         <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--accent)"/>
       </svg>
@@ -722,8 +729,8 @@ document.documentElement.dataset.theme=mode;
 
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" class="nav-item">Explore</a>
-      <a href="library.html" class="nav-item active">Viewer</a>
-      <a href="viewer.html" class="nav-item">Viewer</a>
+      <a href="library.html" class="nav-item">Library</a>
+      <a href="viewer.html" class="nav-item active">Viewer</a>
     </nav>
 
     <div class="nav-actions">
@@ -945,7 +952,7 @@ image:'mp4-4-car.png'
 
 const searchInput=document.getElementById('headerSearchInput');
 const searchPopup=document.getElementById('headerSearchPopup');
-const searchClear=document.getElementById('headerSearchClear');
+const searchClear=document.getElementById('searchClearBtn');
 
 function closeSearch(){
 if(!searchPopup||!searchInput)return;
@@ -1219,6 +1226,7 @@ let isolated=false;
 let assemblyFilter='';
 let bodyOpacity=.30;
 const clearGlass=true; // Windscreen is permanently clear; no user toggle.
+const opacityControl=document.getElementById('opacityControl');
 const isInnerLiningPart=part=>/^Bodywork \/ inner lining$/i.test(part?.name||'');
 const isTagHeuerPart=part=>/tag\s*heuer/i.test(part?.name||'');
 
@@ -1756,6 +1764,8 @@ const active=button.dataset.display===display;
 button.classList.toggle('primary',active);
 button.setAttribute('aria-pressed',String(active));
 });
+
+if(opacityControl)opacityControl.classList.toggle('visible',display==='xray');
 
 updateSelectionHighlight();
 }
