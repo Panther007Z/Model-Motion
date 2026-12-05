@@ -2485,6 +2485,7 @@ applyVisibility();
 };
 
 const explosionDirections=new Map();
+let explosionScale=0;
 function buildExplosionDirections(){
 explosionDirections.clear();
 if(initialCenters.size===0)cacheInitialCenters();
@@ -2512,13 +2513,14 @@ if(/engine|gearbox|exhaust/.test(assembly))direction.z+=.22;
 direction.normalize();
 explosionDirections.set(name,direction);
 }
+explosionScale=scale;
 return scale;
 }
 function applyExplodedView(rawValue){
 const value=THREE.MathUtils.clamp(Number(rawValue)||0,0,1);
 if(initialCenters.size===0)cacheInitialCenters();
-const scale=explosionDirections.size?Math.max(...[...initialCenters.values()].map(point=>point.length())):buildExplosionDirections();
-const maxTravel=scale*.085;
+if(!explosionDirections.size)buildExplosionDirections();
+const maxTravel=explosionScale*.085;
 for(const [name,object] of partObjects){
 const saved=initial.get(name);
 const direction=explosionDirections.get(name);
