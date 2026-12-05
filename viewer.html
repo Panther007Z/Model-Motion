@@ -2496,6 +2496,7 @@ setLoading(false);
 /* Record only successfully loaded catalogue models.
    Custom GLB uploads are deliberately excluded. */
 
+let analyticsModelId='custom-upload';
 if(!(modelFileOrUrl instanceof File)){
 const loadedUrl=String(modelFileOrUrl);
 
@@ -2504,7 +2505,7 @@ loadedUrl.endsWith(`/${model.file}.glb`)||
 loadedUrl===`./${model.file}.glb`
 );
 
-const analyticsModelId=loadedCatalogModel?.file||'custom-upload';
+analyticsModelId=loadedCatalogModel?.file||'custom-upload';
 setCurrentLoadedModel(loadedCatalogModel||null);
 }else{
 setCurrentLoadedModel(null);
