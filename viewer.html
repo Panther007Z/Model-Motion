@@ -1371,7 +1371,8 @@ view_top:'t',
 view_iso:'i',
 save_layout:'b',
 load_layout:'n',
-toggle_snap:'p'
+toggle_snap:'p',
+toggle_fullscreen:'g'
 };
 
 let userKeybinds={...DEFAULT_KEYBINDS};
@@ -2892,7 +2893,7 @@ reassemble:'Reassemble model',measure:'Point-to-point measure',mode_exterior:'Ex
 mode_xray:'X-Ray display',mode_framework:'Framework display',show_all:'Show all components',
 return:'Return selected component',view_front:'Front camera',view_side:'Side camera',
 view_top:'Top camera',view_iso:'Isometric camera',save_layout:'Save layout',
-load_layout:'Load layout',toggle_snap:'Toggle part snap'
+load_layout:'Load layout',toggle_snap:'Toggle part snap',toggle_fullscreen:'Toggle fullscreen view'
 };
 function renderShortcutGuide(){
 const list=$('shortcutsList');if(!list)return;
@@ -2907,10 +2908,13 @@ function closeShortcutGuide(){shortcutsModal.classList.remove('open');$('shortcu
 $('shortcutHelpBtn').addEventListener('click',openShortcutGuide);
 $('shortcutsClose').addEventListener('click',closeShortcutGuide);
 shortcutsModal.addEventListener('click',event=>{if(event.target===shortcutsModal)closeShortcutGuide();});
-$('fullscreenBtn').addEventListener('click',async()=>{
-try{if(document.fullscreenElement)await document.exitFullscreen();else await mainViewer.requestFullscreen();}
-catch(error){console.warn('Fullscreen unavailable:',error);}
-});
+async function toggleViewerFullscreen(){
+try{
+if(document.fullscreenElement)await document.exitFullscreen();
+else await mainViewer.requestFullscreen();
+}catch(error){console.warn('Fullscreen unavailable:',error);}
+}
+$('fullscreenBtn').addEventListener('click',toggleViewerFullscreen);
 document.addEventListener('fullscreenchange',()=>{
 const active=!!document.fullscreenElement;
 $('fullscreenBtn').textContent=active?'×':'⛶';
@@ -2938,8 +2942,28 @@ window.addEventListener('resize',()=>{if(window.innerWidth>640)closeMobilePanels
 ------------------------------------------------------- */
 
 window.addEventListener('keydown',event=>{
-const target=event.target;
+const keyPressed=event.key.toLowerCase();
 
+// Prioritise the open guide, including when its close button has focus.
+if(shortcutsModal.classList.contains('open')){
+if(keyPressed==='escape'||keyPressed==='esc'){
+event.preventDefault();
+event.stopPropagation();
+event.stopImmediatePropagation();
+closeShortcutGuide();
+return;
+}
+if(keyPressed==='/'){
+event.preventDefault();
+event.stopPropagation();
+event.stopImmediatePropagation();
+closeShortcutGuide();
+return;
+}
+return;
+}
+
+const target=event.target;
 if(
 target instanceof HTMLElement&&
 (
@@ -2950,12 +2974,9 @@ target.isContentEditable||
 
 if(event.ctrlKey||event.altKey||event.metaKey||event.repeat)return;
 
-const keyPressed=event.key.toLowerCase();
 if(keyPressed==='/'){
-event.preventDefault();if(!shortcutsModal.classList.contains('open'))openShortcutGuide();return;
-}
-if(shortcutsModal.classList.contains('open')){
-if(keyPressed==='escape'){event.preventDefault();event.stopImmediatePropagation();closeShortcutGuide();}
+event.preventDefault();
+openShortcutGuide();
 return;
 }
 if(keyPressed==='escape'){
