@@ -778,11 +778,16 @@
 .password-strength-footer{margin-top:11px}
 @media(max-width:520px){.password-rev-lights{gap:6px!important;padding:16px 0 14px!important}.password-rev-light{width:19px!important;height:19px!important;flex-basis:19px!important}.password-checks{grid-template-columns:1fr;gap:7px}}
 
-/* Five-stage rev meter: three LEDs per colour band */
+/* Compact four-stage rev meter: three LEDs per colour band */
+.password-rev-lights{gap:clamp(7px,1.2vw,10px)!important;padding:14px 4px 12px!important}
+.password-rev-light{width:22px!important;height:22px!important;flex:0 0 22px!important}
 .password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#42d879;--light:#42d879;border-color:#42d879!important}
-.password-rev-light:nth-child(n+13):nth-child(-n+15){--rev-color:#369cff;--light:#369cff;border-color:#369cff!important}
 .password-rev-light.active{background:var(--light,var(--rev-color))!important;border-color:var(--rev-color)!important}
-.password-strength[data-strength="strong"] .password-strength-state{color:#369cff}
+.password-checks{gap:6px 14px;margin:0 2px 2px}
+.password-check{font-size:.67rem;gap:7px}
+.password-strength-footer{margin-top:8px}
+.password-strength[data-strength="strong"] .password-strength-state{color:#42d879}
+@media(max-width:520px){.password-rev-lights{gap:5px!important;padding:12px 0 10px!important}.password-rev-light{width:18px!important;height:18px!important;flex-basis:18px!important}.password-checks{gap:6px}}
 
 
 </style>
@@ -1168,13 +1173,9 @@
               <span class="password-rev-light rev-green" data-rev-light="10"></span>
               <span class="password-rev-light rev-green" data-rev-light="11"></span>
               <span class="password-rev-light rev-green" data-rev-light="12"></span>
-              <span class="password-rev-light rev-blue" data-rev-light="13"></span>
-              <span class="password-rev-light rev-blue" data-rev-light="14"></span>
-              <span class="password-rev-light rev-blue" data-rev-light="15"></span>
             </div>
             <div class="password-checks" id="passwordStrengthChecks" aria-label="Password requirements">
-              <div class="password-check" data-check="length8"><span class="password-check-indicator"></span><span>Minimum length: 8 characters</span></div>
-              <div class="password-check" data-check="length12"><span class="password-check-indicator"></span><span>Bonus length: 12+ characters</span></div>
+              <div class="password-check" data-check="length12"><span class="password-check-indicator"></span><span>Minimum length: 12 characters</span></div>
               <div class="password-check" data-check="mixedCase"><span class="password-check-indicator"></span><span>Uppercase and lowercase</span></div>
               <div class="password-check" data-check="number"><span class="password-check-indicator"></span><span>At least one number</span></div>
               <div class="password-check" data-check="symbol"><span class="password-check-indicator"></span><span>At least one symbol</span></div>
@@ -2335,7 +2336,6 @@
       const segments = [...lights.querySelectorAll('[data-rev-light]')];
 
       const checks = {
-        length8: password.length >= 8,
         length12: password.length >= 12,
         mixedCase: /[a-z]/.test(password) && /[A-Z]/.test(password),
         number: /\d/.test(password),
@@ -2352,7 +2352,7 @@
       });
 
       if (!password) {
-        label.textContent = 'READY';
+        label.textContent = 'START UR ENGINES';
         meter.dataset.strength = 'empty';
         segments.forEach(segment => segment.classList.remove('active'));
         lights.setAttribute('aria-label', 'No password entered');
@@ -2360,9 +2360,9 @@
         return;
       }
 
-      const strength = score <= 1 ? 'weak' : score === 2 ? 'fair' : score <= 4 ? 'good' : 'strong';
-      const labels = {weak:'LOW RPM',fair:'BUILDING',good:'ON PACE',strong:'REDLINE'};
-      const activeCount = Math.max(1, score * 3);
+      const strength = score === 0 ? 'weak' : score === 1 ? 'fair' : score === 2 ? 'good' : 'strong';
+      const labels = {weak:'START UR ENGINES',fair:'ON UR MARKS',good:'GET SET',strong:'GO'};
+      const activeCount = score === 0 ? 0 : score * 3;
 
       label.textContent = labels[strength];
       meter.dataset.strength = strength;
@@ -2371,9 +2371,9 @@
       });
       lights.setAttribute('aria-label', labels[strength] + ' password strength');
 
-      hint.textContent = score === 5
-        ? 'All five requirements are met.'
-        : score + ' of 5 requirements met. Complete the remaining checks above.';
+      hint.textContent = score === 4
+        ? 'All four requirements are met.'
+        : score + ' of 4 requirements met. Complete the remaining checks above.';
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
 
