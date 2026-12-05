@@ -481,13 +481,11 @@ outline-offset:3px;
 }
 
 .kbd-badge{
-font-size:7.5px;
-background:rgba(255,255,255,.12);
-color:inherit;
-padding:1px 3px;
-border-radius:3px;
-margin-left:3px;
-font-family:monospace;
+display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;
+padding:0 5px;margin-left:5px;border:1px solid #34445a;border-radius:5px;
+background:linear-gradient(180deg,#26364b 0%,#1a2637 100%);color:#c6d2e2;
+font:700 9px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.24);
 }
 
 .btnrow{
@@ -944,11 +942,6 @@ document.documentElement.dataset.theme=mode;
 </div>
 
 <div class="section">
-<h3>Windscreen</h3>
-<label class="check"><input type="checkbox" id="clearGlass" checked> Clear windscreen <span class="kbd-badge" data-action="toggle_glass">G</span></label>
-</div>
-
-<div class="section">
 <h3>Scale Verification</h3>
 <table class="table">
 <thead><tr><th>Dimension</th><th>Target</th><th>Mesh</th></tr></thead>
@@ -1263,7 +1256,7 @@ let display='exterior';
 let isolated=false;
 let assemblyFilter='';
 let bodyOpacity=.30;
-let clearGlass=true;
+const clearGlass=true; // Windscreen is permanently clear; no user toggle.
 const isInnerLiningPart=part=>/^Bodywork \/ inner lining$/i.test(part?.name||'');
 const isTagHeuerPart=part=>/tag\s*heuer/i.test(part?.name||'');
 
@@ -1291,7 +1284,6 @@ measure:'m',
 mode_exterior:'1',
 mode_xray:'2',
 mode_framework:'3',
-toggle_glass:'g',
 show_all:'a',
 return:'u',
 view_front:'v',
@@ -1721,7 +1713,7 @@ visiblePart(part)&&
 const isFrame=part.assembly==='Construction framework';
 const ghost=display==='xray'&&!isFrame;
 const windscreen=/windscreen/i.test(part.name);
-const glass=clearGlass&&windscreen;
+const glass=windscreen;
 const tagHeuer=isTagHeuerPart(part);
 
 object.traverse(node=>{
@@ -1763,9 +1755,11 @@ if(!material)continue;
 const base=material.userData.mmDisplayBase;
 if(!base)continue;
 
-const nextTransparent=(display==='xray'&&isFrame)?true:(ghost?true:(tagHeuerMesh?false:(glass?true:base.transparent)));
-const nextOpacity=display==='xray'&&isFrame?0:(ghost?bodyOpacity:(tagHeuerMesh?1:(glass?0.18:base.opacity)));
-const nextDepthWrite=(display==='xray'&&isFrame)?false:(ghost?false:(tagHeuerMesh?true:(glass?false:base.depthWrite)));
+const nextTransparent=isFrame?false:(ghost?true:(tagHeuerMesh?false:(glass?true:base.transparent)));
+const nextOpacity=isFrame?1:(ghost?bodyOpacity:(tagHeuerMesh?1:(glass?0.18:base.opacity)));
+/* Keep depth writes enabled for translucent X-Ray components to avoid
+   view-dependent overlap flicker. The framework remains fully opaque. */
+const nextDepthWrite=isFrame?true:(ghost?true:(tagHeuerMesh?true:(glass?false:base.depthWrite)));
 const nextSide=windscreen?THREE.DoubleSide:base.side;
 const nextPolygonOffset=tagHeuerMesh?true:base.polygonOffset;
 const nextPolygonOffsetFactor=tagHeuerMesh?-6:base.polygonOffsetFactor;
@@ -2275,7 +2269,7 @@ if(id<0)continue;
 
 const isGhostPart=
 (display==='xray'&&isOuterName(parts[id].name))||
-(clearGlass&&/windscreen/i.test(parts[id].name));
+(/windscreen/i.test(parts[id].name));
 
 if(isGhostPart){
 if(fallback<0)fallback=id;
@@ -2495,11 +2489,6 @@ $('opacityLabel').textContent=event.target.value+'%';
 if(display==='xray'){
 applyVisibility();
 }
-};
-
-$('clearGlass').onchange=event=>{
-clearGlass=event.target.checked;
-applyVisibility();
 };
 
 const explosionDirections=new Map();
@@ -2874,8 +2863,6 @@ $('camSide').click();
 $('camTop').click();
 }else if(matches('view_iso')){
 $('camIso').click();
-}else if(matches('toggle_glass')){
-$('clearGlass').click();
 }else if(matches('toggle_snap')){
 $('partSnap').click();
 }
