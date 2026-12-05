@@ -1764,7 +1764,11 @@ transparent:material.transparent,
 opacity:material.opacity,
 depthWrite:material.depthWrite,
 clippingPlanes:Array.isArray(material.clippingPlanes)?material.clippingPlanes.slice():[],
-clipShadows:material.clipShadows
+clipShadows:material.clipShadows,
+side:material.side,
+polygonOffset:material.polygonOffset,
+polygonOffsetFactor:material.polygonOffsetFactor,
+polygonOffsetUnits:material.polygonOffsetUnits
 };
 working.clippingPlanes=activePlanes;
 working.clipShadows=activePlanes.length>0;
@@ -1784,6 +1788,10 @@ if(!base)continue;
 const nextTransparent=ghost?true:(tagHeuerMesh?false:(glass?true:base.transparent));
 const nextOpacity=ghost?bodyOpacity:(tagHeuerMesh?1:(glass?0.18:base.opacity));
 const nextDepthWrite=tagHeuerMesh?true:(ghost||glass?false:base.depthWrite);
+const nextSide=windscreen?THREE.DoubleSide:base.side;
+const nextPolygonOffset=tagHeuerMesh?true:base.polygonOffset;
+const nextPolygonOffsetFactor=tagHeuerMesh?-2:base.polygonOffsetFactor;
+const nextPolygonOffsetUnits=tagHeuerMesh?-2:base.polygonOffsetUnits;
 
 if(material.transparent!==nextTransparent){
 material.transparent=nextTransparent;
@@ -1791,6 +1799,13 @@ material.needsUpdate=true;
 }
 material.opacity=nextOpacity;
 material.depthWrite=nextDepthWrite;
+if(material.side!==nextSide){
+material.side=nextSide;
+material.needsUpdate=true;
+}
+material.polygonOffset=nextPolygonOffset;
+material.polygonOffsetFactor=nextPolygonOffsetFactor;
+material.polygonOffsetUnits=nextPolygonOffsetUnits;
 material.clippingPlanes=activePlanes;
 material.clipShadows=activePlanes.length>0;
 }
