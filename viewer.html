@@ -979,6 +979,13 @@ document.documentElement.dataset.theme=mode;
 </div>
 </aside>
 
+<div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+<div class="modal-box shortcuts-box">
+<div class="shortcuts-heading"><div><div class="eyebrow">Viewer controls</div><h2 id="shortcutsTitle">Keyboard shortcuts</h2></div><button type="button" id="shortcutsClose" aria-label="Close shortcuts">×</button></div>
+<p class="hint">Press <kbd>?</kbd> to open this guide. Press <kbd>Esc</kbd> to close it.</p>
+<div class="shortcuts-list" id="shortcutsList"></div>
+</div></div>
+
 </main>
 
 <div class="modal-backdrop" id="layoutModal">
@@ -990,13 +997,6 @@ document.documentElement.dataset.theme=mode;
 <div id="modalLayoutList"><p style="color:var(--muted);font-size:11px;">No saved layouts found.</p></div>
 </div>
 </div>
-
-<div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
-<div class="modal-box shortcuts-box">
-<div class="shortcuts-heading"><div><div class="eyebrow">Viewer controls</div><h2 id="shortcutsTitle">Keyboard shortcuts</h2></div><button type="button" id="shortcutsClose" aria-label="Close shortcuts">×</button></div>
-<p class="hint">Press <kbd>?</kbd> to open this guide. Press <kbd>Esc</kbd> to close it.</p>
-<div class="shortcuts-list" id="shortcutsList"></div>
-</div></div>
 
 <script>
 /* -------------------------------------------------------
