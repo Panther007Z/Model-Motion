@@ -359,14 +359,10 @@
     }
 
     .keybind-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 10px;
-      gap: 8px;
+      display:flex;align-items:center;justify-content:space-between;
+      background:linear-gradient(145deg,#172231 0%,#131c29 100%);
+      border:1px solid #2a394d;padding:12px 16px;border-radius:11px;gap:8px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
     }
 
     .keybind-row label {
@@ -378,12 +374,12 @@
     }
 
     .keybind-row input {
-      width: 44px;
-      text-align: center;
-      text-transform: uppercase;
-      font-weight: 700;
-      padding: 6px;
+      width:46px;text-align:center;text-transform:uppercase;font-weight:800;padding:7px 5px;
+      background:#202e40;border:1px solid #40536b;border-radius:7px;color:#e4edf8;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.035);
+      letter-spacing:.04em;
     }
+    .keybind-row input:focus{border-color:#6b86a8;box-shadow:0 0 0 3px rgba(91,124,164,.16);outline:none}
 
     .btn {
       display: inline-flex;
@@ -436,16 +432,17 @@
       border-color: rgba(225, 6, 0, 0.5);
     }
 
-    .password-strength{margin:10px 0 16px}
-    .password-strength-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--text-muted)}
-    .password-strength-head strong{font-size:.78rem;color:var(--text-main)}
-    .password-strength-track{height:6px;margin-top:8px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
-    .password-strength-track span{display:block;width:0;height:100%;border-radius:99px;background:#737b89;transition:width .2s ease,background .2s ease}
-    .password-strength[data-strength="weak"] .password-strength-track span{background:#ef4444}
-    .password-strength[data-strength="fair"] .password-strength-track span{background:#f59e0b}
-    .password-strength[data-strength="good"] .password-strength-track span{background:#3b82f6}
-    .password-strength[data-strength="strong"] .password-strength-track span{background:#22c55e}
-    .password-strength p{margin:7px 0 0;font-size:.72rem;line-height:1.45;color:var(--text-muted)}
+    .password-strength{margin:12px 0 18px;padding:14px 15px 13px;border:1px solid #29384b;border-radius:12px;background:linear-gradient(145deg,rgba(24,36,52,.78),rgba(15,22,32,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+    .password-strength-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.76rem;color:#aab7c8}
+    .password-strength-head span{font-weight:700;letter-spacing:.015em}
+    .password-strength-head strong{font-size:.78rem;color:#dce5f0;font-weight:800}
+    .password-strength-track{height:8px;margin-top:11px;overflow:hidden;border-radius:99px;background:repeating-linear-gradient(90deg,#303c4d 0 calc(20% - 3px),transparent calc(20% - 3px) 20%);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+    .password-strength-track span{display:block;width:0;height:100%;border-radius:99px;background:#8793a1;transition:width .22s ease,background .22s ease;box-shadow:0 0 10px currentColor}
+    .password-strength[data-strength="weak"] .password-strength-track span{background:#e16b63;color:#e16b63}
+    .password-strength[data-strength="fair"] .password-strength-track span{background:#d7a64e;color:#d7a64e}
+    .password-strength[data-strength="good"] .password-strength-track span{background:#c2b36a;color:#c2b36a}
+    .password-strength[data-strength="strong"] .password-strength-track span{background:#78a98a;color:#78a98a}
+    .password-strength p{margin:9px 0 0;font-size:.72rem;line-height:1.5;color:#8290a2}
 
     .msg {
       font-size: 0.85rem;
@@ -870,7 +867,6 @@
 
           <div class="keybind-row">
             <label for="key-glass">Toggle Glass</label>
-            <input id="key-glass" type="text" maxlength="1" data-action="toggle_glass" value="G">
           </div>
 
           <div class="keybind-row">
@@ -1348,7 +1344,6 @@
       mode_exterior: '1',
       mode_xray: '2',
       mode_framework: '3',
-      toggle_glass: 'G',
       show_all: 'A',
       return: 'U',
       view_front: 'V',
@@ -2196,7 +2191,7 @@
 
       const strength = score <= 1 ? 'weak' : score === 2 ? 'fair' : score <= 4 ? 'good' : 'strong';
       const labels = {weak:'Weak',fair:'Fair',good:'Good',strong:'Strong'};
-      const widths = {weak:'25%',fair:'50%',good:'75%',strong:'100%'};
+      const widths = {weak:'20%',fair:'40%',good:'70%',strong:'100%'};
       label.textContent = labels[strength];
       fill.style.width = widths[strength];
       meter.dataset.strength = strength;
