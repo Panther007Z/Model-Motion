@@ -778,6 +778,13 @@
 .password-strength-footer{margin-top:11px}
 @media(max-width:520px){.password-rev-lights{gap:6px!important;padding:16px 0 14px!important}.password-rev-light{width:19px!important;height:19px!important;flex-basis:19px!important}.password-checks{grid-template-columns:1fr;gap:7px}}
 
+/* Five-stage rev meter: three LEDs per colour band */
+.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#42d879;--light:#42d879;border-color:#42d879!important}
+.password-rev-light:nth-child(n+13):nth-child(-n+15){--rev-color:#369cff;--light:#369cff;border-color:#369cff!important}
+.password-rev-light.active{background:var(--light,var(--rev-color))!important;border-color:var(--rev-color)!important}
+.password-strength[data-strength="strong"] .password-strength-state{color:#369cff}
+
+
 </style>
 
   <script>
@@ -1161,10 +1168,13 @@
               <span class="password-rev-light rev-green" data-rev-light="10"></span>
               <span class="password-rev-light rev-green" data-rev-light="11"></span>
               <span class="password-rev-light rev-green" data-rev-light="12"></span>
+              <span class="password-rev-light rev-blue" data-rev-light="13"></span>
+              <span class="password-rev-light rev-blue" data-rev-light="14"></span>
+              <span class="password-rev-light rev-blue" data-rev-light="15"></span>
             </div>
             <div class="password-checks" id="passwordStrengthChecks" aria-label="Password requirements">
-              <div class="password-check" data-check="length8"><span class="password-check-indicator"></span><span>At least 8 characters</span></div>
-              <div class="password-check" data-check="length12"><span class="password-check-indicator"></span><span>At least 12 characters</span></div>
+              <div class="password-check" data-check="length8"><span class="password-check-indicator"></span><span>Minimum length: 8 characters</span></div>
+              <div class="password-check" data-check="length12"><span class="password-check-indicator"></span><span>Bonus length: 12+ characters</span></div>
               <div class="password-check" data-check="mixedCase"><span class="password-check-indicator"></span><span>Uppercase and lowercase</span></div>
               <div class="password-check" data-check="number"><span class="password-check-indicator"></span><span>At least one number</span></div>
               <div class="password-check" data-check="symbol"><span class="password-check-indicator"></span><span>At least one symbol</span></div>
@@ -2352,7 +2362,7 @@
 
       const strength = score <= 1 ? 'weak' : score === 2 ? 'fair' : score <= 4 ? 'good' : 'strong';
       const labels = {weak:'LOW RPM',fair:'BUILDING',good:'ON PACE',strong:'REDLINE'};
-      const activeCount = Math.max(1, Math.round(score * 12 / 5));
+      const activeCount = Math.max(1, score * 3);
 
       label.textContent = labels[strength];
       meter.dataset.strength = strength;
