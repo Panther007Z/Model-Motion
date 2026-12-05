@@ -72,7 +72,7 @@
       letter-spacing:-.04em;
       color:#fff;
     }
-    .brand-wordmark span,.footer-brand span{color:var(--accent)}
+    .brand-wordmark span,.footer-brand span{color:var(--brand-red)}
     .nav-links{display:flex;align-items:center;gap:32px}
     .nav-item{
       position:relative;
@@ -662,6 +662,30 @@
 .btn:not(.btn-primary):not(.btn-danger){background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.12);color:#c7ccd5}
 .btn:not(.btn-primary):not(.btn-danger):hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.22);color:#fff}
 
+:root{--brand-red:#e10600}
+
+/* Account keybindings: compact, consistent two-column control list */
+.keybind-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0 0 18px!important}
+.keybind-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-width:0;min-height:62px;padding:10px 12px!important;border:1px solid #30343c!important;border-radius:9px!important;background:#15181e!important;box-shadow:none!important}
+.keybind-row label{display:block;flex:1 1 auto;min-width:0;margin:0!important;color:#c5cbd4!important;font-size:.76rem!important;font-weight:650!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+.keybind-row input{display:block!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;border:1px solid #424852!important;border-radius:7px!important;background:#20252d!important;color:#f1f3f6!important;text-align:center!important;text-transform:uppercase!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;font-size:.9rem!important;font-weight:800!important;line-height:1!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;outline:none!important}
+.keybind-row input:focus{border-color:var(--accent)!important;background:#242a33!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)!important}
+.keybind-row input:disabled{opacity:.6}
+#keybindMsg{display:inline-block;max-width:100%;font-size:.76rem!important;line-height:1.45}
+.password-strength{display:block!important;position:relative;width:100%;min-width:0;box-sizing:border-box;margin:12px 0 18px!important;padding:14px 15px!important;border:1px solid #30343c!important;border-radius:9px!important;background:#14171d!important;box-shadow:none!important;overflow:hidden}
+.password-strength-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-width:0;color:#aeb5c0!important;font-size:.76rem!important;line-height:1.35!important}
+.password-strength-head span{min-width:0;font-weight:650!important;letter-spacing:0!important}
+.password-strength-head strong{display:block;flex:0 0 auto;min-width:0!important;max-width:48%;text-align:right;color:#c1c7d0!important;font-size:.65rem!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;white-space:nowrap}
+.password-strength-track{display:block!important;position:relative;width:100%;height:5px!important;margin:13px 0 0!important;padding:0!important;border:0!important;border-radius:99px!important;background:#2a2f38!important;overflow:hidden!important}
+.password-strength-track span{display:block!important;height:100%!important;min-width:0;max-width:100%;border:0!important;border-radius:99px!important;background:#777f8b;box-shadow:none!important;transition:width .22s ease,background .22s ease!important}
+.password-strength[data-strength="empty"] .password-strength-track span{width:0!important;background:#777f8b!important}
+.password-strength[data-strength="weak"] .password-strength-track span{background:#a45c58!important}
+.password-strength[data-strength="fair"] .password-strength-track span{background:#ad895b!important}
+.password-strength[data-strength="good"] .password-strength-track span{background:#bd6a62!important}
+.password-strength[data-strength="strong"] .password-strength-track span{background:#e06a63!important}
+.password-strength p{display:block!important;margin:9px 0 0!important;color:#858d99!important;font-size:.68rem!important;line-height:1.5!important;overflow-wrap:anywhere}
+@media(max-width:720px){.keybind-grid{grid-template-columns:1fr!important}.keybind-row{min-height:58px}.password-strength-head{align-items:flex-start}.password-strength-head strong{max-width:50%}}
+
 </style>
 
   <script>
@@ -687,10 +711,10 @@
       <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
         <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
-        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--accent)"/>
-        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--accent) 70%,black)"/>
+        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--brand-red)"/>
+        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--brand-red) 70%,black)"/>
         <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
-        <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--accent)"/>
+        <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--brand-red)"/>
       </svg>
       <div class="brand-wordmark">Model<span>Motion</span></div>
     </a>
@@ -952,13 +976,7 @@
           <div class="keybind-row">
             <label for="key-framework">Framework Mode</label>
             <input id="key-framework" type="text" maxlength="1" data-action="mode_framework" value="3">
-          </div>
-
-          <div class="keybind-row">
-            <label for="key-glass">Toggle Glass</label>
-          </div>
-
-          <div class="keybind-row">
+          </div><div class="keybind-row">
             <label for="key-show-all">Show All Parts</label>
             <input id="key-show-all" type="text" maxlength="1" data-action="show_all" value="A">
           </div>
