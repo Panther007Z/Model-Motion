@@ -807,6 +807,19 @@
 @media(max-width:520px){.password-rev-lights{gap:5px!important;padding:12px 0 10px!important}.password-rev-light{width:18px!important;height:18px!important;flex-basis:18px!important}.password-checks{gap:6px}}
 
 
+
+/* Final 14-LED race rev layout: 5 red, 4 orange, 3 yellow, 2 green */
+.password-rev-lights{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:clamp(5px,1.05vw,9px)!important}
+.password-rev-light{width:clamp(15px,2vw,22px)!important;height:clamp(15px,2vw,22px)!important;flex:0 1 22px!important;min-width:0!important}
+.password-rev-light:nth-child(-n+5){--rev-color:#f0443e;--light:#f0443e;border-color:#f0443e!important}
+.password-rev-light:nth-child(n+6):nth-child(-n+9){--rev-color:#ff812b;--light:#ff812b;border-color:#ff812b!important}
+.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#ffd43b;--light:#ffd43b;border-color:#ffd43b!important}
+.password-rev-light:nth-child(n+13):nth-child(-n+14){--rev-color:#42d879;--light:#42d879;border-color:#42d879!important}
+.password-rev-light:nth-child(13){transition-delay:300ms}
+.password-rev-light:nth-child(14){transition-delay:325ms}
+.password-rev-light.active{background:var(--light,var(--rev-color))!important;border-color:var(--rev-color)!important}
+@media(max-width:520px){.password-rev-lights{gap:clamp(3px,1.4vw,6px)!important}.password-rev-light{width:clamp(14px,4.6vw,19px)!important;height:clamp(14px,4.6vw,19px)!important;flex-basis:clamp(14px,4.6vw,19px)!important}}
+
 </style>
 
   <script>
@@ -1184,15 +1197,17 @@
               <span class="password-rev-light rev-red" data-rev-light="1"></span>
               <span class="password-rev-light rev-red" data-rev-light="2"></span>
               <span class="password-rev-light rev-red" data-rev-light="3"></span>
-              <span class="password-rev-light rev-orange" data-rev-light="4"></span>
-              <span class="password-rev-light rev-orange" data-rev-light="5"></span>
+              <span class="password-rev-light rev-red" data-rev-light="4"></span>
+              <span class="password-rev-light rev-red" data-rev-light="5"></span>
               <span class="password-rev-light rev-orange" data-rev-light="6"></span>
-              <span class="password-rev-light rev-yellow" data-rev-light="7"></span>
-              <span class="password-rev-light rev-yellow" data-rev-light="8"></span>
-              <span class="password-rev-light rev-yellow" data-rev-light="9"></span>
-              <span class="password-rev-light rev-green" data-rev-light="10"></span>
-              <span class="password-rev-light rev-green" data-rev-light="11"></span>
-              <span class="password-rev-light rev-green" data-rev-light="12"></span>
+              <span class="password-rev-light rev-orange" data-rev-light="7"></span>
+              <span class="password-rev-light rev-orange" data-rev-light="8"></span>
+              <span class="password-rev-light rev-orange" data-rev-light="9"></span>
+              <span class="password-rev-light rev-yellow" data-rev-light="10"></span>
+              <span class="password-rev-light rev-yellow" data-rev-light="11"></span>
+              <span class="password-rev-light rev-yellow" data-rev-light="12"></span>
+              <span class="password-rev-light rev-green" data-rev-light="13"></span>
+              <span class="password-rev-light rev-green" data-rev-light="14"></span>
             </div>
             <div class="password-checks" id="passwordStrengthChecks" aria-label="Password requirements">
               <div class="password-check" data-check="length12"><span class="password-check-indicator"></span><span>Minimum length: 12 characters</span></div>
@@ -2378,18 +2393,18 @@
 
       // The meter fills in single-light increments. Length contributes
       // gradually, while character variety adds smaller increments.
-      const lengthPoints = Math.min(7, Math.floor(password.length * 7 / 12));
+      const lengthPoints = Math.min(8, Math.floor(password.length * 8 / 12));
       const varietyPoints =
         Number(hasLowercase) +
         Number(hasUppercase) +
         Number(hasDigit) * 2 +
         Number(hasSymbol) * 2;
-      const activeCount = Math.min(12, lengthPoints + varietyPoints);
+      const activeCount = Math.min(14, lengthPoints + varietyPoints);
 
       const stages = [
-        { threshold: 9, text: 'GO', strength: 'strong' },
-        { threshold: 6, text: 'GET SET', strength: 'good' },
-        { threshold: 3, text: 'HOLD YOUR MARKS', strength: 'fair' },
+        { threshold: 13, text: 'GO', strength: 'strong' },
+        { threshold: 9, text: 'GET SET', strength: 'good' },
+        { threshold: 5, text: 'HOLD YOUR MARKS', strength: 'fair' },
         { threshold: 0, text: 'START YOUR ENGINES', strength: password ? 'weak' : 'empty' }
       ];
       const stage = stages.find(item => activeCount >= item.threshold);
@@ -2401,7 +2416,7 @@
         segment.classList.toggle('active', index < activeCount);
       });
 
-      lights.setAttribute('aria-label', activeCount + ' of 12 shift lights illuminated');
+      lights.setAttribute('aria-label', activeCount + ' of 14 shift lights illuminated');
 
       const completed = Object.values(checks).filter(Boolean).length;
       hint.textContent = completed === 4
