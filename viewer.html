@@ -100,7 +100,7 @@ font-size:13px;
       letter-spacing:-.04em;
       color:#fff;
     }
-    .brand-wordmark span,.footer-brand span{color:var(--brand-red)}
+    .brand-wordmark span,.footer-brand span{color:var(--red)}
     .nav-links{
       display:flex;
       align-items:center;
@@ -734,7 +734,15 @@ min-height:36px;
 }
 }
 :root{--accent:var(--red);--text-main:var(--text);--text-muted:var(--muted)}
-  :root{--brand-red:#e10600}
+  :root{--brand-red:var(--red)}
+
+
+/* Compact status panel for the unavailable exploded-view feature. */
+.coming-soon-panel{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(110deg,color-mix(in srgb,var(--red) 7%,transparent),rgba(255,255,255,.025));}
+.coming-soon-tag{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid color-mix(in srgb,var(--red) 34%,transparent);border-radius:4px;color:var(--red);font-size:8px;font-weight:800;letter-spacing:.12em;}
+.coming-soon-panel p{margin:0;color:var(--muted);font-size:10px;line-height:1.45;}
+.panel.right .btnrow:has(#partSnap){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.panel.right #partSnap,.panel.right #partLock{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:6px 5px;text-align:center;}
 
 </style>
 
@@ -772,8 +780,8 @@ document.documentElement.dataset.theme=mode;
       <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
         <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
-        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--brand-red)"/>
-        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--brand-red) 70%,black)"/>
+        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--red)"/>
+        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--red) 70%,black)"/>
         <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
         <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--brand-red)"/>
       </svg>
@@ -984,7 +992,7 @@ document.documentElement.dataset.theme=mode;
 <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
 <div class="modal-box shortcuts-box">
 <div class="shortcuts-heading"><div><div class="eyebrow">Viewer controls</div><h2 id="shortcutsTitle">Keyboard shortcuts</h2></div><button type="button" id="shortcutsClose" aria-label="Close shortcuts">×</button></div>
-<p class="hint">Press <kbd>?</kbd> to open this guide. Press <kbd>Esc</kbd> to close it.</p>
+<p class="hint">Press <kbd>/</kbd> to open this guide. Press <kbd>Esc</kbd> to close it. This guide is view-only; sign in and edit your keybindings in <a href="account.html" style="color:var(--red);font-weight:700;">Account Settings</a>.</p>
 <div class="shortcuts-list" id="shortcutsList"></div>
 </div></div>
 
@@ -2942,10 +2950,13 @@ target.isContentEditable||
 if(event.ctrlKey||event.altKey||event.metaKey||event.repeat)return;
 
 const keyPressed=event.key.toLowerCase();
-if(keyPressed==='?'||(event.shiftKey&&keyPressed==='/')){
+if(keyPressed==='/'){
 event.preventDefault();if(!shortcutsModal.classList.contains('open'))openShortcutGuide();return;
 }
-if(shortcutsModal.classList.contains('open')){if(keyPressed==='escape')closeShortcutGuide();return;}
+if(shortcutsModal.classList.contains('open')){
+if(keyPressed==='escape'){event.preventDefault();event.stopImmediatePropagation();closeShortcutGuide();}
+return;
+}
 if(keyPressed==='escape'){
 closeMobilePanels();
 selectPart(-1);
@@ -2997,7 +3008,7 @@ $('camIso').click();
 }else if(matches('toggle_snap')){
 $('partSnap').click();
 }
-});
+},true);
 
 /* -------------------------------------------------------
    CAMERA PRESETS
@@ -3031,7 +3042,7 @@ controls.update();
 $('camFront').onclick=()=>setCameraPosition(new THREE.Vector3(0,.10,1));
 $('camSide').onclick=()=>setCameraPosition(new THREE.Vector3(1,.10,0));
 $('camTop').onclick=()=>setCameraPosition(new THREE.Vector3(0,1,.01));
-$('camIso').onclick=()=>setCameraPosition(new THREE.Vector3(1,.55,1));
+$('camIso').onclick=()=>fitView();
 
 /* -------------------------------------------------------
    CSV EXPORT
