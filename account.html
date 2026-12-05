@@ -826,6 +826,25 @@
 .password-rev-lights .password-rev-light.active{background:var(--light)!important;border-color:var(--rev-color)!important}
 @media(max-width:520px){.password-rev-lights{gap:clamp(3px,1.4vw,6px)!important}.password-rev-light{width:clamp(14px,4.6vw,19px)!important;height:clamp(14px,4.6vw,19px)!important;flex-basis:clamp(14px,4.6vw,19px)!important}}
 
+
+/* Compact access-key rev meter: stage colours follow the actual LED groups. */
+.password-strength{margin:9px 0 15px!important;padding:11px 13px 10px!important}
+.password-strength-heading{display:flex!important;align-items:center!important;justify-content:flex-end!important;margin:0 0 5px!important;min-height:22px}
+.password-strength-state{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font-size:.7rem!important;letter-spacing:.13em!important}
+.password-rev-lights{margin:0!important;padding:9px 3px 11px!important;gap:clamp(5px,1vw,8px)!important}
+.password-checks{margin-top:3px!important;gap:7px 14px!important}
+.password-strength-footer,.password-strength-caption,.password-rev-endpoint{display:none!important}
+.password-strength[data-strength="weak"]::before{background:#f0443e!important}
+.password-strength[data-strength="fair"]::before{background:#ff812b!important}
+.password-strength[data-strength="good"]::before{background:#ffd43b!important}
+.password-strength[data-strength="strong"]::before{background:#42d879!important}
+.password-strength[data-strength="good"] .password-strength-state{color:#ffd43b!important;border-color:transparent!important;background:transparent!important}
+.password-strength[data-strength="good"] .password-rev-light.active{border-color:#ffd43b!important;background:linear-gradient(180deg,#ffe477,#d6a91c)!important;box-shadow:0 0 9px rgba(255,212,59,.24),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.password-strength[data-strength="strong"] .password-rev-light.active{border-color:#42d879!important;background:linear-gradient(180deg,#8de0b8,#35966d)!important;box-shadow:0 0 9px rgba(66,216,121,.22),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.password-strength[data-strength="good"] .password-strength-state{color:#ffd43b!important}
+.password-strength[data-strength="good"] .password-strength-heading{border-color:transparent!important;box-shadow:none!important}
+@media(max-width:520px){.password-strength{padding:10px!important}.password-rev-lights{gap:clamp(3px,1vw,5px)!important;padding:8px 0 10px!important}.password-rev-light{width:clamp(14px,4.4vw,18px)!important;height:clamp(14px,4.4vw,18px)!important;flex-basis:clamp(14px,4.4vw,18px)!important}}
+
 </style>
 
   <script>
@@ -1180,14 +1199,14 @@
         <form id="updatePassForm">
 
           <div class="field">
-            <label for="newPassInput">New Password</label>
+            <label for="newPassInput">New Access Key</label>
             <div class="password-input-wrap">
               <input
                 type="password"
                 id="newPassInput"
                 required
                 minlength="6"
-                placeholder="Enter new password"
+                placeholder="Enter access key"
                 autocomplete="new-password"
               />
               <button type="button" class="password-visibility-btn" id="togglePasswordVisibility" aria-label="Show password" aria-controls="newPassInput" aria-pressed="false">
@@ -1202,8 +1221,7 @@
 
           <div class="password-strength" id="passwordStrength" data-strength="empty" aria-live="polite">
             <div class="password-strength-heading">
-              <span class="password-strength-caption">SHIFT LIGHTS</span>
-              <strong class="password-strength-state" id="passwordStrengthLabel">READY</strong>
+              <strong class="password-strength-state" id="passwordStrengthLabel">START YOUR ENGINES</strong>
             </div>
             <div class="password-rev-lights" id="passwordStrengthFill" role="img" aria-label="No password entered">
               <span class="password-rev-light rev-red" data-rev-light="1"></span>
@@ -1221,23 +1239,20 @@
               <span class="password-rev-light rev-green" data-rev-light="13"></span>
               <span class="password-rev-light rev-green" data-rev-light="14"></span>
             </div>
-            <div class="password-checks" id="passwordStrengthChecks" aria-label="Password requirements">
+            <div class="password-checks" id="passwordStrengthChecks" aria-label="Access key requirements">
               <div class="password-check" data-check="length12"><span class="password-check-indicator"></span><span>Minimum length: 12 characters</span></div>
               <div class="password-check" data-check="mixedCase"><span class="password-check-indicator"></span><span>Uppercase and lowercase</span></div>
               <div class="password-check" data-check="number"><span class="password-check-indicator"></span><span>At least one number</span></div>
               <div class="password-check" data-check="symbol"><span class="password-check-indicator"></span><span>At least one symbol</span></div>
             </div>
-            <div class="password-strength-footer">
-              <span id="passwordStrengthHint">Enter a password to see which requirements are met.</span>
-              <span class="password-rev-endpoint">REDLINE</span>
-            </div>
+            
           </div>
 
           <div class="msg error" id="passError" role="alert"></div>
           <div class="msg success" id="passSuccess" role="status"></div>
 
           <button type="submit" class="btn">
-            Update Password
+            Update Access Key
           </button>
 
         </form>
@@ -2375,21 +2390,20 @@
     // ==========================================
 
     function updatePasswordStrength() {
-      const password = $('newPassInput').value;
+      const accessKey = $('newPassInput').value;
       const label = $('passwordStrengthLabel');
       const lights = $('passwordStrengthFill');
-      const hint = $('passwordStrengthHint');
       const meter = $('passwordStrength');
       const segments = [...lights.querySelectorAll('[data-rev-light]')];
 
-      // Use explicit character tests so digits are detected reliably.
-      const hasDigit = /[0-9]/.test(password);
-      const hasSymbol = /[^A-Za-z0-9]/.test(password);
-      const hasLowercase = /[a-z]/.test(password);
-      const hasUppercase = /[A-Z]/.test(password);
+      // Explicit character tests keep each requirement independent.
+      const hasDigit = /[0-9]/.test(accessKey);
+      const hasSymbol = /[^A-Za-z0-9]/.test(accessKey);
+      const hasLowercase = /[a-z]/.test(accessKey);
+      const hasUppercase = /[A-Z]/.test(accessKey);
 
       const checks = {
-        length12: password.length >= 12,
+        length12: accessKey.length >= 12,
         mixedCase: hasLowercase && hasUppercase,
         number: hasDigit,
         symbol: hasSymbol
@@ -2403,23 +2417,29 @@
         }
       });
 
-      // The meter fills in single-light increments. Length contributes
-      // gradually, while character variety adds smaller increments.
-      const lengthPoints = Math.min(8, Math.floor(password.length * 8 / 12));
+      const allRequirementsMet = Object.values(checks).every(Boolean);
+
+      // Fill one LED at a time. Green is reserved for a fully compliant key:
+      // all four requirements must pass before either green LED can illuminate.
+      const lengthPoints = Math.min(8, Math.floor(accessKey.length * 8 / 12));
       const varietyPoints =
         Number(hasLowercase) +
         Number(hasUppercase) +
         Number(hasDigit) * 2 +
         Number(hasSymbol) * 2;
-      const activeCount = Math.min(14, lengthPoints + varietyPoints);
+      const earnedPoints = lengthPoints + varietyPoints;
+      const activeCount = Math.min(allRequirementsMet ? 14 : 12, earnedPoints);
 
-      const stages = [
-        { threshold: 13, text: 'GO', strength: 'strong' },
-        { threshold: 9, text: 'GET SET', strength: 'good' },
-        { threshold: 5, text: 'HOLD YOUR MARKS', strength: 'fair' },
-        { threshold: 0, text: 'START YOUR ENGINES', strength: password ? 'weak' : 'empty' }
-      ];
-      const stage = stages.find(item => activeCount >= item.threshold);
+      let stage;
+      if (allRequirementsMet) {
+        stage = { text: 'GO', strength: 'strong' };
+      } else if (activeCount >= 10) {
+        stage = { text: 'GET SET', strength: 'good' };
+      } else if (activeCount >= 6) {
+        stage = { text: 'HOLD YOUR MARKS', strength: 'fair' };
+      } else {
+        stage = { text: 'START YOUR ENGINES', strength: accessKey ? 'weak' : 'empty' };
+      }
 
       label.textContent = stage.text;
       meter.dataset.strength = stage.strength;
@@ -2428,12 +2448,11 @@
         segment.classList.toggle('active', index < activeCount);
       });
 
-      lights.setAttribute('aria-label', activeCount + ' of 14 shift lights illuminated');
-
-      const completed = Object.values(checks).filter(Boolean).length;
-      hint.textContent = completed === 4
-        ? 'All four requirements are met.'
-        : completed + ' of 4 requirements met. Complete the remaining checks above.';
+      lights.setAttribute(
+        'aria-label',
+        activeCount + ' of 14 shift lights illuminated' +
+          (allRequirementsMet ? '; all four access key requirements met' : '; green lights locked until all four requirements are met')
+      );
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
 
@@ -2469,7 +2488,7 @@
       if (newPassword.length < 6) {
         setStatus(
           'passError',
-          'Your password must contain at least 6 characters.',
+          'Your access key must contain at least 6 characters.',
           'error'
         );
         return;
@@ -2491,7 +2510,7 @@
 
         setStatus(
           'passSuccess',
-          'Password updated successfully.',
+          'Access key updated successfully.',
           'success'
         );
 
@@ -2510,7 +2529,7 @@
       } finally {
         if (button) {
           button.disabled = false;
-          button.textContent = 'Update Password';
+          button.textContent = 'Update Access Key';
         }
       }
     });
