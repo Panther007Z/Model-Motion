@@ -894,6 +894,10 @@
             <label for="key-load-layout">Load User Layout</label>
             <input id="key-load-layout" type="text" maxlength="1" data-action="load_layout" value="N">
           </div>
+          <div class="keybind-row">
+            <label for="key-toggle-snap">Toggle Part Snap</label>
+            <input id="key-toggle-snap" type="text" maxlength="1" data-action="toggle_snap" value="P">
+          </div>
 
         </div>
 
@@ -1332,7 +1336,8 @@
       view_top: 'T',
       view_iso: 'I',
       save_layout: 'B',
-      load_layout: 'N'
+      load_layout: 'N',
+      toggle_snap: 'P'
     });
 
     function getKeybindInputs() {
