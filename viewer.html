@@ -1778,9 +1778,9 @@ if(!material)continue;
 const base=material.userData.mmDisplayBase;
 if(!base)continue;
 
-const nextTransparent=ghost||glass?true:(tagHeuerMesh?false:base.transparent);
-const nextOpacity=ghost?bodyOpacity:(glass ? 0.18 : (tagHeuerMesh ? 1 : base.opacity));
-const nextDepthWrite=ghost||glass?false:(tagHeuerMesh?true:base.depthWrite);
+const nextTransparent=ghost?true:(tagHeuerMesh?false:(glass?true:base.transparent));
+const nextOpacity=ghost?bodyOpacity:(tagHeuerMesh?1:(glass?0.18:base.opacity));
+const nextDepthWrite=tagHeuerMesh?true:(ghost||glass?false:base.depthWrite);
 
 if(material.transparent!==nextTransparent){
 material.transparent=nextTransparent;
