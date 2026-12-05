@@ -759,6 +759,25 @@
 .password-strength[data-strength="strong"] .password-strength-state{color:#42d879}
 @media(max-width:520px){.password-rev-lights{gap:6px}.password-rev-light{width:8px;height:8px;flex-basis:8px}.password-strength-footer{font-size:.61rem}}
 
+
+/* Current password shift-light sizing and requirement checklist */
+.password-rev-lights{gap:clamp(9px,1.5vw,13px)!important;padding:19px 4px 17px!important}
+.password-rev-light{width:24px!important;height:24px!important;flex:0 0 24px!important;border-width:2px!important}
+.password-rev-light:nth-child(-n+3){--rev-color:#f0443e;border-color:#f0443e!important}
+.password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff812b;border-color:#ff812b!important}
+.password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffd43b;border-color:#ffd43b!important}
+.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#42d879;border-color:#42d879!important}
+.password-rev-light.active{border-color:var(--rev-color)!important}
+.password-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:2px 2px 4px}
+.password-check{display:flex;align-items:center;gap:9px;min-width:0;color:#8b94a2;font-size:.7rem;font-weight:650;line-height:1.35;transition:color .18s ease}
+.password-check-indicator{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 15px;width:15px;height:15px;border:1px solid #59616d;border-radius:50%;background:#171c24;transition:all .18s ease}
+.password-check-indicator::after{content:"";width:4px;height:4px;border-radius:50%;background:#687382;transition:all .18s ease}
+.password-check.met{color:#dce2e9}
+.password-check.met .password-check-indicator{border-color:#42d879;background:rgba(66,216,121,.12);box-shadow:0 0 8px rgba(66,216,121,.12)}
+.password-check.met .password-check-indicator::after{width:6px;height:6px;background:#42d879;box-shadow:0 0 6px rgba(66,216,121,.55)}
+.password-strength-footer{margin-top:11px}
+@media(max-width:520px){.password-rev-lights{gap:6px!important;padding:16px 0 14px!important}.password-rev-light{width:19px!important;height:19px!important;flex-basis:19px!important}.password-checks{grid-template-columns:1fr;gap:7px}}
+
 </style>
 
   <script>
@@ -1143,8 +1162,15 @@
               <span class="password-rev-light rev-green" data-rev-light="11"></span>
               <span class="password-rev-light rev-green" data-rev-light="12"></span>
             </div>
+            <div class="password-checks" id="passwordStrengthChecks" aria-label="Password requirements">
+              <div class="password-check" data-check="length8"><span class="password-check-indicator"></span><span>At least 8 characters</span></div>
+              <div class="password-check" data-check="length12"><span class="password-check-indicator"></span><span>At least 12 characters</span></div>
+              <div class="password-check" data-check="mixedCase"><span class="password-check-indicator"></span><span>Uppercase and lowercase</span></div>
+              <div class="password-check" data-check="number"><span class="password-check-indicator"></span><span>At least one number</span></div>
+              <div class="password-check" data-check="symbol"><span class="password-check-indicator"></span><span>At least one symbol</span></div>
+            </div>
             <div class="password-strength-footer">
-              <span id="passwordStrengthHint">Add characters to bring the lights online.</span>
+              <span id="passwordStrengthHint">Enter a password to see which requirements are met.</span>
               <span class="password-rev-endpoint">REDLINE</span>
             </div>
           </div>
@@ -2298,21 +2324,31 @@
       const meter = $('passwordStrength');
       const segments = [...lights.querySelectorAll('[data-rev-light]')];
 
+      const checks = {
+        length8: password.length >= 8,
+        length12: password.length >= 12,
+        mixedCase: /[a-z]/.test(password) && /[A-Z]/.test(password),
+        number: /\d/.test(password),
+        symbol: /[^A-Za-z0-9]/.test(password)
+      };
+      const score = Object.values(checks).filter(Boolean).length;
+
+      Object.entries(checks).forEach(([name, passed]) => {
+        const item = meter.querySelector('[data-check="' + name + '"]');
+        if (item) {
+          item.classList.toggle('met', passed);
+          item.setAttribute('aria-label', item.textContent.trim() + (passed ? ': met' : ': not met'));
+        }
+      });
+
       if (!password) {
         label.textContent = 'READY';
         meter.dataset.strength = 'empty';
         segments.forEach(segment => segment.classList.remove('active'));
         lights.setAttribute('aria-label', 'No password entered');
-        hint.textContent = 'Enter a password to activate the security readout.';
+        hint.textContent = 'Enter a password to see which requirements are met.';
         return;
       }
-
-      let score = 0;
-      if (password.length >= 8) score++;
-      if (password.length >= 12) score++;
-      if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
-      if (/\d/.test(password)) score++;
-      if (/[^A-Za-z0-9]/.test(password)) score++;
 
       const strength = score <= 1 ? 'weak' : score === 2 ? 'fair' : score <= 4 ? 'good' : 'strong';
       const labels = {weak:'LOW RPM',fair:'BUILDING',good:'ON PACE',strong:'REDLINE'};
@@ -2325,13 +2361,9 @@
       });
       lights.setAttribute('aria-label', labels[strength] + ' password strength');
 
-      hint.textContent = password.length < 8
-        ? 'Add more characters. A longer password is generally harder to guess.'
-        : strength === 'strong'
-          ? 'Redline reached. All five strength checks are met.'
-          : strength === 'good'
-            ? 'Keep building. Add more length or another character type.'
-            : 'Keep building: add length and character variety.';
+      hint.textContent = score === 5
+        ? 'All five requirements are met.'
+        : score + ' of 5 requirements met. Complete the remaining checks above.';
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
 
