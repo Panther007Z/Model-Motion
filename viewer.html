@@ -1698,8 +1698,8 @@ if(!object)continue;
 object.visible=
 !isInnerLiningPart(part)&&
 visiblePart(part)&&
-(!isolated||part.id===selectedId)&&
-(!assemblyFilter||part.assembly===assemblyFilter);
+(display==='xray'||(!isolated||part.id===selectedId))&&
+(display==='xray'||(!assemblyFilter||part.assembly===assemblyFilter));
 
 const ghost=display==='xray';
 const windscreen=/windscreen/i.test(part.name);
@@ -1750,8 +1750,8 @@ const nextOpacity=ghost?bodyOpacity:(tagHeuerMesh?1:(glass?0.18:base.opacity));
 const nextDepthWrite=ghost?false:(tagHeuerMesh?true:(glass?false:base.depthWrite));
 const nextSide=windscreen?THREE.DoubleSide:base.side;
 const nextPolygonOffset=tagHeuerMesh?true:base.polygonOffset;
-const nextPolygonOffsetFactor=tagHeuerMesh?-6:(windscreen?2:base.polygonOffsetFactor);
-const nextPolygonOffsetUnits=tagHeuerMesh?-6:(windscreen?2:base.polygonOffsetUnits);
+const nextPolygonOffsetFactor=tagHeuerMesh?-6:base.polygonOffsetFactor;
+const nextPolygonOffsetUnits=tagHeuerMesh?-6:base.polygonOffsetUnits;
 
 if(material.transparent!==nextTransparent){
 material.transparent=nextTransparent;
@@ -2517,7 +2517,7 @@ return scale;
 function applyExplodedView(rawValue){
 const value=THREE.MathUtils.clamp(Number(rawValue)||0,0,1);
 if(initialCenters.size===0)cacheInitialCenters();
-const scale=buildExplosionDirections();
+const scale=explosionDirections.size?Math.max(...[...initialCenters.values()].map(point=>point.length())):buildExplosionDirections();
 const maxTravel=scale*.085;
 for(const [name,object] of partObjects){
 const saved=initial.get(name);
