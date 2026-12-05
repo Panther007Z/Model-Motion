@@ -1017,6 +1017,13 @@
   .password-rev-lights{padding:6px 0 9px!important}
 }
 
+
+    /* Keep the sign-up meter hidden in Sign In mode; the shared flex layout
+       must not override its inline display:none state. */
+    #signupPasswordStrength[style*="display:none"] {
+      display: none !important;
+    }
+
   </style>
 
   <script>
