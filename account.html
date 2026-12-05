@@ -1159,6 +1159,33 @@
             placeholder="••••••••"
             autocomplete="current-password"
           />
+          <div class="password-strength" id="signupPasswordStrength" data-strength="empty" aria-live="polite" style="display:none;">
+            <div class="password-strength-heading">
+              <strong class="password-strength-state" id="signupPasswordStrengthLabel">START YOUR ENGINES</strong>
+            </div>
+            <div class="password-rev-lights" id="signupPasswordStrengthFill" role="img" aria-label="No access key entered">
+              <span class="password-rev-light rev-red" data-signup-rev-light="1"></span>
+              <span class="password-rev-light rev-red" data-signup-rev-light="2"></span>
+              <span class="password-rev-light rev-red" data-signup-rev-light="3"></span>
+              <span class="password-rev-light rev-red" data-signup-rev-light="4"></span>
+              <span class="password-rev-light rev-red" data-signup-rev-light="5"></span>
+              <span class="password-rev-light rev-orange" data-signup-rev-light="6"></span>
+              <span class="password-rev-light rev-orange" data-signup-rev-light="7"></span>
+              <span class="password-rev-light rev-orange" data-signup-rev-light="8"></span>
+              <span class="password-rev-light rev-orange" data-signup-rev-light="9"></span>
+              <span class="password-rev-light rev-yellow" data-signup-rev-light="10"></span>
+              <span class="password-rev-light rev-yellow" data-signup-rev-light="11"></span>
+              <span class="password-rev-light rev-yellow" data-signup-rev-light="12"></span>
+              <span class="password-rev-light rev-green" data-signup-rev-light="13"></span>
+              <span class="password-rev-light rev-green" data-signup-rev-light="14"></span>
+            </div>
+            <div class="password-checks" id="signupPasswordStrengthChecks" aria-label="Access key requirements">
+              <div class="password-check" data-signup-check="length12"><span class="password-check-indicator"></span><span>Minimum length: 12 characters</span></div>
+              <div class="password-check" data-signup-check="mixedCase"><span class="password-check-indicator"></span><span>Uppercase and lowercase</span></div>
+              <div class="password-check" data-signup-check="number"><span class="password-check-indicator"></span><span>At least one number</span></div>
+              <div class="password-check" data-signup-check="symbol"><span class="password-check-indicator"></span><span>At least one symbol</span></div>
+            </div>
+          </div>
         </div>
 
         <div class="msg error" id="authError" role="alert"></div>
@@ -2084,6 +2111,82 @@
     }
 
     // ==========================================
+    // SIGN-UP ACCESS KEY STRENGTH
+    // ==========================================
+
+    function updateSignupPasswordStrength() {
+      const accessKey = $('passInput').value;
+      const meter = $('signupPasswordStrength');
+      const label = $('signupPasswordStrengthLabel');
+      const lights = $('signupPasswordStrengthFill');
+      const segments = [...lights.querySelectorAll('[data-signup-rev-light]')];
+
+      const hasDigit = /[0-9]/.test(accessKey);
+      const hasSymbol = /[^A-Za-z0-9]/.test(accessKey);
+      const hasLowercase = /[a-z]/.test(accessKey);
+      const hasUppercase = /[A-Z]/.test(accessKey);
+
+      const checks = {
+        length12: accessKey.length >= 12,
+        mixedCase: hasLowercase && hasUppercase,
+        number: hasDigit,
+        symbol: hasSymbol
+      };
+
+      Object.entries(checks).forEach(([name, passed]) => {
+        const item = meter.querySelector('[data-signup-check="' + name + '"]');
+        if (item) {
+          item.classList.toggle('met', passed);
+          item.setAttribute('aria-label', item.textContent.trim() + (passed ? ': met' : ': not met'));
+        }
+      });
+
+      const allRequirementsMet = Object.values(checks).every(Boolean);
+      const lengthPoints = Math.min(8, Math.floor(accessKey.length * 8 / 12));
+      const varietyPoints =
+        Number(hasLowercase) +
+        Number(hasUppercase) +
+        Number(hasDigit) * 2 +
+        Number(hasSymbol) * 2;
+      const earnedPoints = lengthPoints + varietyPoints;
+      const activeCount = Math.min(allRequirementsMet ? 14 : 12, earnedPoints);
+
+      let stage;
+      if (allRequirementsMet) {
+        stage = { text: 'GO', strength: 'strong' };
+      } else if (activeCount >= 10) {
+        stage = { text: 'GET SET', strength: 'good' };
+      } else if (activeCount >= 6) {
+        stage = { text: 'HOLD YOUR MARKS', strength: 'fair' };
+      } else {
+        stage = { text: 'START YOUR ENGINES', strength: accessKey ? 'weak' : 'empty' };
+      }
+
+      label.textContent = stage.text;
+      meter.dataset.strength = stage.strength;
+
+      segments.forEach((segment, index) => {
+        segment.classList.toggle('active', index < activeCount);
+      });
+
+      lights.setAttribute(
+        'aria-label',
+        activeCount + ' of 14 shift lights illuminated' +
+          (allRequirementsMet ? '; all four access key requirements met' : '; green lights locked until all four requirements are met')
+      );
+
+      if (mode === 'register') {
+        submitBtn.disabled = !allRequirementsMet;
+        submitBtn.setAttribute('aria-disabled', String(!allRequirementsMet));
+      }
+      return allRequirementsMet;
+    }
+
+    $('passInput').addEventListener('input', () => {
+      if (mode === 'register') updateSignupPasswordStrength();
+    });
+
+    // ==========================================
     // AUTHENTICATION TABS
     // ==========================================
 
@@ -2105,6 +2208,8 @@
 
           $('nameInput').required = true;
           $('passInput').autocomplete = 'new-password';
+          $('signupPasswordStrength').style.display = 'block';
+          updateSignupPasswordStrength();
 
         } else {
           nameGroup.style.display = 'none';
@@ -2114,6 +2219,8 @@
 
           $('nameInput').required = false;
           $('passInput').autocomplete = 'current-password';
+          $('signupPasswordStrength').style.display = 'none';
+          submitBtn.disabled = false;
         }
       });
     });
@@ -2208,6 +2315,11 @@
 
       if (mode === 'register' && !fullName) {
         setStatus('authError', 'Please enter your name.', 'error');
+        return;
+      }
+
+      if (mode === 'register' && !updateSignupPasswordStrength()) {
+        setStatus('authError', 'Your access key must meet all four requirements shown above.', 'error');
         return;
       }
 
