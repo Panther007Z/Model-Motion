@@ -946,6 +946,52 @@
   .password-strength-state{font-size:.57rem!important;letter-spacing:.11em!important}
 }
 
+
+/* Final balance pass: give the readout room and keep requirements in a vertical checklist. */
+.password-strength{
+  padding:12px 14px 13px!important;
+}
+.password-rev-lights{
+  padding:11px 3px 10px!important;
+}
+.password-strength-heading{
+  min-height:22px!important;
+  margin:1px 0 11px!important;
+}
+.password-strength-state{
+  font-size:.65rem!important;
+  letter-spacing:.12em!important;
+  padding:3px 10px!important;
+  min-height:20px!important;
+}
+.password-checks{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  margin:0 2px 2px!important;
+}
+.password-check{
+  width:100%!important;
+  min-height:17px;
+  font-size:.69rem!important;
+  gap:8px!important;
+}
+.password-rev-lights .password-rev-light.rev-orange{
+  --rev-color:#e87908!important;
+  --light:#e87908!important;
+  border-color:#e87908!important;
+}
+.password-strength[data-strength="fair"] .password-strength-state{
+  color:#e87908!important;
+}
+@media(max-width:520px){
+  .password-strength{padding:11px 11px 12px!important}
+  .password-rev-lights{padding:10px 0 9px!important}
+  .password-strength-heading{margin-bottom:10px!important}
+  .password-checks{gap:8px!important}
+}
+
 </style>
 
   <script>
