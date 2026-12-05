@@ -453,7 +453,7 @@
     .password-strength[data-strength="fair"] .password-strength-state{color:#ff812b}
     .password-strength[data-strength="good"] .password-strength-state{color:#ffd43b}
     .password-strength[data-strength="strong"] .password-strength-state{color:#42d879}
-    @media(max-width:520px){.password-rev-lights{gap:7px}.password-rev-light{width:11px;height:11px}.password-strength{padding:13px}}
+    @media(max-width:520px){.password-rev-lights{gap:6px;padding:14px 1px 12px}.password-rev-light{width:15px;height:15px}.password-strength{padding:13px}}
     .keybind-row input:focus{border-color:color-mix(in srgb,var(--accent) 65%,#555);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent);outline:none}
 
     .btn {
@@ -723,12 +723,12 @@
 .password-strength-state{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9da5b2}
 .password-rev-display{margin-top:14px;padding:12px 13px 10px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(0,0,0,.22)}
 .password-rev-labels,.password-rev-scale{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#747d8b;font-size:.59rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,13px);padding:14px 4px 12px}
-.password-rev-light{display:block;width:clamp(11px,2.1vw,15px);height:clamp(11px,2.1vw,15px);flex:0 0 auto;border-radius:50%;background:#272b32;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 2px rgba(0,0,0,.2);opacity:.48;transition:background .18s ease,box-shadow .18s ease,opacity .18s ease,transform .18s ease}
+.password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.35vw,12px);padding:16px 4px 14px}
+.password-rev-light{display:block;width:clamp(15px,2.4vw,19px);height:clamp(15px,2.4vw,19px);flex:0 0 auto;border-radius:50%;background:#272b32;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 2px rgba(0,0,0,.2);opacity:.48;transition:background .18s ease,box-shadow .18s ease,opacity .18s ease,transform .18s ease}
 .password-rev-light:nth-child(-n+3){--rev-color:#f0443e}
-.password-rev-light:nth-child(n+4):nth-child(-n+5){--rev-color:#ff812b}
-.password-rev-light:nth-child(n+6):nth-child(-n+8){--rev-color:#ffd43b}
-.password-rev-light:nth-child(n+9){--rev-color:#42d879}
+.password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff812b}
+.password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffd43b}
+.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#42d879}
 .password-rev-light.active{background:var(--rev-color);border-color:color-mix(in srgb,var(--rev-color) 75%,white);opacity:1;transform:translateY(-1px);box-shadow:0 0 7px color-mix(in srgb,var(--rev-color) 70%,transparent),0 0 16px color-mix(in srgb,var(--rev-color) 28%,transparent),inset 0 1px 1px rgba(255,255,255,.5)}
 .password-rev-scale{letter-spacing:.09em}
 .password-strength p{margin:9px 0 0;font-size:.7rem;line-height:1.45;color:#858b96}
@@ -1135,11 +1135,13 @@
               <span class="password-rev-light rev-red" data-rev-light="3"></span>
               <span class="password-rev-light rev-orange" data-rev-light="4"></span>
               <span class="password-rev-light rev-orange" data-rev-light="5"></span>
-              <span class="password-rev-light rev-yellow" data-rev-light="6"></span>
+              <span class="password-rev-light rev-orange" data-rev-light="6"></span>
               <span class="password-rev-light rev-yellow" data-rev-light="7"></span>
               <span class="password-rev-light rev-yellow" data-rev-light="8"></span>
-              <span class="password-rev-light rev-green" data-rev-light="9"></span>
+              <span class="password-rev-light rev-yellow" data-rev-light="9"></span>
               <span class="password-rev-light rev-green" data-rev-light="10"></span>
+              <span class="password-rev-light rev-green" data-rev-light="11"></span>
+              <span class="password-rev-light rev-green" data-rev-light="12"></span>
             </div>
             <div class="password-strength-footer">
               <span id="passwordStrengthHint">Add characters to bring the lights online.</span>
@@ -2314,7 +2316,7 @@
 
       const strength = score <= 1 ? 'weak' : score === 2 ? 'fair' : score <= 4 ? 'good' : 'strong';
       const labels = {weak:'LOW RPM',fair:'BUILDING',good:'ON PACE',strong:'REDLINE'};
-      const activeCount = Math.max(1, score * 2);
+      const activeCount = Math.max(1, Math.round(score * 12 / 5));
 
       label.textContent = labels[strength];
       meter.dataset.strength = strength;
