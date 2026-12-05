@@ -143,202 +143,167 @@ position:relative;
 flex:0 0 auto;
 }
 
-.search-pill{
-display:flex;
-align-items:center;
-gap:8px;
-background:rgba(255,255,255,.04);
-border:1px solid var(--line);
-border-radius:99px;
-padding:8px 16px;
-width:275px;
-height:43px;
-transition:border-color .2s;
-}
+    .search-pill{
+      position:relative;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      width:275px;
+      height:43px;
+      padding:0 15px;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:999px;
+      transition:border-color .2s,background .2s,box-shadow .2s;
+    }
+    .search-pill:hover{
+      background:rgba(255,255,255,.065);
+      border-color:rgba(255,255,255,.15);
+    }
+    .search-pill:focus-within{
+      background:#11141b;
+      border-color:color-mix(in srgb,var(--red) 70%,transparent);
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 12%,transparent);
+    }
+    .search-icon{
+      width:17px;height:17px;
+      color:#9299a7;
+      flex-shrink:0;
+      transition:color .2s;
+    }
+    .search-pill:focus-within .search-icon{color:var(--red)}
+    .search-pill input{
+      background:transparent;
+      border:none;
+      outline:none;
+      color:var(--text);
+      font-size:.79rem;
+      font-weight:600;
+      width:100%;
+      min-width:0;
+    }
+    .search-pill input::placeholder{color:#737b89;font-weight:500}
+    .search-clear{
+      width:25px;height:25px;
+      flex-shrink:0;
+      display:none;
+      place-items:center;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,.07);
+      color:#aab0bb;
+      cursor:pointer;
+      transition:background .2s,color .2s;
+    }
+    .search-clear.visible{display:grid}
+    .search-clear:hover{color:#fff;background:rgba(255,255,255,.14)}
+    .search-clear svg{width:13px;height:13px}
 
-.search-pill:focus-within{
-border-color:color-mix(in srgb,var(--red) 55%,transparent);
-}
+    .search-results-popup{
+      position:absolute;
+      top:calc(100% + 12px);
+      right:52px;
+      width:325px;
+      padding:8px;
+      background:rgba(17,20,27,.97);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:17px;
+      box-shadow:0 22px 55px rgba(0,0,0,.7);
+      z-index:150;
+      max-height:390px;
+      overflow-y:auto;
+      display:none;
+      animation:searchPopupIn .16s ease-out;
+    }
+    @keyframes searchPopupIn{
+      from{opacity:0;transform:translateY(-5px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .search-popup-heading{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:9px 10px 11px;
+      color:#737b89;
+      font-size:.61rem;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .search-popup-count{color:var(--red);letter-spacing:.04em}
+    .search-result-item{
+      width:100%;
+      padding:11px;
+      border:1px solid transparent;
+      border-radius:11px;
+      background:transparent;
+      color:var(--text);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-align:left;
+      transition:background .2s,border-color .2s;
+    }
+    .search-result-item:hover,.search-result-item:focus-visible{
+      outline:none;
+      background:color-mix(in srgb,var(--red) 9%,transparent);
+      border-color:color-mix(in srgb,var(--red) 22%,transparent);
+    }
+    .search-result-thumb{
+      width:70px;height:49px;
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      border-radius:8px;
+      background:
+        radial-gradient(ellipse at center,color-mix(in srgb,var(--red) 13%,transparent),transparent 75%),
+        #191d26;
+    }
+    .search-result-thumb img{width:100%;height:100%;padding:4px;object-fit:contain}
+    .search-result-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:3px}
+    .search-result-name{font-size:.78rem;font-weight:800;color:#f4f5f7}
+    .search-result-category{color:#858d9a;font-size:.66rem;font-weight:600}
+    .search-result-arrow{
+      width:28px;height:28px;
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:50%;
+      color:#9299a7;
+      transition:all .2s;
+    }
+    .search-result-item:hover .search-result-arrow,
+    .search-result-item:focus-visible .search-result-arrow{
+      color:#fff;border-color:var(--red);background:var(--red);
+    }
+    .search-result-arrow svg{width:13px;height:13px}
+    .search-no-results{padding:20px 12px;text-align:center}
+    .search-no-results strong{
+      display:block;color:#e5e7eb;font-size:.78rem;margin-bottom:4px;
+    }
+    .search-no-results span{color:#858d9a;font-size:.69rem}
+    .search-popup-footer{
+      display:flex;align-items:center;gap:9px;
+      margin:8px 3px 1px;
+      padding:11px 9px 5px;
+      border-top:1px solid rgba(255,255,255,.075);
+      color:#858d9a;font-size:.67rem;font-weight:600;
+    }
+    .search-popup-footer-icon{
+      width:23px;height:23px;
+      flex-shrink:0;
+      display:grid;place-items:center;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.1);
+      color:var(--red);
+    }
+    .search-popup-footer-icon svg{width:12px;height:12px;stroke:currentColor;fill:none}
 
-.search-pill svg{
-width:15px;
-height:15px;
-color:var(--muted);
-flex-shrink:0;
-}
-
-.search-pill input{
-background:transparent;
-border:none;
-outline:none;
-color:var(--text);
-font-family:inherit;
-font-size:.84rem;
-width:100%;
-min-width:0;
-}
-
-.search-pill input::placeholder{color:var(--muted)}
-
-.headright .search-pill{
-box-sizing:border-box;
-flex:0 0 275px;
-width:275px;
-min-width:275px;
-height:43px;
-padding:8px 16px;
-}
-
-.search-clear{
-display:none;
-align-items:center;
-justify-content:center;
-width:20px;
-height:20px;
-padding:0;
-border:0;
-border-radius:50%;
-background:transparent;
-color:var(--muted);
-font-size:15px;
-line-height:1;
-cursor:pointer;
-flex-shrink:0;
-}
-
-.search-clear.visible{display:flex}
-
-.search-clear:hover{
-background:rgba(255,255,255,.1);
-color:var(--text);
-}
-
-.search-results-popup{
-position:absolute;
-top:calc(100% + 12px);
-right:52px;
-width:325px;
-background:var(--bg-panel);
-border:1px solid var(--line-hover);
-border-radius:17px;
-box-shadow:0 18px 42px rgba(0,0,0,.4);
-z-index:150;
-max-height:390px;
-overflow-y:auto;
-display:none;
-backdrop-filter:blur(18px);
-padding:7px;
-}
-
-.search-popup-heading{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-padding:9px 10px 11px;
-border-bottom:1px solid var(--line);
-margin-bottom:5px;
-}
-
-.search-popup-heading strong{
-font-size:.7rem;
-font-weight:800;
-letter-spacing:.08em;
-text-transform:uppercase;
-color:var(--muted);
-}
-
-.search-popup-count{
-font-size:.68rem;
-font-weight:700;
-color:var(--red);
-}
-
-.search-result-item{
-padding:9px;
-font-size:.85rem;
-cursor:pointer;
-border-radius:10px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-color:var(--text);
-text-decoration:none;
-transition:background .2s,color .2s;
-}
-
-.search-result-item:hover{
-background:color-mix(in srgb,var(--red) 10%,transparent);
-color:var(--text);
-}
-
-.search-result-thumb{
-width:70px;
-height:49px;
-flex:0 0 70px;
-border-radius:7px;
-object-fit:cover;
-background:var(--bg-card);
-border:1px solid var(--line);
-}
-
-.search-result-copy{
-display:flex;
-flex-direction:column;
-justify-content:center;
-gap:4px;
-min-width:0;
-flex:1;
-}
-
-.search-result-name{
-font-size:.79rem;
-font-weight:750;
-color:var(--text);
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
-}
-
-.search-result-category{
-font-size:.68rem;
-color:var(--muted);
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
-}
-
-.search-result-arrow{
-color:var(--red);
-font-size:.9rem;
-font-weight:800;
-flex-shrink:0;
-padding:0 4px;
-}
-
-.search-no-results{
-padding:15px 11px;
-color:var(--muted);
-font-size:.78rem;
-line-height:1.5;
-}
-
-.search-popup-footer{
-border-top:1px solid var(--line);
-margin-top:5px;
-padding:10px 10px 7px;
-font-size:.7rem;
-color:var(--muted);
-}
-
-.search-popup-footer a{
-color:var(--red);
-text-decoration:none;
-font-weight:700;
-}
-
-.search-popup-footer a:hover{text-decoration:underline}
+    /* ACCOUNT */
 
 .icon-circle-btn{
 width:40px;
@@ -843,15 +808,16 @@ document.documentElement.dataset.theme=mode;
 
 <div class="headright">
 <form action="library.html" method="GET" class="search-pill" id="headerSearchForm">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
 <circle cx="11" cy="11" r="8"/>
-<line x1="21" y1="21" x2="16.65" y2="16.65"/>
+<path d="m21 21-4.35-4.35"/>
 </svg>
-<input type="text" name="q" id="headerSearchInput" placeholder="Search models..." autocomplete="off" aria-label="Search models" aria-expanded="false">
-<button type="button" class="search-clear" id="headerSearchClear" aria-label="Clear search">×</button>
+<input type="text" name="q" id="headerSearchInput" placeholder="Find a model..." autocomplete="off" aria-label="Search models" aria-controls="headerSearchPopup" aria-expanded="false">
+<button type="button" class="search-clear" id="headerSearchClear" aria-label="Clear search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+</button>
 </form>
-
-<div class="search-results-popup" id="headerSearchPopup"></div>
+<div class="search-results-popup" id="headerSearchPopup" role="listbox" aria-label="Search results"></div>
 
 <a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -883,8 +849,8 @@ document.documentElement.dataset.theme=mode;
 <button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
 <button data-display="framework" aria-pressed="false">Frame <span class="kbd-badge" data-action="mode_framework">3</span></button>
 </div>
-<div class="fieldlabel">Body Opacity <span id="opacityLabel">22%</span></div>
-<input class="range" id="opacity" type="range" min="5" max="100" value="22">
+<div class="fieldlabel">Outer Body Opacity <span id="opacityLabel">48%</span></div>
+<input class="range" id="opacity" type="range" min="20" max="90" value="48">
 </div>
 
 <div class="section">
@@ -955,7 +921,7 @@ document.documentElement.dataset.theme=mode;
 
 <div class="section">
 <h3>Interaction</h3>
-<button id="partLock" class="primary" aria-pressed="true" style="width:100%">Part Lock: ON <span class="kbd-badge" data-action="toggle_lock">L</span></button>
+<div class="btnrow"><button id="partLock" class="primary" aria-pressed="true">Part Lock: ON <span class="kbd-badge" data-action="toggle_lock">L</span></button><button id="partSnap" class="primary" aria-pressed="true">Part Snap: ON</button></div>
 <div class="status" id="displacement" style="margin-top:6px;">No component selected.</div>
 </div>
 
@@ -1041,171 +1007,54 @@ image:'mp4-4-car.png'
 
 const searchInput=document.getElementById('headerSearchInput');
 const searchPopup=document.getElementById('headerSearchPopup');
-const searchForm=document.getElementById('headerSearchForm');
 const searchClear=document.getElementById('headerSearchClear');
 
 function closeSearch(){
 if(!searchPopup||!searchInput)return;
 searchPopup.style.display='none';
-searchPopup.replaceChildren();
 searchInput.setAttribute('aria-expanded','false');
 }
-
 function getSearchMatches(query){
-const normalizedQuery=query.trim().toLowerCase();
-if(!normalizedQuery)return [];
-
-return modelCatalog.filter(model=>
-model.name.toLowerCase().includes(normalizedQuery)||
-model.category.toLowerCase().includes(normalizedQuery)||
-(model.subtitle||'').toLowerCase().includes(normalizedQuery)
-);
+const q=query.trim().toLowerCase();
+if(!q)return [];
+return modelCatalog.filter(model=>model.name.toLowerCase().includes(q)||model.category.toLowerCase().includes(q)||(model.subtitle||'').toLowerCase().includes(q));
 }
-
 function updateSearchClear(){
-if(!searchClear||!searchInput)return;
-searchClear.classList.toggle('visible',searchInput.value.length>0);
+if(searchClear&&searchInput)searchClear.classList.toggle('visible',searchInput.value.length>0);
 }
-
 function showSearchResults(query){
 if(!searchInput||!searchPopup)return [];
-
-searchPopup.replaceChildren();
-
-const normalizedQuery=query.trim().toLowerCase();
-
-if(!normalizedQuery){
-closeSearch();
-return [];
-}
-
-const filtered=getSearchMatches(query);
-
-const heading=document.createElement('div');
-heading.className='search-popup-heading';
-
-const headingLabel=document.createElement('strong');
-headingLabel.textContent='Search Results';
-
-const count=document.createElement('span');
-count.className='search-popup-count';
-count.textContent=String(filtered.length);
-
-heading.append(headingLabel,count);
-searchPopup.appendChild(heading);
-
-if(!filtered.length){
-const emptyMessage=document.createElement('div');
-emptyMessage.className='search-no-results';
-emptyMessage.textContent='No matching available models. More models are coming soon.';
-searchPopup.appendChild(emptyMessage);
+const q=query.trim();
+if(!q){closeSearch();searchPopup.replaceChildren();return [];}
+const filtered=getSearchMatches(q);
+let html='';
+if(filtered.length){
+html=`<div class="search-popup-heading"><span>Matching models</span><span class="search-popup-count">${filtered.length} result${filtered.length===1?'':'s'}</span></div>
+${filtered.map(model=>`<a class="search-result-item" href="viewer.html?model=${encodeURIComponent(model.file)}" role="option" aria-label="Open ${model.name}">
+<span class="search-result-thumb"><img src="${model.image}" alt=""></span>
+<span class="search-result-copy"><span class="search-result-name">${model.name}</span><span class="search-result-category">${model.category} · ${model.subtitle||''}</span></span>
+<span class="search-result-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>`).join('')}`;
 }else{
-filtered.forEach(model=>{
-const link=document.createElement('a');
-link.className='search-result-item';
-link.href=`viewer.html?model=${encodeURIComponent(model.file)}`;
-
-const image=document.createElement('img');
-image.className='search-result-thumb';
-image.src=model.image||'';
-image.alt='';
-image.loading='lazy';
-
-image.onerror=()=>{
-image.style.visibility='hidden';
-};
-
-const copy=document.createElement('span');
-copy.className='search-result-copy';
-
-const name=document.createElement('span');
-name.className='search-result-name';
-name.textContent=model.name;
-
-const category=document.createElement('span');
-category.className='search-result-category';
-category.textContent=`${model.category}${model.subtitle?' · '+model.subtitle:''}`;
-
-copy.append(name,category);
-
-const arrow=document.createElement('span');
-arrow.className='search-result-arrow';
-arrow.textContent='→';
-
-link.append(image,copy,arrow);
-searchPopup.appendChild(link);
-});
+html='<div class="search-popup-heading"><span>Search results</span><span class="search-popup-count">0 results</span></div><div class="search-no-results"><strong>No matching models</strong><span>Try searching for another model or category.</span></div>';
 }
-
-const footer=document.createElement('div');
-footer.className='search-popup-footer';
-
-const footerText=document.createElement('span');
-footerText.textContent='Looking for something else? ';
-
-const libraryLink=document.createElement('a');
-libraryLink.href=`library.html?q=${encodeURIComponent(query.trim())}`;
-libraryLink.textContent='Browse Library';
-
-footer.append(footerText,libraryLink);
-searchPopup.appendChild(footer);
-
+html+='<div class="search-popup-footer"><span class="search-popup-footer-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span>More models coming soon</span></div>';
+searchPopup.innerHTML=html;
 searchPopup.style.display='block';
 searchInput.setAttribute('aria-expanded','true');
-
 return filtered;
 }
-
 if(searchInput&&searchPopup){
-searchInput.addEventListener('input',event=>{
-updateSearchClear();
-showSearchResults(event.target.value);
-});
-
-searchInput.addEventListener('focus',()=>{
-if(searchInput.value.trim()){
-showSearchResults(searchInput.value);
-}
-});
-
+searchInput.addEventListener('input',event=>{updateSearchClear();showSearchResults(event.target.value);});
+searchInput.addEventListener('focus',()=>{if(searchInput.value.trim())showSearchResults(searchInput.value);});
 searchInput.addEventListener('keydown',event=>{
-if(event.key==='Enter'){
-const matches=getSearchMatches(searchInput.value);
-
-if(matches.length){
-event.preventDefault();
-window.location.href=`viewer.html?model=${encodeURIComponent(matches[0].file)}`;
-}
-}
-
-if(event.key==='Escape'){
-closeSearch();
-searchInput.blur();
-}
+if(event.key==='Enter'){const matches=getSearchMatches(searchInput.value);if(matches.length){event.preventDefault();window.location.href=`viewer.html?model=${encodeURIComponent(matches[0].file)}`;}}
+if(event.key==='Escape'){closeSearch();searchInput.blur();}
 });
-
-searchClear?.addEventListener('click',()=>{
-searchInput.value='';
-updateSearchClear();
-closeSearch();
-searchInput.focus();
-});
-
-document.addEventListener('click',event=>{
-if(!searchInput.contains(event.target)&&
-!searchPopup.contains(event.target)&&
-!searchClear?.contains(event.target)){
-closeSearch();
-}
-});
-
-document.addEventListener('keydown',event=>{
-if(event.key==='Escape')closeSearch();
-});
-
+searchClear?.addEventListener('click',()=>{searchInput.value='';updateSearchClear();closeSearch();searchPopup.replaceChildren();searchInput.focus();});
+document.addEventListener('click',event=>{if(!searchInput.contains(event.target)&&!searchPopup.contains(event.target)&&!searchClear?.contains(event.target))closeSearch();});
 updateSearchClear();
 }
-
 /* -------------------------------------------------------
    THEME SYNCHRONISATION
 ------------------------------------------------------- */
@@ -1419,10 +1268,11 @@ let initial=new Map();
 
 let selectedId=-1;
 let partLocked=true;
+let partSnapEnabled=true;
 let display='exterior';
 let isolated=false;
 let assemblyFilter='';
-let bodyOpacity=.22;
+let bodyOpacity=.48;
 let clearGlass=true;
 
 const raycaster=new THREE.Raycaster();
@@ -1602,7 +1452,7 @@ initializeCloudKeybinds();
 transform.addEventListener('dragging-changed',event=>{
 controls.enabled=!event.value;
 
-if(!event.value&&transform.object){
+if(!event.value&&transform.object&&partSnapEnabled){
 const activeObj=transform.object;
 const partName=activeObj.userData.mmPartName;
 const initialTransform=initial.get(partName);
@@ -1873,12 +1723,15 @@ const object=partObjects.get(part.name);
 if(!object)continue;
 
 object.visible=
+!hideInnerLining&&
 visiblePart(part)&&
 (!isolated||part.id===selectedId)&&
 (!assemblyFilter||part.assembly===assemblyFilter);
 
 const ghost=display==='xray'&&isOuterName(part.name);
-const glass=clearGlass&&/windscreen/i.test(part.name);
+const windscreen=/windscreen/i.test(part.name);
+const glass=clearGlass&&windscreen;
+const hideInnerLining=/^Bodywork \/ inner lining$/i.test(part.name);
 
 object.traverse(node=>{
 if(!node.isMesh)return;
@@ -1914,9 +1767,9 @@ if(!material)continue;
 const base=material.userData.mmDisplayBase;
 if(!base)continue;
 
-const nextTransparent=ghost||glass?true:base.transparent;
-const nextOpacity=ghost?bodyOpacity:glass?.16:base.opacity;
-const nextDepthWrite=ghost||glass?false:base.depthWrite;
+const nextTransparent=ghost||windscreen?true:base.transparent;
+const nextOpacity=ghost?bodyOpacity:(windscreen?(clearGlass ? .16 : .90):base.opacity);
+const nextDepthWrite=ghost||windscreen?false:base.depthWrite;
 
 if(material.transparent!==nextTransparent){
 material.transparent=nextTransparent;
@@ -2779,6 +2632,16 @@ $('partLock').onclick=()=>{
 setPartLock(!partLocked);
 };
 
+function setPartSnap(enabled){
+partSnapEnabled=!!enabled;
+const button=$('partSnap');
+button.textContent='Part Snap: '+(partSnapEnabled?'ON':'OFF');
+button.classList.toggle('primary',partSnapEnabled);
+button.setAttribute('aria-pressed',String(partSnapEnabled));
+}
+$('partSnap').onclick=()=>setPartSnap(!partSnapEnabled);
+setPartSnap(true);
+
 /* -------------------------------------------------------
    SAVED LAYOUTS
 ------------------------------------------------------- */
@@ -2973,28 +2836,28 @@ controls.update();
 
 $('camFront').onclick=()=>{
 setCameraPosition(
-new THREE.Vector3(0,.4,2.5),
+new THREE.Vector3(0,.39,1.48),
 new THREE.Vector3(0,.35,0)
 );
 };
 
 $('camSide').onclick=()=>{
 setCameraPosition(
-new THREE.Vector3(2.5,.4,0),
+new THREE.Vector3(1.48,.39,0),
 new THREE.Vector3(0,.35,0)
 );
 };
 
 $('camTop').onclick=()=>{
 setCameraPosition(
-new THREE.Vector3(0,3,.01),
+new THREE.Vector3(0,1.85,.01),
 new THREE.Vector3(0,.35,0)
 );
 };
 
 $('camIso').onclick=()=>{
 setCameraPosition(
-new THREE.Vector3(1.7,1.05,2.4),
+new THREE.Vector3(1.05,.78,1.48),
 new THREE.Vector3(0,.35,0)
 );
 };
