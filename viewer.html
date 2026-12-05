@@ -2480,6 +2480,7 @@ applyVisibility();
 updateLists();
 resetClipping();
 fitView();
+applyPreferredCameraView();
 
 $('explodeSlider').value=0;
 $('explodeLabel').textContent='0%';
@@ -3037,6 +3038,18 @@ camera.near=Math.max(maxDim/1500,.001);
 camera.far=maxDim*80;
 camera.updateProjectionMatrix();
 controls.update();
+}
+
+function applyPreferredCameraView(){
+let preferred='3quarter';
+try{
+const email=currentAuthUser?.email;
+preferred=(email&&localStorage.getItem('mm_pref_camera_'+email))||localStorage.getItem('mm_pref_camera')||'3quarter';
+}catch(error){console.warn('Could not read the preferred camera view:',error);}
+if(preferred==='front')setCameraPosition(new THREE.Vector3(0,.10,1));
+else if(preferred==='side')setCameraPosition(new THREE.Vector3(1,.10,0));
+else if(preferred==='top')setCameraPosition(new THREE.Vector3(0,1,.01));
+// 3/4 intentionally keeps fitView()'s initial model-loading angle and framing.
 }
 
 $('camFront').onclick=()=>setCameraPosition(new THREE.Vector3(0,.10,1));
