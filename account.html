@@ -1754,6 +1754,7 @@
     let mode = 'login';
     let currentUser = null;
     let authRequestInProgress = false;
+    let loginTransitionInProgress = false;
 
     // Used to prevent an old user's keybind request from
     // overwriting the inputs after another account signs in.
@@ -2280,9 +2281,9 @@
     } = supabase.auth.onAuthStateChange((event, session) => {
       const user = normalizeUser(session?.user);
 
-      if (user) {
+      if (user && !loginTransitionInProgress) {
         showLoggedIn(user);
-      } else {
+      } else if (!user) {
         showLoggedOut();
       }
 
@@ -2367,6 +2368,7 @@
           }
 
         } else {
+          loginTransitionInProgress = true;
           const { data, error } =
             await supabase.auth.signInWithPassword({
               email,
@@ -2379,23 +2381,30 @@
             throw new Error('No user was returned after signing in.');
           }
 
-          setStatus(
-            'authSuccess',
-            'Signed in successfully!',
-            'success'
-          );
+          setStatus('authSuccess', 'ACCESS GRANTED', 'success');
+          submitBtn.textContent = 'ACCESS GRANTED';
 
-          showLoggedIn(data.user);
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          window.location.href = 'account.html';
+          return;
         }
 
       } catch (error) {
         console.error('Authentication error:', error);
 
-        setStatus(
-          'authError',
-          error.message || 'Authentication failed. Please try again.',
-          'error'
-        );
+        loginTransitionInProgress = false;
+        const invalidCredentials = mode === 'login' &&
+          /invalid login credentials|invalid credentials|incorrect password|wrong password/i.test(error.message || '');
+
+        if (invalidCredentials) {
+          setStatus('authError', 'ACCESS DENIED', 'error');
+        } else {
+          setStatus(
+            'authError',
+            error.message || 'Authentication failed. Please try again.',
+            'error'
+          );
+        }
 
       } finally {
         authRequestInProgress = false;
