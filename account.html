@@ -432,10 +432,16 @@
       box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
     }
 
-    .password-input-wrap{display:flex;align-items:center;gap:8px;position:relative}
-    .password-input-wrap input{flex:1;min-width:0;padding-right:14px}
-    .password-visibility-btn{flex:0 0 auto;min-width:66px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.055);color:#cbd0d9;font:700 .76rem var(--font-sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-    .password-visibility-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+    .password-input-wrap{display:block;position:relative;width:100%}
+    .password-input-wrap input{width:100%;min-width:0;padding-right:48px}
+    .password-visibility-btn{position:absolute;right:9px;top:50%;display:grid;place-items:center;width:32px;height:32px;padding:0;transform:translateY(-50%);border:0;border-radius:8px;background:transparent;color:#8993a2;cursor:pointer;transition:color .18s ease,background .18s ease}
+    .password-visibility-btn:hover{background:rgba(255,255,255,.065);color:#f0f3f7}
+    .password-visibility-btn:focus-visible{outline:2px solid rgba(225,6,0,.7);outline-offset:2px}
+    .password-eye-icon{display:block;width:19px;height:19px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .password-eye-icon .eye-pupil{fill:currentColor;stroke:none;transform-origin:12px 12px;transition:transform .2s ease}
+    .password-eye-icon .eye-slash{stroke:#8993a2;stroke-width:2;stroke-dasharray:23;stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .24s ease,opacity .18s ease}
+    .password-visibility-btn.is-visible .eye-slash{stroke-dashoffset:23;opacity:0}
+    .password-visibility-btn.is-visible .eye-pupil{transform:scale(1.13)}
     .password-strength{margin:12px 0 18px;padding:15px 16px 14px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
     .password-strength-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .password-strength-copy{display:flex;flex-direction:column;gap:3px}
@@ -808,16 +814,16 @@
 
 
 
-/* Final 14-LED race rev layout: 5 red, 4 orange, 3 yellow, 2 green */
+/* Final 14-LED race rev layout: explicit colour classes prevent outline drift */
 .password-rev-lights{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:clamp(5px,1.05vw,9px)!important}
 .password-rev-light{width:clamp(15px,2vw,22px)!important;height:clamp(15px,2vw,22px)!important;flex:0 1 22px!important;min-width:0!important}
-.password-rev-light:nth-child(-n+5){--rev-color:#f0443e;--light:#f0443e;border-color:#f0443e!important}
-.password-rev-light:nth-child(n+6):nth-child(-n+9){--rev-color:#ff812b;--light:#ff812b;border-color:#ff812b!important}
-.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#ffd43b;--light:#ffd43b;border-color:#ffd43b!important}
-.password-rev-light:nth-child(n+13):nth-child(-n+14){--rev-color:#42d879;--light:#42d879;border-color:#42d879!important}
+.password-rev-lights .password-rev-light.rev-red{--rev-color:#f0443e!important;--light:#f0443e!important;border-color:#f0443e!important}
+.password-rev-lights .password-rev-light.rev-orange{--rev-color:#ff812b!important;--light:#ff812b!important;border-color:#ff812b!important}
+.password-rev-lights .password-rev-light.rev-yellow{--rev-color:#ffd43b!important;--light:#ffd43b!important;border-color:#ffd43b!important}
+.password-rev-lights .password-rev-light.rev-green{--rev-color:#42d879!important;--light:#42d879!important;border-color:#42d879!important}
 .password-rev-light:nth-child(13){transition-delay:300ms}
 .password-rev-light:nth-child(14){transition-delay:325ms}
-.password-rev-light.active{background:var(--light,var(--rev-color))!important;border-color:var(--rev-color)!important}
+.password-rev-lights .password-rev-light.active{background:var(--light)!important;border-color:var(--rev-color)!important}
 @media(max-width:520px){.password-rev-lights{gap:clamp(3px,1.4vw,6px)!important}.password-rev-light{width:clamp(14px,4.6vw,19px)!important;height:clamp(14px,4.6vw,19px)!important;flex-basis:clamp(14px,4.6vw,19px)!important}}
 
 </style>
@@ -1184,7 +1190,13 @@
                 placeholder="Enter new password"
                 autocomplete="new-password"
               />
-              <button type="button" class="password-visibility-btn" id="togglePasswordVisibility" aria-controls="newPassInput" aria-pressed="false">Show</button>
+              <button type="button" class="password-visibility-btn" id="togglePasswordVisibility" aria-label="Show password" aria-controls="newPassInput" aria-pressed="false">
+                <svg class="password-eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path class="eye-outline" d="M2.2 12s3.5-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.5 6.2-9.8 6.2S2.2 12 2.2 12Z"/>
+                  <circle class="eye-pupil" cx="12" cy="12" r="2.8"/>
+                  <path class="eye-slash" d="M4 4 20 20"/>
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -2431,7 +2443,8 @@
       const isVisible = input.type === 'text';
 
       input.type = isVisible ? 'password' : 'text';
-      button.textContent = isVisible ? 'Show' : 'Hide';
+      button.classList.toggle('is-visible', !isVisible);
+      button.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
       button.setAttribute('aria-pressed', String(!isVisible));
       input.focus();
     });
