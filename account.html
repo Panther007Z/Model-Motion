@@ -992,7 +992,32 @@
   .password-checks{gap:8px!important}
 }
 
-</style>
+
+
+/* Place the live rev-stage message above the LEDs. */
+.password-strength-heading{
+  order:1!important;
+  justify-content:center!important;
+  min-height:22px!important;
+  margin:0 0 7px!important;
+}
+.password-strength-state{
+  min-height:20px!important;
+  padding:3px 10px!important;
+}
+.password-rev-lights{
+  order:2!important;
+  padding:7px 3px 10px!important;
+}
+.password-checks{
+  order:3!important;
+}
+@media(max-width:520px){
+  .password-strength-heading{margin-bottom:6px!important}
+  .password-rev-lights{padding:6px 0 9px!important}
+}
+
+  </style>
 
   <script>
     (function () {
