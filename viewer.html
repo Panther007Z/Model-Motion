@@ -56,80 +56,55 @@ color:var(--text);
 font:13px var(--font-sans);
 }
 
-header{
-position:sticky;
-top:0;
-z-index:100;
-background:rgba(8,9,12,.88);
-backdrop-filter:blur(18px);
-border-bottom:1px solid rgba(255,255,255,.065);
-}
-.nav-container{
-max-width:1440px;
-margin:0 auto;
-padding:0 36px;
-height:70px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:24px;
-}
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(8,9,12,.88);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.065);
+    }
+    .nav-container{
+      max-width:1440px;
+      margin:0 auto;
+      padding:0 36px;
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .brand-wordmark{
+      font-weight:800;
+      font-style:italic;
+      font-size:1.35rem;
+      letter-spacing:-.04em;
+      color:#fff;
+    }
+    .brand-wordmark span,.footer-brand span{color:var(--red)}
+    .nav-links{display:flex;align-items:center;gap:32px}
+    .nav-item{
+      position:relative;
+      font-size:.88rem;
+      font-weight:600;
+      color:var(--muted);
+      padding:22px 0;
+      transition:color .2s;
+    }
+    .nav-item:hover,.nav-item.active{color:#fff}
+    .nav-item.active::after{
+      content:"";
+      position:absolute;
+      left:0;right:0;bottom:14px;
+      height:2px;
+      background:var(--red);
+      border-radius:2px;
+      box-shadow:0 0 12px color-mix(in srgb,var(--red) 70%,transparent);
+    }
+    .nav-actions{display:flex;align-items:center;gap:12px;position:relative}
 
-.brand{
-display:flex;
-align-items:center;
-gap:12px;
-color:var(--text);
-text-decoration:none;
-flex-shrink:0;
-white-space:nowrap;
-}
-
-.brand-wordmark{
-font-family:var(--font-sans);
-font-weight:800;
-font-style:italic;
-font-size:1.35rem;
-letter-spacing:-.04em;
-color:#fff;
-}
-
-:root[data-theme="light"] .brand-wordmark{
-color:var(--text);
-}
-
-.brand-wordmark span{color:var(--red)}
-.brand-logo .logo-light{fill:var(--logo-light)}
-.brand-logo .logo-light-secondary{fill:var(--logo-light-secondary)}
-.brand-logo .logo-accent{fill:var(--red)}
-
-.brand-logo .logo-accent-secondary{
-fill:color-mix(in srgb,var(--red) 75%,black);
-}
-
-.nav-links{display:flex;align-items:center;gap:32px}
-.nav-item{
-position:relative;
-font-size:.88rem;
-font-weight:600;
-color:var(--muted);
-padding:22px 0;
-text-decoration:none;
-transition:color .2s;
-}
-.nav-item:hover,.nav-item.active{color:#fff}
-.nav-item.active::after{
-content:"";
-position:absolute;
-left:0;right:0;bottom:14px;
-height:2px;
-background:var(--red);
-border-radius:2px;
-box-shadow:0 0 12px color-mix(in srgb,var(--red) 70%,transparent);
-}
-.nav-actions{display:flex;align-items:center;gap:12px;position:relative}
-
-.headright{display:flex;align-items:center;gap:12px;white-space:nowrap;position:relative;flex:0 0 auto}
+    /* SEARCH */
 
     .search-pill{
       position:relative;
@@ -187,11 +162,6 @@ box-shadow:0 0 12px color-mix(in srgb,var(--red) 70%,transparent);
     .search-clear:hover{color:#fff;background:rgba(255,255,255,.14)}
     .search-clear svg{width:13px;height:13px}
 
-     .opacity-control{display:none}
-    .opacity-control.visible{display:block}
-.coming-soon-panel{padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
-.coming-soon-tag{display:inline-block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em}
-.coming-soon-panel p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
     .search-results-popup{
       position:absolute;
       top:calc(100% + 12px);
@@ -287,7 +257,7 @@ box-shadow:0 0 12px color-mix(in srgb,var(--red) 70%,transparent);
       color:#858d9a;font-size:.67rem;font-weight:600;
     }
     .search-popup-footer-icon{
-      width:28px;height:28px;
+      width:23px;height:23px;
       flex-shrink:0;
       display:grid;place-items:center;
       border-radius:50%;
@@ -298,62 +268,37 @@ box-shadow:0 0 12px color-mix(in srgb,var(--red) 70%,transparent);
 
     /* ACCOUNT */
 
-.icon-circle-btn{
-width:40px;
-height:40px;
-border-radius:50%;
-background:rgba(255,255,255,.045);
-border:1px solid rgba(255,255,255,.14);
-color:var(--muted);
-display:grid;
-place-items:center;
-cursor:pointer;
-padding:0;
-transition:border-color .2s,background .2s,color .2s,transform .15s;
-text-decoration:none;
-flex-shrink:0;
-}
+    .icon-circle-btn{
+      width:40px;height:40px;
+      border-radius:50%;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--muted);
+      display:grid;place-items:center;
+      cursor:pointer;
+      transition:all .2s;
+      text-decoration:none;
+    }
+    .icon-circle-btn:hover{
+      border-color:rgba(255,255,255,.35);
+      background:rgba(255,255,255,.09);
+      color:#fff;
+      transform:translateY(-1px);
+    }
+    .icon-circle-btn.active-account{
+      background:rgba(255,255,255,.045)!important;
+      border:1.5px solid var(--red)!important;
+      color:var(--red)!important;
+      box-shadow:none!important;
+      font-weight:800;
+      font-size:.75rem;
+    }
+    .icon-circle-btn.active-account:hover{
+      background:rgba(255,255,255,.09)!important;
+      border-color:var(--red)!important;
+      color:var(--red)!important;
+    }
 
-.icon-circle-btn:hover{
-border-color:rgba(255,255,255,.25);
-background:rgba(255,255,255,.09);
-color:var(--text);
-transform:translateY(-1px);
-}
-
-.icon-circle-btn.active-account,
-.icon-circle-btn.active-account:hover{
-background:rgba(255,255,255,.045)!important;
-border:1.5px solid var(--red)!important;
-color:var(--red)!important;
-box-shadow:none!important;
-font-size:.75rem;
-font-weight:800;
-letter-spacing:.02em;
-transform:none;
-}
-
-.headright .icon-circle-btn{
-box-sizing:border-box;
-display:grid;
-place-items:center;
-flex:0 0 40px;
-width:40px;
-min-width:40px;
-max-width:40px;
-height:40px;
-min-height:40px;
-padding:0;
-line-height:1;
-overflow:hidden;
-}
-
-.headright .icon-circle-btn svg{
-display:block;
-width:18px;
-height:18px;
-flex:none;
-}
 
 main{
 height:calc(100% - 70px);
@@ -759,49 +704,7 @@ document.documentElement.dataset.theme=mode;
 
 <body>
 
-<header>
-<div class="nav-container">
-<a href="index.html" class="brand">
-<svg class="brand-logo" width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M50 4L12 24L25 31L50 18V4Z" class="logo-light"/>
-<path d="M50 32L37 25L25 31L50 44V32Z" class="logo-light-secondary"/>
-<path d="M50 4L88 24L75 31L50 18V4Z" class="logo-accent"/>
-<path d="M50 32L63 25L75 31L50 44V32Z" class="logo-accent-secondary"/>
-<path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" class="logo-light"/>
-<path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" class="logo-accent"/>
-</svg>
 
-<div class="brand-wordmark">Model<span>Motion</span></div>
-</a>
-
-<nav class="nav-links" aria-label="Main navigation">
-<a href="index.html" class="nav-item">Explore</a>
-<a href="library.html" class="nav-item">Library</a>
-<a href="viewer.html" class="nav-item active">Viewer</a>
-</nav>
-
-<div class="nav-actions">
-<form action="library.html" method="GET" class="search-pill" id="headerSearchForm">
-<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-<circle cx="11" cy="11" r="8"/>
-<path d="m21 21-4.35-4.35"/>
-</svg>
-<input type="text" name="q" id="headerSearchInput" placeholder="Find a model..." autocomplete="off" aria-label="Search models" aria-controls="headerSearchPopup" aria-expanded="false">
-<button type="button" class="search-clear" id="headerSearchClear" aria-label="Clear search">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
-</button>
-</form>
-<div class="search-results-popup" id="headerSearchPopup" role="listbox" aria-label="Search results"></div>
-
-<a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-<circle cx="12" cy="7" r="4"/>
-</svg>
-</a>
-</div>
-</div>
-</header>
 
 <main>
 
