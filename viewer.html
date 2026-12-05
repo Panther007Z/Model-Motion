@@ -1391,7 +1391,7 @@ if(userKeybinds[action]){
 badge.textContent=userKeybinds[action].toUpperCase();
 }
 });
-renderShortcutGuide();
+window.mmRenderShortcutGuide?.();
 }
 
 function setKeybindStatus(message,isError=false){
@@ -2889,6 +2889,8 @@ list.innerHTML=Object.entries(shortcutDescriptions).map(([action,label])=>
 '<div class="shortcut-row"><span>'+label+'</span><kbd>'+escapeHtml((userKeybinds[action]||DEFAULT_KEYBINDS[action]||'—').toUpperCase())+'</kbd></div>'
 ).join('');
 }
+window.mmRenderShortcutGuide=renderShortcutGuide;
+renderShortcutGuide();
 function openShortcutGuide(){renderShortcutGuide();shortcutsModal.classList.add('open');$('shortcutsClose').focus();}
 function closeShortcutGuide(){shortcutsModal.classList.remove('open');$('shortcutHelpBtn').focus();}
 $('shortcutHelpBtn').addEventListener('click',openShortcutGuide);
