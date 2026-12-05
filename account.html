@@ -452,10 +452,10 @@
     .password-rev-labels,.password-rev-scale{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#747d8b;font-size:.59rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     .password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,13px);padding:14px 4px 12px}
     .password-rev-light{display:block;width:clamp(11px,2.1vw,15px);height:clamp(11px,2.1vw,15px);flex:0 0 auto;border-radius:50%;background:#272b32;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 2px rgba(0,0,0,.2);opacity:.48;transition:background .18s ease,box-shadow .18s ease,opacity .18s ease,transform .18s ease}
-    .password-rev-light:nth-child(-n+3){--rev-color:#ff4038}
-    .password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff941f}
-    .password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffe044}
-    .password-rev-light:nth-child(n+10){--rev-color:#38ed79}
+    .password-rev-light:nth-child(-n+3){--rev-color:#ff302b}
+    .password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff9f12}
+    .password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffeb38}
+    .password-rev-light:nth-child(n+10){--rev-color:#29ff70}
     .password-rev-light{border-color:color-mix(in srgb,var(--rev-color) 72%,#252932);transition:background .22s ease,box-shadow .22s ease,opacity .22s ease,transform .22s ease,border-color .22s ease}
     .password-rev-light:nth-child(1){transition-delay:0ms}
     .password-rev-light:nth-child(2){transition-delay:25ms}
@@ -472,10 +472,10 @@
     .password-rev-light.active{background:var(--rev-color);border-color:color-mix(in srgb,var(--rev-color) 75%,white);opacity:1;transform:translateY(-1px);box-shadow:0 0 9px color-mix(in srgb,var(--rev-color) 78%,transparent),0 0 19px color-mix(in srgb,var(--rev-color) 34%,transparent),inset 0 1px 1px rgba(255,255,255,.58)}
     .password-rev-scale{letter-spacing:.09em}
     .password-strength p{margin:9px 0 0;font-size:.7rem;line-height:1.45;color:#858b96}
-    .password-strength[data-strength="weak"] .password-strength-state{color:#ff4038}
-    .password-strength[data-strength="fair"] .password-strength-state{color:#ff941f}
-    .password-strength[data-strength="good"] .password-strength-state{color:#ffe044}
-    .password-strength[data-strength="strong"] .password-strength-state{color:#38ed79}
+    .password-strength[data-strength="weak"] .password-strength-state{color:#ff302b}
+    .password-strength[data-strength="fair"] .password-strength-state{color:#ff9f12}
+    .password-strength[data-strength="good"] .password-strength-state{color:#ffeb38}
+    .password-strength[data-strength="strong"] .password-strength-state{color:#29ff70}
     @media(max-width:520px){.password-rev-lights{gap:6px;padding:14px 1px 12px}.password-rev-light{width:15px;height:15px}.password-strength{padding:13px}}
     .keybind-row input:focus{border-color:color-mix(in srgb,var(--accent) 65%,#555);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent);outline:none}
 
@@ -509,6 +509,39 @@
       opacity:.55;
       cursor:wait;
       transform:none;
+    }
+
+    /* Access-key update: visibly inactive until every strength requirement passes. */
+    #updateAccessKeyBtn{
+      min-width:170px;
+      transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s,opacity .2s;
+    }
+    #updateAccessKeyBtn:disabled{
+      opacity:.42;
+      cursor:not-allowed;
+      color:#858b96;
+      background:rgba(255,255,255,.035);
+      border-color:rgba(255,255,255,.08);
+      box-shadow:none;
+      filter:saturate(.35);
+    }
+    #updateAccessKeyBtn:not(:disabled){
+      opacity:1;
+      cursor:pointer;
+      color:#fff;
+      background:#e10600;
+      border-color:#ff302b;
+      box-shadow:0 0 0 1px rgba(255,48,43,.12),0 3px 12px rgba(255,48,43,.18);
+    }
+    #updateAccessKeyBtn:not(:disabled):hover{
+      background:#ff302b;
+      border-color:#ff625d;
+      box-shadow:0 0 0 1px rgba(255,48,43,.2),0 5px 16px rgba(255,48,43,.28);
+      transform:translateY(-1px);
+    }
+    #updateAccessKeyBtn:focus-visible{
+      outline:2px solid #ff625d;
+      outline-offset:3px;
     }
 
     .btn-primary {
@@ -748,17 +781,17 @@
 .password-rev-labels,.password-rev-scale{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#747d8b;font-size:.59rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.35vw,12px);padding:16px 4px 14px}
 .password-rev-light{display:block;width:clamp(15px,2.4vw,19px);height:clamp(15px,2.4vw,19px);flex:0 0 auto;border-radius:50%;background:#272b32;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 2px rgba(0,0,0,.2);opacity:.48;transition:background .18s ease,box-shadow .18s ease,opacity .18s ease,transform .18s ease}
-.password-rev-light:nth-child(-n+3){--rev-color:#ff4038}
-.password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff941f}
-.password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffe044}
-.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#38ed79}
+.password-rev-light:nth-child(-n+3){--rev-color:#ff302b}
+.password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff9f12}
+.password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffeb38}
+.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#29ff70}
 .password-rev-light.active{background:var(--rev-color);border-color:color-mix(in srgb,var(--rev-color) 75%,white);opacity:1;transform:translateY(-1px);box-shadow:0 0 7px color-mix(in srgb,var(--rev-color) 70%,transparent),0 0 16px color-mix(in srgb,var(--rev-color) 28%,transparent),inset 0 1px 1px rgba(255,255,255,.5)}
 .password-rev-scale{letter-spacing:.09em}
 .password-strength p{margin:9px 0 0;font-size:.7rem;line-height:1.45;color:#858b96}
-.password-strength[data-strength="weak"] .password-strength-state{color:#ff4038}
-.password-strength[data-strength="fair"] .password-strength-state{color:#ff941f}
-.password-strength[data-strength="good"] .password-strength-state{color:#ffe044}
-.password-strength[data-strength="strong"] .password-strength-state{color:#38ed79}
+.password-strength[data-strength="weak"] .password-strength-state{color:#ff302b}
+.password-strength[data-strength="fair"] .password-strength-state{color:#ff9f12}
+.password-strength[data-strength="good"] .password-strength-state{color:#ffeb38}
+.password-strength[data-strength="strong"] .password-strength-state{color:#29ff70}
 @media(max-width:520px){.password-rev-lights{gap:7px}.password-rev-light{width:11px;height:11px}.password-strength{padding:13px}}
 
 
@@ -769,47 +802,47 @@
 .password-strength-state{font-size:.63rem;font-weight:800;letter-spacing:.12em;color:#a6afbb}
 .password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.6vw,12px);padding:3px 2px 5px}
 .password-rev-light{display:block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#30343b;opacity:.38;box-shadow:inset 0 1px 2px rgba(0,0,0,.8);transition:opacity .16s ease,background .16s ease,box-shadow .16s ease}
-.password-rev-light.rev-red{--light:#ff4038}
+.password-rev-light.rev-red{--light:#ff302b}
 .password-rev-light.rev-orange{--light:#ff8a32}
-.password-rev-light.rev-yellow{--light:#ffe044}
-.password-rev-light.rev-green{--light:#38ed79}
+.password-rev-light.rev-yellow{--light:#ffeb38}
+.password-rev-light.rev-green{--light:#29ff70}
 .password-rev-light.active{background:var(--light)!important;opacity:1;box-shadow:0 0 6px color-mix(in srgb,var(--light) 65%,transparent)}
 .password-strength-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;color:#7f8794;font-size:.66rem;line-height:1.35}
 .password-rev-endpoint{flex:0 0 auto;font-size:.57rem;font-weight:800;letter-spacing:.13em;color:#69717e}
-.password-strength[data-strength="weak"] .password-strength-state{color:#ff4038}
+.password-strength[data-strength="weak"] .password-strength-state{color:#ff302b}
 .password-strength[data-strength="fair"] .password-strength-state{color:#ff8a32}
-.password-strength[data-strength="good"] .password-strength-state{color:#ffe044}
-.password-strength[data-strength="strong"] .password-strength-state{color:#38ed79}
+.password-strength[data-strength="good"] .password-strength-state{color:#ffeb38}
+.password-strength[data-strength="strong"] .password-strength-state{color:#29ff70}
 @media(max-width:520px){.password-rev-lights{gap:6px}.password-rev-light{width:8px;height:8px;flex-basis:8px}.password-strength-footer{font-size:.61rem}}
 
 
 /* Current password shift-light sizing and requirement checklist */
 .password-rev-lights{gap:clamp(9px,1.5vw,13px)!important;padding:19px 4px 17px!important}
 .password-rev-light{width:24px!important;height:24px!important;flex:0 0 24px!important;border-width:2px!important}
-.password-rev-light:nth-child(-n+3){--rev-color:#ff4038;border-color:#ff4038!important}
-.password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff941f;border-color:#ff941f!important}
-.password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffe044;border-color:#ffe044!important}
-.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#38ed79;border-color:#38ed79!important}
+.password-rev-light:nth-child(-n+3){--rev-color:#ff302b;border-color:#ff302b!important}
+.password-rev-light:nth-child(n+4):nth-child(-n+6){--rev-color:#ff9f12;border-color:#ff9f12!important}
+.password-rev-light:nth-child(n+7):nth-child(-n+9){--rev-color:#ffeb38;border-color:#ffeb38!important}
+.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#29ff70;border-color:#29ff70!important}
 .password-rev-light.active{border-color:var(--rev-color)!important}
 .password-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:2px 2px 4px}
 .password-check{display:flex;align-items:center;gap:9px;min-width:0;color:#8b94a2;font-size:.7rem;font-weight:650;line-height:1.35;transition:color .18s ease}
 .password-check-indicator{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 15px;width:15px;height:15px;border:1px solid #59616d;border-radius:50%;background:#171c24;transition:all .18s ease}
 .password-check-indicator::after{content:"";width:4px;height:4px;border-radius:50%;background:#687382;transition:all .18s ease}
 .password-check.met{color:#dce2e9}
-.password-check.met .password-check-indicator{border-color:#38ed79;background:rgba(66,216,121,.12);box-shadow:0 0 8px rgba(66,216,121,.12)}
-.password-check.met .password-check-indicator::after{width:6px;height:6px;background:#38ed79;box-shadow:0 0 6px rgba(66,216,121,.55)}
+.password-check.met .password-check-indicator{border-color:#29ff70;background:rgba(66,216,121,.12);box-shadow:0 0 8px rgba(66,216,121,.12)}
+.password-check.met .password-check-indicator::after{width:6px;height:6px;background:#29ff70;box-shadow:0 0 6px rgba(66,216,121,.55)}
 .password-strength-footer{margin-top:11px}
 @media(max-width:520px){.password-rev-lights{gap:6px!important;padding:16px 0 14px!important}.password-rev-light{width:19px!important;height:19px!important;flex-basis:19px!important}.password-checks{grid-template-columns:1fr;gap:7px}}
 
 /* Compact four-stage rev meter: three LEDs per colour band */
 .password-rev-lights{gap:clamp(7px,1.2vw,10px)!important;padding:14px 4px 12px!important}
 .password-rev-light{width:22px!important;height:22px!important;flex:0 0 22px!important}
-.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#38ed79;--light:#38ed79;border-color:#38ed79!important}
+.password-rev-light:nth-child(n+10):nth-child(-n+12){--rev-color:#29ff70;--light:#29ff70;border-color:#29ff70!important}
 .password-rev-light.active{background:var(--light,var(--rev-color))!important;border-color:var(--rev-color)!important}
 .password-checks{gap:6px 14px;margin:0 2px 2px}
 .password-check{font-size:.67rem;gap:7px}
 .password-strength-footer{margin-top:8px}
-.password-strength[data-strength="strong"] .password-strength-state{color:#38ed79}
+.password-strength[data-strength="strong"] .password-strength-state{color:#29ff70}
 @media(max-width:520px){.password-rev-lights{gap:5px!important;padding:12px 0 10px!important}.password-rev-light{width:18px!important;height:18px!important;flex-basis:18px!important}.password-checks{gap:6px}}
 
 
@@ -817,10 +850,10 @@
 /* Final 14-LED race rev layout: explicit colour classes prevent outline drift */
 .password-rev-lights{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:clamp(5px,1.05vw,9px)!important}
 .password-rev-light{width:clamp(15px,2vw,22px)!important;height:clamp(15px,2vw,22px)!important;flex:0 1 22px!important;min-width:0!important}
-.password-rev-lights .password-rev-light.rev-red{--rev-color:#ff4038!important;--light:#ff4038!important;border-color:#ff4038!important}
-.password-rev-lights .password-rev-light.rev-orange{--rev-color:#ff941f!important;--light:#ff941f!important;border-color:#ff941f!important}
-.password-rev-lights .password-rev-light.rev-yellow{--rev-color:#ffe044!important;--light:#ffe044!important;border-color:#ffe044!important}
-.password-rev-lights .password-rev-light.rev-green{--rev-color:#38ed79!important;--light:#38ed79!important;border-color:#38ed79!important}
+.password-rev-lights .password-rev-light.rev-red{--rev-color:#ff302b!important;--light:#ff302b!important;border-color:#ff302b!important}
+.password-rev-lights .password-rev-light.rev-orange{--rev-color:#ff9f12!important;--light:#ff9f12!important;border-color:#ff9f12!important}
+.password-rev-lights .password-rev-light.rev-yellow{--rev-color:#ffeb38!important;--light:#ffeb38!important;border-color:#ffeb38!important}
+.password-rev-lights .password-rev-light.rev-green{--rev-color:#29ff70!important;--light:#29ff70!important;border-color:#29ff70!important}
 .password-rev-light:nth-child(13){transition-delay:300ms}
 .password-rev-light:nth-child(14){transition-delay:325ms}
 .password-rev-lights .password-rev-light.active{background:var(--light)!important;border-color:var(--rev-color)!important}
@@ -834,12 +867,12 @@
 .password-rev-lights{margin:0!important;padding:9px 3px 11px!important;gap:clamp(5px,1vw,8px)!important}
 .password-checks{margin-top:3px!important;gap:7px 14px!important}
 .password-strength-footer,.password-strength-caption,.password-rev-endpoint{display:none!important}
-.password-strength[data-strength="weak"]::before{background:#ff4038!important}
-.password-strength[data-strength="fair"]::before{background:#ff941f!important}
-.password-strength[data-strength="good"]::before{background:#ffe044!important}
-.password-strength[data-strength="strong"]::before{background:#38ed79!important}
-.password-strength[data-strength="good"] .password-strength-state{color:#ffe044!important;border-color:transparent!important;background:transparent!important}
-.password-strength[data-strength="good"] .password-strength-state{color:#ffe044!important}
+.password-strength[data-strength="weak"]::before{background:#ff302b!important}
+.password-strength[data-strength="fair"]::before{background:#ff9f12!important}
+.password-strength[data-strength="good"]::before{background:#ffeb38!important}
+.password-strength[data-strength="strong"]::before{background:#29ff70!important}
+.password-strength[data-strength="good"] .password-strength-state{color:#ffeb38!important;border-color:transparent!important;background:transparent!important}
+.password-strength[data-strength="good"] .password-strength-state{color:#ffeb38!important}
 .password-strength[data-strength="good"] .password-strength-heading{border-color:transparent!important;box-shadow:none!important}
 @media(max-width:520px){.password-strength{padding:10px!important}.password-rev-lights{gap:clamp(3px,1vw,5px)!important;padding:8px 0 10px!important}.password-rev-light{width:clamp(14px,4.4vw,18px)!important;height:clamp(14px,4.4vw,18px)!important;flex-basis:clamp(14px,4.4vw,18px)!important}}
 
@@ -1191,7 +1224,7 @@
       <div class="card">
 
         <div class="card-header">
-          <h2>Security Credentials</h2>
+          <h2>Access Key</h2>
         </div>
 
         <form id="updatePassForm">
@@ -1203,7 +1236,7 @@
                 type="password"
                 id="newPassInput"
                 required
-                minlength="6"
+                minlength="12"
                 placeholder="Enter access key"
                 autocomplete="new-password"
               />
@@ -1249,7 +1282,7 @@
           <div class="msg error" id="passError" role="alert"></div>
           <div class="msg success" id="passSuccess" role="status"></div>
 
-          <button type="submit" class="btn">
+          <button type="submit" class="btn" id="updateAccessKeyBtn" disabled aria-disabled="true">
             Update Access Key
           </button>
 
@@ -2451,6 +2484,13 @@
         activeCount + ' of 14 shift lights illuminated' +
           (allRequirementsMet ? '; all four access key requirements met' : '; green lights locked until all four requirements are met')
       );
+
+      const updateButton = $('updateAccessKeyBtn');
+      if (updateButton && !updateButton.dataset.updating) {
+        updateButton.disabled = !allRequirementsMet;
+        updateButton.setAttribute('aria-disabled', String(!allRequirementsMet));
+      }
+      return allRequirementsMet;
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
 
@@ -2499,10 +2539,12 @@
         return;
       }
 
-      const button = event.submitter;
+      const button = $('updateAccessKeyBtn');
 
       if (button) {
+        button.dataset.updating = 'true';
         button.disabled = true;
+        button.setAttribute('aria-disabled', 'true');
         button.textContent = 'Updating...';
       }
 
@@ -2533,8 +2575,9 @@
 
       } finally {
         if (button) {
-          button.disabled = false;
+          delete button.dataset.updating;
           button.textContent = 'Update Access Key';
+          updatePasswordStrength();
         }
       }
     });
