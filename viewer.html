@@ -1745,6 +1745,7 @@ const tagHeuer=isTagHeuerPart(part);
 
 object.traverse(node=>{
 if(!node.isMesh)return;
+const tagHeuerMesh=tagHeuer||/tag\\s*heuer/i.test(node.name||'');
 
 /*
  * Keep one stable, per-mesh set of working materials. Replacing and
@@ -1777,9 +1778,9 @@ if(!material)continue;
 const base=material.userData.mmDisplayBase;
 if(!base)continue;
 
-const nextTransparent=ghost||glass?true:(tagHeuer?false:base.transparent);
-const nextOpacity=ghost?bodyOpacity:(glass ? 0.18 : (tagHeuer ? 1 : base.opacity));
-const nextDepthWrite=ghost||glass?false:(tagHeuer?true:base.depthWrite);
+const nextTransparent=ghost||glass?true:(tagHeuerMesh?false:base.transparent);
+const nextOpacity=ghost?bodyOpacity:(glass ? 0.18 : (tagHeuerMesh ? 1 : base.opacity));
+const nextDepthWrite=ghost||glass?false:(tagHeuerMesh?true:base.depthWrite);
 
 if(material.transparent!==nextTransparent){
 material.transparent=nextTransparent;
@@ -1790,7 +1791,7 @@ material.depthWrite=nextDepthWrite;
 material.clippingPlanes=activePlanes;
 material.clipShadows=activePlanes.length>0;
 }
-if(tagHeuer)node.renderOrder=3;
+if(tagHeuerMesh)node.renderOrder=3;
 else if(windscreen&&clearGlass)node.renderOrder=1;
 else node.renderOrder=0;
 });
