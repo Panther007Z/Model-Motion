@@ -909,6 +909,43 @@
   margin-top:0!important;
 }
 
+
+/* Stage readout sits below the rev lights, like a compact dashboard indicator. */
+.password-strength{
+  display:flex!important;
+  flex-direction:column!important;
+}
+.password-rev-lights{order:1!important;padding:5px 3px 7px!important}
+.password-strength-heading{
+  order:2!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:20px!important;
+  margin:0 0 7px!important;
+  line-height:1!important;
+}
+.password-strength-state{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:18px!important;
+  padding:2px 9px!important;
+  border:1px solid currentColor!important;
+  border-radius:4px!important;
+  background:color-mix(in srgb,currentColor 8%,transparent)!important;
+  font-size:.61rem!important;
+  line-height:1!important;
+  letter-spacing:.14em!important;
+  white-space:nowrap!important;
+}
+.password-checks{order:3!important;margin-top:0!important}
+.password-strength[data-strength="empty"] .password-strength-state{color:#a6afbb!important}
+@media(max-width:520px){
+  .password-strength-heading{margin-bottom:6px!important}
+  .password-strength-state{font-size:.57rem!important;letter-spacing:.11em!important}
+}
+
 </style>
 
   <script>
