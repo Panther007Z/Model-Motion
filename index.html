@@ -1122,6 +1122,30 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 .hero-visual-caption span:first-child{display:flex;flex-direction:column;gap:3px}
 .hero-visual-caption strong{font-size:.84rem;color:#f1f2f4}.hero-visual-caption small{font-size:.68rem;color:#858d9a}
 .hero-visual-arrow{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:50%;color:#aab1bd}
+
+.showroom-visual{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.showroom-slides{position:relative;z-index:1;display:grid;flex:1;min-height:0}
+.showroom-slide{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;min-width:0;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1),visibility .45s}
+.showroom-slide.active-slide{opacity:1;visibility:visible;transform:translateX(0);z-index:2}
+.showroom-slide .hero-image-frame{width:100%;min-height:235px;flex:1;padding:0 4px}
+.showroom-slide .hero-image-frame img{max-height:290px}
+.showroom-slide .hero-visual-caption{width:100%;flex-shrink:0}
+.showroom-coming-soon{position:relative;isolation:isolate;overflow:hidden;display:flex;flex:1;min-height:235px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;text-decoration:none;border:1px dashed rgba(255,255,255,.16);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));color:#f1f2f4}
+.showroom-coming-soon strong{font-size:1.02rem;letter-spacing:-.025em}
+.showroom-coming-soon small{font-size:.72rem;color:#929aa8}
+.coming-soon-mark{position:relative;z-index:2;font-family:Michroma,sans-serif;font-size:2.1rem;font-weight:900;letter-spacing:-.13em;color:#d9dde4;text-shadow:0 0 28px color-mix(in srgb,var(--accent) 28%,transparent)}
+.coming-soon-orbit{position:absolute;z-index:-1;width:180px;height:180px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:50%;transform:rotate(-25deg) scaleY(.42)}
+.orbit-one{width:220px;height:220px}.orbit-two{width:150px;height:150px;transform:rotate(38deg) scaleY(.55)}
+.showroom-controls{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,.075)}
+.showroom-indicators{display:flex;align-items:center;gap:7px}
+.showroom-indicator{width:34px;height:4px;min-height:4px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.17);overflow:hidden;cursor:pointer}
+.showroom-indicator span{display:block;width:0;height:100%;background:var(--accent);border-radius:4px}
+.showroom-indicator.active span{animation:showroomProgress 7000ms linear forwards}
+@keyframes showroomProgress{from{width:0}to{width:100%}}
+.showroom-arrows{display:flex;gap:6px}
+.showroom-arrows button{width:29px;height:29px;min-height:29px;padding:0;border-radius:50%;font-size:15px;color:#c5cad3}
+@media(max-width:720px){.showroom-slide .hero-image-frame{min-height:205px}.showroom-coming-soon{min-height:205px}.showroom-controls{padding-top:8px}}
+
 .hero-outer{background:radial-gradient(ellipse at 74% 44%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 43%),linear-gradient(180deg,#0b0c10 0%,#060709 100%);border-bottom:1px solid rgba(255,255,255,.06)}
 .hero-diagonal-accent,.hero-showroom-floor,.hero-slideshow-container,.hero-footer-bar{display:none!important}
 @media(max-width:900px){.hero{grid-template-columns:1fr 1fr;padding:44px 28px;gap:22px}.hero-content h1{font-size:clamp(2.4rem,5vw,3.4rem)}.hero-visual{min-height:300px;padding:17px}.hero-image-frame{min-height:225px}}
@@ -1296,21 +1320,45 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 <div class="hero-outer">
   <section class="hero">
     <div class="hero-content">
-      <p class="eyebrow">FEATURED SHOWROOM</p>
-      <h1>Explore beyond<br>the <span>surface.</span></h1>
-      <p class="hero-sub">McLaren MP4/4 · Formula 1 · 1988</p>
-      <p class="hero-desc">Explore a detailed 3D reconstruction of an iconic Formula 1 car. Inspect individual components, examine its construction and discover how the complete model fits together.</p>
+      <p class="eyebrow" id="slideEyebrow">FEATURED SHOWROOM</p>
+      <h1 id="slideTitle">Explore beyond<br>the <span>surface.</span></h1>
+      <p class="hero-sub" id="slideSub">McLaren MP4/4 · Formula 1 · 1988</p>
+      <p class="hero-desc" id="slideDesc">Explore a detailed 3D reconstruction of an iconic Formula 1 car. Inspect individual components, examine its construction and discover how the complete model fits together.</p>
       <div class="hero-cta-row">
-        <a href="viewer.html?model=mclaren-mp4-4" class="btn-primary">Launch 3D Viewer &rarr;</a>
+        <a href="viewer.html?model=mclaren-mp4-4" id="slideActionBtn" class="btn-primary">Launch 3D Viewer &rarr;</a>
         <a href="library.html" class="btn-secondary">Browse library</a>
       </div>
-      <div class="hero-meta"><span class="hero-meta-dot"></span> AVAILABLE NOW <span class="hero-meta-divider"></span> 3D MODEL EXPERIENCE</div>
+      <div class="hero-meta" id="slideMeta"><span class="hero-meta-dot"></span> AVAILABLE NOW <span class="hero-meta-divider"></span> 3D MODEL EXPERIENCE</div>
     </div>
-    <a class="hero-visual" href="viewer.html?model=mclaren-mp4-4" aria-label="Open McLaren MP4/4 in the 3D viewer">
+
+    <div class="hero-visual showroom-visual" aria-label="Featured ModelMotion showroom slideshow">
       <div class="hero-visual-glow"></div>
-      <div class="hero-image-frame"><img src="mp4-4-car.png" alt="McLaren MP4/4 3D model preview"></div>
-      <div class="hero-visual-caption"><span><strong>McLaren MP4/4</strong><small>1988 · Formula 1</small></span><span class="hero-visual-arrow">&rarr;</span></div>
-    </a>
+      <div class="showroom-slides">
+        <div class="showroom-slide active-slide" data-eyebrow="FEATURED SHOWROOM" data-title="Explore beyond<br>the <span>surface.</span>" data-sub="McLaren MP4/4 · Formula 1 · 1988" data-desc="Explore a detailed 3D reconstruction of an iconic Formula 1 car. Inspect its components, examine its construction and discover how the complete model fits together." data-btn-text="Launch 3D Viewer →" data-btn-link="viewer.html?model=mclaren-mp4-4" data-meta="AVAILABLE NOW|3D MODEL EXPERIENCE">
+          <a class="hero-image-frame" href="viewer.html?model=mclaren-mp4-4" aria-label="Open McLaren MP4/4 in the 3D viewer"><img src="mp4-4-car.png" alt="McLaren MP4/4 3D model preview"></a>
+          <div class="hero-visual-caption"><span><strong>McLaren MP4/4</strong><small>1988 · Formula 1</small></span><a class="hero-visual-arrow" href="viewer.html?model=mclaren-mp4-4" aria-label="Open model">→</a></div>
+        </div>
+        <div class="showroom-slide" data-eyebrow="EXPANDING LIBRARY" data-title="More models<br><span>coming soon.</span>" data-sub="The ModelMotion collection is growing" data-desc="New engineering and motorsport models are in development. Check back as the collection expands." data-btn-text="Explore Library →" data-btn-link="library.html" data-meta="COLLECTION IN PROGRESS|NEW MODELS IN DEVELOPMENT">
+          <a class="showroom-coming-soon" href="library.html" aria-label="Browse the ModelMotion library">
+            <span class="coming-soon-orbit orbit-one"></span><span class="coming-soon-orbit orbit-two"></span>
+            <span class="coming-soon-mark">MM</span>
+            <strong>More Models Coming Soon</strong>
+            <small>New engineering assemblies are on the way.</small>
+          </a>
+          <div class="hero-visual-caption"><span><strong>Expanding collection</strong><small>Engineering · Motorsport · More</small></span><a class="hero-visual-arrow" href="library.html" aria-label="Browse library">→</a></div>
+        </div>
+      </div>
+      <div class="showroom-controls">
+        <div class="showroom-indicators" aria-label="Choose showroom slide">
+          <button type="button" class="showroom-indicator active" data-showroom-slide="0" aria-label="Show McLaren MP4/4 slide"><span></span></button>
+          <button type="button" class="showroom-indicator" data-showroom-slide="1" aria-label="Show coming soon slide"><span></span></button>
+        </div>
+        <div class="showroom-arrows">
+          <button type="button" id="prevSlideBtn" aria-label="Previous showroom slide">←</button>
+          <button type="button" id="nextSlideBtn" aria-label="Next showroom slide">→</button>
+        </div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -1721,194 +1769,74 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
     }
 
     /* =========================================
-       HERO SLIDESHOW
+       SHOWROOM SLIDESHOW
     ========================================== */
+    const showroomSlides=Array.from(document.querySelectorAll('.showroom-slide'));
+    const showroomIndicators=Array.from(document.querySelectorAll('.showroom-indicator'));
+    const slideEyebrow=document.getElementById('slideEyebrow');
+    const slideTitle=document.getElementById('slideTitle');
+    const slideSub=document.getElementById('slideSub');
+    const slideDesc=document.getElementById('slideDesc');
+    const slideActionBtn=document.getElementById('slideActionBtn');
+    const slideMeta=document.getElementById('slideMeta');
+    const prevSlideBtn=document.getElementById('prevSlideBtn');
+    const nextSlideBtn=document.getElementById('nextSlideBtn');
 
-    const slides = Array.from(
-      document.querySelectorAll('.hero-slide')
-    );
+    if(showroomSlides.length){
+      let currentSlide=0;
+      let showroomTimer=null;
+      const showroomDuration=7000;
 
-    const tracks = Array.from(
-      document.querySelectorAll('.indicator-track')
-    );
+      function showShowroomSlide(index){
+        currentSlide=(index+showroomSlides.length)%showroomSlides.length;
+        const active=showroomSlides[currentSlide];
 
-    const eyebrow = document.getElementById('slideEyebrow');
-
-    const title = document.getElementById('slideTitle');
-
-    const sub = document.getElementById('slideSub');
-
-    const desc = document.getElementById('slideDesc');
-
-    const actionBtn = document.getElementById('slideActionBtn');
-
-    const prevBtn = document.getElementById('prevSlideBtn');
-
-    const nextBtn = document.getElementById('nextSlideBtn');
-
-
-    if (slides.length > 0) {
-
-      let currentIndex = 0;
-
-      const slideDuration = 7000;
-
-      let slideTimer = null;
-
-
-      function showSlide(index) {
-
-        /* Keep the index within the available slide range. */
-
-        currentIndex = (index + slides.length) % slides.length;
-
-
-        /* Update slide visibility. */
-
-        slides.forEach((slide, i) => {
-
-          slide.classList.toggle(
-            'active-slide',
-            i === currentIndex
-          );
-
-        });
-
-
-        /* Reset every progress indicator. */
-
-        tracks.forEach(track => {
-
-          track.classList.remove('active');
-
-          const fill = track.querySelector('.indicator-fill');
-
-          if (fill) {
-
-            fill.style.animation = 'none';
-
-            fill.style.width = '0%';
-
+        showroomSlides.forEach((slide,i)=>slide.classList.toggle('active-slide',i===currentSlide));
+        showroomIndicators.forEach((indicator,i)=>{
+          indicator.classList.toggle('active',i===currentSlide);
+          const fill=indicator.querySelector('span');
+          if(fill){
+            fill.style.animation='none';
+            fill.style.width='0%';
+            if(i===currentSlide){
+              void fill.offsetWidth;
+              fill.style.animation='';
+            }
           }
-
         });
 
-
-        /* Restart the selected indicator animation. */
-
-        const activeTrack = tracks[currentIndex];
-
-        if (activeTrack) {
-
-          const fill = activeTrack.querySelector('.indicator-fill');
-
-          if (fill) {
-
-            void fill.offsetWidth;
-
-            fill.style.animation = '';
-
+        if(slideEyebrow)slideEyebrow.textContent=active.dataset.eyebrow||'';
+        if(slideTitle)slideTitle.innerHTML=active.dataset.title||'';
+        if(slideSub)slideSub.textContent=active.dataset.sub||'';
+        if(slideDesc)slideDesc.textContent=active.dataset.desc||'';
+        if(slideActionBtn){
+          slideActionBtn.textContent=active.dataset.btnText||'Explore';
+          slideActionBtn.href=active.dataset.btnLink||'library.html';
+        }
+        if(slideMeta){
+          const parts=(active.dataset.meta||'').split('|');
+          slideMeta.replaceChildren();
+          const dot=document.createElement('span');
+          dot.className='hero-meta-dot';
+          slideMeta.append(dot,document.createTextNode(' '+(parts[0]||'')));
+          if(parts[1]){
+            const divider=document.createElement('span');
+            divider.className='hero-meta-divider';
+            slideMeta.append(divider,document.createTextNode(parts[1]));
           }
-
-          activeTrack.classList.add('active');
-
         }
 
-
-        /* Update the text and buttons. */
-
-        const target = slides[currentIndex];
-
-
-        if (eyebrow) {
-
-          eyebrow.textContent = target.dataset.eyebrow || '';
-
-        }
-
-        if (title) {
-
-          title.innerHTML = target.dataset.title || '';
-
-        }
-
-        if (sub) {
-
-          sub.textContent = target.dataset.sub || '';
-
-        }
-
-        if (desc) {
-
-          desc.textContent = target.dataset.desc || '';
-
-        }
-
-        if (actionBtn) {
-
-          actionBtn.innerHTML = target.dataset.btnText || 'Explore';
-
-          actionBtn.href = target.dataset.btnLink || 'library.html';
-
-        }
-
-
-        /* Reset the automatic slideshow timer. */
-
-        clearTimeout(slideTimer);
-
-        slideTimer = setTimeout(() => {
-
-          showSlide(currentIndex + 1);
-
-        }, slideDuration);
-
+        clearTimeout(showroomTimer);
+        showroomTimer=setTimeout(()=>showShowroomSlide(currentSlide+1),showroomDuration);
       }
 
-
-      /* Previous slide */
-
-      if (prevBtn) {
-
-        prevBtn.addEventListener('click', () => {
-
-          showSlide(currentIndex - 1);
-
-        });
-
-      }
-
-
-      /* Next slide */
-
-      if (nextBtn) {
-
-        nextBtn.addEventListener('click', () => {
-
-          showSlide(currentIndex + 1);
-
-        });
-
-      }
-
-
-      /* Clickable progress indicators */
-
-      tracks.forEach((track, index) => {
-
-        track.addEventListener('click', () => {
-
-          showSlide(index);
-
-        });
-
-      });
-
-
-      /* Start the slideshow. */
-
-      showSlide(0);
-
+      prevSlideBtn?.addEventListener('click',()=>showShowroomSlide(currentSlide-1));
+      nextSlideBtn?.addEventListener('click',()=>showShowroomSlide(currentSlide+1));
+      showroomIndicators.forEach((indicator,i)=>indicator.addEventListener('click',()=>showShowroomSlide(i)));
+      const showroom=document.querySelector('.showroom-visual');
+      showroom?.addEventListener('mouseenter',()=>clearTimeout(showroomTimer));
+      showroom?.addEventListener('mouseleave',()=>{clearTimeout(showroomTimer);showroomTimer=setTimeout(()=>showShowroomSlide(currentSlide+1),showroomDuration);});
+      showShowroomSlide(0);
     }
 
   </script>
