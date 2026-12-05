@@ -1866,9 +1866,10 @@ return true;
 }
 
 function applyVisibility(){
+const activePlanes=getActiveClipPlanes();
+
 for(const part of parts){
 const object=partObjects.get(part.name);
-
 if(!object)continue;
 
 object.visible=
@@ -1879,72 +1880,58 @@ visiblePart(part)&&
 const ghost=display==='xray'&&isOuterName(part.name);
 const glass=clearGlass&&/windscreen/i.test(part.name);
 
-const key=ghost?'g'+bodyOpacity:glass?'c':'n';
-
 object.traverse(node=>{
 if(!node.isMesh)return;
 
-if(!node.userData.mmBaseMaterials){
-node.userData.mmBaseMaterials=
-(Array.isArray(node.material)?node.material:[node.material]).map(material=>{
-const clone=material.clone();
-clone.clippingPlanes=[];
-clone.clipShadows=false;
-return clone;
+/*
+ * Keep one stable, per-mesh set of working materials. Replacing and
+ * disposing materials on every display-mode change can invalidate
+ * references used by selection highlighting and clipping.
+ */
+if(!node.userData.mmDisplayMaterials){
+const original=Array.isArray(node.material)?node.material:[node.material];
+const stable=original.map(material=>{
+const working=material.clone();
+working.userData.mmDisplayBase={
+transparent:material.transparent,
+opacity:material.opacity,
+depthWrite:material.depthWrite,
+clippingPlanes:Array.isArray(material.clippingPlanes)?material.clippingPlanes.slice():[],
+clipShadows:material.clipShadows
+};
+working.clippingPlanes=activePlanes;
+working.clipShadows=activePlanes.length>0;
+return working;
 });
+node.userData.mmDisplayMaterials=true;
+node.material=Array.isArray(node.material)?stable:stable[0];
 }
 
-if(node.userData.mmKey===key){
-const current=Array.isArray(node.material)?node.material:[node.material];
+const materials=Array.isArray(node.material)?node.material:[node.material];
+for(const material of materials){
+if(!material)continue;
 
-current.forEach(material=>{
-if(material){
-material.clippingPlanes=getActiveClipPlanes();
-material.clipShadows=getActiveClipPlanes().length>0;
+const base=material.userData.mmDisplayBase;
+if(!base)continue;
+
+const nextTransparent=ghost||glass?true:base.transparent;
+const nextOpacity=ghost?bodyOpacity:glass?.16:base.opacity;
+const nextDepthWrite=ghost||glass?false:base.depthWrite;
+
+if(material.transparent!==nextTransparent){
+material.transparent=nextTransparent;
+material.needsUpdate=true;
 }
-});
-
-return;
-}
-
-node.userData.mmKey=key;
-
-const old=Array.isArray(node.material)?node.material:[node.material];
-const activePlanes=getActiveClipPlanes();
-
-const materials=node.userData.mmBaseMaterials.map(base=>{
-const material=base.clone();
-
+material.opacity=nextOpacity;
+material.depthWrite=nextDepthWrite;
 material.clippingPlanes=activePlanes;
 material.clipShadows=activePlanes.length>0;
-
-if(ghost){
-material.transparent=true;
-material.opacity=bodyOpacity;
-material.depthWrite=false;
-}else if(glass){
-material.transparent=true;
-material.opacity=.16;
-material.depthWrite=false;
 }
-
-material.needsUpdate=true;
-return material;
-});
-
-node.material=Array.isArray(node.material)?materials:materials[0];
-
-old.forEach(material=>{
-if(!node.userData.mmBaseMaterials.includes(material)){
-material.dispose();
-}
-});
 });
 }
 
 document.querySelectorAll('[data-display]').forEach(button=>{
 const active=button.dataset.display===display;
-
 button.classList.toggle('primary',active);
 button.setAttribute('aria-pressed',String(active));
 });
