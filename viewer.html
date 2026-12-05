@@ -1745,7 +1745,7 @@ const tagHeuer=isTagHeuerPart(part);
 
 object.traverse(node=>{
 if(!node.isMesh)return;
-const tagHeuerMesh=tagHeuer||/tag\\s*heuer/i.test(node.name||'');
+const tagHeuerMesh=tagHeuer||/tag\s*heuer/i.test(node.name||'');
 
 /*
  * Keep one stable, per-mesh set of working materials. Replacing and
