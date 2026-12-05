@@ -103,7 +103,7 @@ begin
       'unique_visitors', (
         select count(distinct e.visitor_id)
         from public.mm_analytics_events e
-        where e.event_name = 'page_view' and e.created_at >= v_since
+        where e.event_name = 'page_view' and e.page <> 'admin' and e.created_at >= v_since
       ),
       'explore_visitors', (
         select count(distinct e.visitor_id)
@@ -155,7 +155,7 @@ begin
       from (
         select
           pg_catalog.date_trunc('day', e.created_at)::date as day,
-          count(distinct e.visitor_id) filter (where e.event_name = 'page_view') as visitors,
+          count(distinct e.visitor_id) filter (where e.event_name = 'page_view' and e.page <> 'admin') as visitors,
           count(*) filter (where e.event_name = 'viewer_open') as viewer_opens,
           count(*) filter (where e.event_name = 'signup_completed') as registrations
         from public.mm_analytics_events e
