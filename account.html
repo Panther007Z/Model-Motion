@@ -1384,6 +1384,10 @@
             <label for="key-toggle-snap">Toggle Part Snap</label>
             <input id="key-toggle-snap" type="text" maxlength="1" data-action="toggle_snap" value="P">
           </div>
+          <div class="keybind-row">
+            <label for="key-toggle-fullscreen">Toggle Fullscreen View</label>
+            <input id="key-toggle-fullscreen" type="text" maxlength="1" data-action="toggle_fullscreen" value="G">
+          </div>
 
         </div>
 
@@ -1796,7 +1800,8 @@
       view_iso: 'I',
       save_layout: 'B',
       load_layout: 'N',
-      toggle_snap: 'P'
+      toggle_snap: 'P',
+      toggle_fullscreen: 'G'
     });
 
     function getKeybindInputs() {
