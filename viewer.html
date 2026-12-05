@@ -2504,10 +2504,13 @@ loadedUrl.endsWith(`/${model.file}.glb`)||
 loadedUrl===`./${model.file}.glb`
 );
 
+const analyticsModelId=loadedCatalogModel?.file||'custom-upload';
 setCurrentLoadedModel(loadedCatalogModel||null);
 }else{
 setCurrentLoadedModel(null);
 }
+window.__mmPendingViewerModel=analyticsModelId;
+window.dispatchEvent(new CustomEvent('mm:viewer-loaded',{detail:{modelId:analyticsModelId}}));
 
 }catch(error){
 setCurrentLoadedModel(null);
@@ -3137,5 +3140,5 @@ renderer.render(scene,camera);
 });
 
 </script>
-</body>
+<script type="module" src="./analytics.js"></script>\n</body>
 </html>
