@@ -1399,7 +1399,7 @@
       '</div>'
     ).join('');
 
-    favoriteSection.classList.toggle('visible', models.length > 0);
+    favoriteSection.classList.toggle('visible', !!currentUserId);
     if (favoriteDescription) {
       favoriteDescription.textContent = currentUserId
         ? (models.length ? 'Your saved models, synced to your account.' : 'No favourites yet. Save a model from the 3D Viewer.')
