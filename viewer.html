@@ -56,8 +56,24 @@ color:var(--text);
 font:13px var(--font-sans);
 }
 
-header{position:relative;z-index:100;height:70px;background:rgba(8,9,12,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.065)}
-.nav-container{max-width:1440px;margin:0 auto;padding:0 36px;height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(8,9,12,.88);
+backdrop-filter:blur(18px);
+border-bottom:1px solid rgba(255,255,255,.065);
+}
+.nav-container{
+max-width:1440px;
+margin:0 auto;
+padding:0 36px;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+}
 
 .brand{
 display:flex;
@@ -74,7 +90,7 @@ font-family:var(--font-sans);
 font-weight:800;
 font-style:italic;
 font-size:1.35rem;
-letter-spacing:-.02em;
+letter-spacing:-.04em;
 color:#fff;
 }
 
@@ -92,32 +108,26 @@ fill:color-mix(in srgb,var(--red) 75%,black);
 }
 
 .nav-links{display:flex;align-items:center;gap:32px}
-.nav-item{font-size:.88rem;font-weight:600}
-.nav-item.active::after{box-shadow:0 0 12px color-mix(in srgb,var(--red) 70%,transparent)}
-.nav-actions{display:flex;align-items:center;gap:12px;position:relative}
-
 .nav-item{
 position:relative;
-font-size:.9rem;
-font-weight:500;
+font-size:.88rem;
+font-weight:600;
 color:var(--muted);
 padding:22px 0;
 text-decoration:none;
 transition:color .2s;
 }
-
-.nav-item:hover,.nav-item.active{color:var(--text)}
-
+.nav-item:hover,.nav-item.active{color:#fff}
 .nav-item.active::after{
 content:"";
 position:absolute;
-left:0;
-right:0;
-bottom:14px;
+left:0;right:0;bottom:14px;
 height:2px;
 background:var(--red);
 border-radius:2px;
+box-shadow:0 0 12px color-mix(in srgb,var(--red) 70%,transparent);
 }
+.nav-actions{display:flex;align-items:center;gap:12px;position:relative}
 
 .headright{display:flex;align-items:center;gap:12px;white-space:nowrap;position:relative;flex:0 0 auto}
 
@@ -179,6 +189,9 @@ border-radius:2px;
 
      .opacity-control{display:none}
     .opacity-control.visible{display:block}
+.coming-soon-panel{padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+.coming-soon-tag{display:inline-block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em}
+.coming-soon-panel p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
     .search-results-popup{
       position:absolute;
       top:calc(100% + 12px);
@@ -188,7 +201,7 @@ border-radius:2px;
       background:rgba(17,20,27,.97);
       backdrop-filter:blur(20px);
       border:1px solid rgba(255,255,255,.12);
-      border-radius:22px;
+      border-radius:17px;
       box-shadow:0 22px 55px rgba(0,0,0,.7);
       z-index:150;
       max-height:390px;
@@ -821,8 +834,12 @@ document.documentElement.dataset.theme=mode;
 
 <div class="section">
 <h3>Exploded View</h3>
-<div class="fieldlabel">Expansion Factor <span id="explodeLabel">0%</span></div>
-<input class="range" id="explodeSlider" type="range" min="0" max="100" value="0">
+<div class="coming-soon-panel">
+<span class="coming-soon-tag">COMING SOON</span>
+<p>Exploded view is being redesigned.</p>
+</div>
+<input id="explodeSlider" type="range" min="0" max="100" value="0" hidden>
+<span id="explodeLabel" hidden>0%</span>
 </div>
 
 <div class="section">
@@ -1701,7 +1718,8 @@ visiblePart(part)&&
 (display==='xray'||(!isolated||part.id===selectedId))&&
 (display==='xray'||(!assemblyFilter||part.assembly===assemblyFilter));
 
-const ghost=display==='xray';
+const isFrame=part.assembly==='Construction framework';
+const ghost=display==='xray'&&!isFrame;
 const windscreen=/windscreen/i.test(part.name);
 const glass=clearGlass&&windscreen;
 const tagHeuer=isTagHeuerPart(part);
@@ -1745,9 +1763,9 @@ if(!material)continue;
 const base=material.userData.mmDisplayBase;
 if(!base)continue;
 
-const nextTransparent=ghost?true:(tagHeuerMesh?false:(glass?true:base.transparent));
-const nextOpacity=ghost?bodyOpacity:(tagHeuerMesh?1:(glass?0.18:base.opacity));
-const nextDepthWrite=ghost?false:(tagHeuerMesh?true:(glass?false:base.depthWrite));
+const nextTransparent=(display==='xray'&&isFrame)?true:(ghost?true:(tagHeuerMesh?false:(glass?true:base.transparent)));
+const nextOpacity=display==='xray'&&isFrame?0:(ghost?bodyOpacity:(tagHeuerMesh?1:(glass?0.18:base.opacity)));
+const nextDepthWrite=(display==='xray'&&isFrame)?false:(ghost?false:(tagHeuerMesh?true:(glass?false:base.depthWrite)));
 const nextSide=windscreen?THREE.DoubleSide:base.side;
 const nextPolygonOffset=tagHeuerMesh?true:base.polygonOffset;
 const nextPolygonOffsetFactor=tagHeuerMesh?-6:base.polygonOffsetFactor;
