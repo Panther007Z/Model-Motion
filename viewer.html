@@ -509,15 +509,15 @@ height:100%;
 touch-action:none;
 }
 
-.viewtop{
-position:absolute;
-top:12px;
-left:12px;
-right:12px;
-display:flex;
-justify-content:space-between;
-pointer-events:none;
-}
+.viewtop{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;z-index:8}
+.viewtop-left,.viewtop-actions{display:flex;align-items:center;gap:7px;min-width:0}
+.viewtop-actions{pointer-events:auto}
+.viewtop-actions button{min-height:31px;padding:6px 10px;border-radius:8px;background:rgba(8,9,12,.78);backdrop-filter:blur(12px);font-size:10px}
+.viewtop-actions .favorite-active{color:#ffd76a;border-color:rgba(255,215,106,.5);background:rgba(255,215,106,.1)}
+.mobile-panel-toggle{display:none!important}
+#favoriteModelBtn{min-width:90px}
+#fullscreenBtn{min-width:34px}
+#shortcutHelpBtn{min-width:31px;font-weight:900;font-size:13px}
 
 .pill{
 border:1px solid var(--line);
@@ -654,16 +654,16 @@ padding:20px;
 
 .modal-backdrop.open{display:flex}
 
-.modal-box{
-width:100%;
-max-width:380px;
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:14px;
-padding:20px;
-color:var(--text);
-box-shadow:0 20px 40px rgba(0,0,0,.35);
-}
+.modal-box{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--text);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.shortcuts-box{max-width:520px;max-height:min(78vh,680px);overflow:auto}
+.shortcuts-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.shortcuts-heading h2{font-size:18px;letter-spacing:-.03em}
+.shortcuts-heading button{width:32px;height:32px;padding:0;font-size:19px}
+.shortcuts-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:16px}
+.shortcut-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);font-size:10px}
+.shortcut-row span{color:var(--muted)}
+.shortcut-row kbd,.shortcuts-box kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;padding:4px 6px;border:1px solid var(--line-hover);border-radius:5px;background:rgba(255,255,255,.07);font:800 10px ui-monospace,monospace;color:var(--text)}
+@media(max-width:520px){.shortcuts-list{grid-template-columns:1fr}}
 
 .layout-choice{
 display:flex;
@@ -692,8 +692,19 @@ main{grid-template-columns:260px minmax(250px,1fr)}
 .nav-container{height:64px}
 .nav-links,.search-pill{display:none}
 .brand-wordmark{font-size:1.18rem}
-main{grid-template-columns:1fr;height:calc(100% - 64px)}
-.panel.left{display:none}
+main{position:relative;grid-template-columns:1fr;height:calc(100% - 64px);padding:7px}
+.panel.left,.panel.right{display:none}
+.panel.left.mobile-open,.panel.right.mobile-open{display:block;position:absolute;top:7px;bottom:7px;z-index:20;width:min(88vw,340px);max-height:calc(100% - 14px);background:rgba(10,12,16,.97);backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.45)}
+.panel.left.mobile-open{left:7px}
+.panel.right.mobile-open{right:7px}
+.viewport{grid-column:1;min-height:0}
+.mobile-panel-toggle{display:inline-flex!important}
+.viewtop{top:8px;left:8px;right:8px;align-items:flex-start}
+.viewtop-left{flex-direction:column;align-items:flex-start;gap:5px}
+.viewtop-actions{flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.viewtop-actions button{min-height:30px;padding:5px 8px;font-size:9px}
+#favoriteModelBtn{min-width:0}
+.viewbottom{bottom:8px;font-size:9px}
 }
 
 @media(max-width:480px){
@@ -875,9 +886,14 @@ document.documentElement.dataset.theme=mode;
 <canvas id="canvas"></canvas>
 
 <div class="viewtop">
-<span class="pill" id="modePill">PART LOCK · ON</span>
-<span class="pill" id="triPill">Awaiting model</span>
-</div>
+<div class="viewtop-left"><span class="pill" id="modePill">PART LOCK · ON</span><span class="pill" id="triPill">Awaiting model</span></div>
+<div class="viewtop-actions">
+<button type="button" class="mobile-panel-toggle" id="mobileControlsBtn" aria-expanded="false">Controls</button>
+<button type="button" class="mobile-panel-toggle" id="mobileInspectorBtn" aria-expanded="false">Inspect</button>
+<button type="button" id="favoriteModelBtn" aria-pressed="false" title="Save this model to favourites">☆ Favourite</button>
+<button type="button" id="fullscreenBtn" title="Enter fullscreen" aria-label="Enter fullscreen">⛶</button>
+<button type="button" id="shortcutHelpBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+</div></div>
 
 <div class="viewbottom pill">Configure keybinds in Account Settings</div>
 
@@ -967,6 +983,13 @@ document.documentElement.dataset.theme=mode;
 <div id="modalLayoutList"><p style="color:var(--muted);font-size:11px;">No saved layouts found.</p></div>
 </div>
 </div>
+
+<div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+<div class="modal-box shortcuts-box">
+<div class="shortcuts-heading"><div><div class="eyebrow">Viewer controls</div><h2 id="shortcutsTitle">Keyboard shortcuts</h2></div><button type="button" id="shortcutsClose" aria-label="Close shortcuts">×</button></div>
+<p class="hint">Press <kbd>?</kbd> to open this guide. Press <kbd>Esc</kbd> to close it.</p>
+<div class="shortcuts-list" id="shortcutsList"></div>
+</div></div>
 
 <script>
 /* -------------------------------------------------------
@@ -1160,11 +1183,47 @@ function setCurrentLoadedModel(model){
 currentLoadedCatalogModel=model||null;
 lastRecordedUserId=null;
 lastRecordedModelId=null;
+if(currentLoadedCatalogModel)recordCurrentModelForUser(true);
+refreshFavoriteButton();
+}
 
-if(currentLoadedCatalogModel){
-recordCurrentModelForUser(true);
+/* Supabase auth metadata keeps favourites synced with the account. */
+let favoriteModelIds=[];
+async function loadFavoriteModelIds(){
+try{
+const result=await supabase.auth.getUser();
+if(result.error)throw result.error;
+const ids=result.data.user?.user_metadata?.favorite_models;
+favoriteModelIds=Array.isArray(ids)?ids.filter(id=>modelCatalog.some(model=>model.file===id)):[];
+}catch(error){console.warn('Could not load favourites:',error);favoriteModelIds=[];}
+refreshFavoriteButton();
 }
+function refreshFavoriteButton(){
+const button=$('favoriteModelBtn');if(!button)return;
+const id=currentLoadedCatalogModel?.file;
+const active=!!id&&favoriteModelIds.includes(id);
+button.disabled=!id;button.classList.toggle('favorite-active',active);
+button.setAttribute('aria-pressed',String(active));
+button.textContent=active?'★ Saved':'☆ Favourite';
+button.title=id?(active?'Remove from favourites':'Save this model to favourites'):'Load a catalogue model to favourite it';
 }
+async function toggleCurrentModelFavourite(){
+const button=$('favoriteModelBtn'),id=currentLoadedCatalogModel?.file;
+if(!id||!button)return;
+button.disabled=true;
+try{
+const result=await supabase.auth.getUser();if(result.error)throw result.error;
+if(!result.data.user){window.location.href='account.html';return;}
+const next=favoriteModelIds.includes(id)?favoriteModelIds.filter(item=>item!==id):[...favoriteModelIds,id];
+const updated=await supabase.auth.updateUser({data:{favorite_models:next}});
+if(updated.error)throw updated.error;
+favoriteModelIds=Array.isArray(updated.data.user?.user_metadata?.favorite_models)?updated.data.user.user_metadata.favorite_models:next;
+refreshFavoriteButton();
+}catch(error){console.error('Could not update favourites:',error);button.textContent='Save failed';setTimeout(refreshFavoriteButton,1400);}
+finally{button.disabled=false;}
+}
+$('favoriteModelBtn').addEventListener('click',toggleCurrentModelFavourite);
+loadFavoriteModelIds();
 
 /* -------------------------------------------------------
    THREE.JS SCENE
@@ -1325,6 +1384,7 @@ if(userKeybinds[action]){
 badge.textContent=userKeybinds[action].toUpperCase();
 }
 });
+renderShortcutGuide();
 }
 
 function setKeybindStatus(message,isError=false){
@@ -2803,6 +2863,57 @@ $('layoutModal').classList.remove('open');
 });
 
 /* -------------------------------------------------------
+   VIEWER DISPLAY UTILITIES
+------------------------------------------------------- */
+
+const mainViewer=document.querySelector('main');
+const shortcutsModal=$('shortcutsModal');
+const shortcutDescriptions={
+isolate:'Isolate selected component',fit:'Fit model to view',toggle_lock:'Toggle part lock',
+reassemble:'Reassemble model',measure:'Point-to-point measure',mode_exterior:'Exterior display',
+mode_xray:'X-Ray display',mode_framework:'Framework display',show_all:'Show all components',
+return:'Return selected component',view_front:'Front camera',view_side:'Side camera',
+view_top:'Top camera',view_iso:'Isometric camera',save_layout:'Save layout',
+load_layout:'Load layout',toggle_snap:'Toggle part snap'
+};
+function renderShortcutGuide(){
+const list=$('shortcutsList');if(!list)return;
+list.innerHTML=Object.entries(shortcutDescriptions).map(([action,label])=>
+'<div class="shortcut-row"><span>'+label+'</span><kbd>'+escapeHtml((userKeybinds[action]||DEFAULT_KEYBINDS[action]||'—').toUpperCase())+'</kbd></div>'
+).join('');
+}
+function openShortcutGuide(){renderShortcutGuide();shortcutsModal.classList.add('open');$('shortcutsClose').focus();}
+function closeShortcutGuide(){shortcutsModal.classList.remove('open');$('shortcutHelpBtn').focus();}
+$('shortcutHelpBtn').addEventListener('click',openShortcutGuide);
+$('shortcutsClose').addEventListener('click',closeShortcutGuide);
+shortcutsModal.addEventListener('click',event=>{if(event.target===shortcutsModal)closeShortcutGuide();});
+$('fullscreenBtn').addEventListener('click',async()=>{
+try{if(document.fullscreenElement)await document.exitFullscreen();else await mainViewer.requestFullscreen();}
+catch(error){console.warn('Fullscreen unavailable:',error);}
+});
+document.addEventListener('fullscreenchange',()=>{
+const active=!!document.fullscreenElement;
+$('fullscreenBtn').textContent=active?'×':'⛶';
+$('fullscreenBtn').title=active?'Exit fullscreen':'Enter fullscreen';
+$('fullscreenBtn').setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');
+});
+function closeMobilePanels(){
+document.querySelector('.panel.left')?.classList.remove('mobile-open');
+document.querySelector('.panel.right')?.classList.remove('mobile-open');
+$('mobileControlsBtn')?.setAttribute('aria-expanded','false');
+$('mobileInspectorBtn')?.setAttribute('aria-expanded','false');
+}
+$('mobileControlsBtn').addEventListener('click',()=>{
+const panel=document.querySelector('.panel.left'),opening=!panel.classList.contains('mobile-open');
+closeMobilePanels();if(opening){panel.classList.add('mobile-open');$('mobileControlsBtn').setAttribute('aria-expanded','true');}
+});
+$('mobileInspectorBtn').addEventListener('click',()=>{
+const panel=document.querySelector('.panel.right'),opening=!panel.classList.contains('mobile-open');
+closeMobilePanels();if(opening){panel.classList.add('mobile-open');$('mobileInspectorBtn').setAttribute('aria-expanded','true');}
+});
+window.addEventListener('resize',()=>{if(window.innerWidth>640)closeMobilePanels();});
+
+/* -------------------------------------------------------
    KEYBOARD SHORTCUTS
 ------------------------------------------------------- */
 
@@ -2820,8 +2931,12 @@ target.isContentEditable||
 if(event.ctrlKey||event.altKey||event.metaKey||event.repeat)return;
 
 const keyPressed=event.key.toLowerCase();
-
+if(keyPressed==='?'||(event.shiftKey&&keyPressed==='/')){
+event.preventDefault();if(!shortcutsModal.classList.contains('open'))openShortcutGuide();return;
+}
+if(shortcutsModal.classList.contains('open')){if(keyPressed==='escape')closeShortcutGuide();return;}
 if(keyPressed==='escape'){
+closeMobilePanels();
 selectPart(-1);
 clearMeasurements();
 
