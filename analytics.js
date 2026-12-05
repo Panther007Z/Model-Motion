@@ -198,6 +198,9 @@ const consentPanel = createConsentUI();
 
 if (consent === 'accepted') {
   startTracking();
+  if (pageName === 'viewer' && window.__mmPendingViewerModel) {
+    startViewer(window.__mmPendingViewerModel);
+  }
 } else if (consent === 'declined') {
   consentPanel.hidden = true;
 }
