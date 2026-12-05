@@ -637,7 +637,32 @@
 .keybind-row input{background:#202024!important;border-color:#3a3a40!important;color:#ededf0!important}
 .keybind-row input:focus{border-color:color-mix(in srgb,var(--accent) 65%,#555)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)!important;outline:none}
 
-  </style>
+  
+/* Password meter and account controls: restrained ModelMotion styling */
+.password-strength{margin:13px 0 19px;padding:14px 16px 13px;border:1px solid rgba(255,255,255,.075);border-radius:10px;background:#101319;box-shadow:none}
+.password-strength-head{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#aeb5c0;font-size:.72rem}
+.password-strength-head span{font-weight:700;letter-spacing:.015em}
+.password-strength-head strong{min-width:62px;text-align:right;color:#9aa2af;font-size:.63rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.password-strength-track{height:4px;margin-top:13px;overflow:hidden;border-radius:99px;background:#292d35}
+.password-strength-track span{display:block;width:0;height:100%;border-radius:99px;background:#737b88;transition:width .25s ease,background .25s ease,box-shadow .25s ease}
+.password-strength[data-strength="weak"] .password-strength-head strong{color:#c47b76}
+.password-strength[data-strength="weak"] .password-strength-track span{background:#a65c58}
+.password-strength[data-strength="fair"] .password-strength-head strong{color:#c3a16f}
+.password-strength[data-strength="fair"] .password-strength-track span{background:#a98a59}
+.password-strength[data-strength="good"] .password-strength-head strong{color:#d18b83}
+.password-strength[data-strength="good"] .password-strength-track span{background:#c06a62}
+.password-strength[data-strength="strong"] .password-strength-head strong{color:#f06b65}
+.password-strength[data-strength="strong"] .password-strength-track span{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 30%,transparent)}
+.password-strength p{margin:9px 0 0;color:#7f8794;font-size:.68rem;line-height:1.5}
+.btn{min-height:40px;padding:9px 16px;border-radius:7px;font-size:.75rem;font-weight:800;letter-spacing:.005em;box-shadow:none!important}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:color-mix(in srgb,var(--accent) 84%,white);border-color:var(--accent)}
+.btn-danger{background:rgba(225,6,0,.07);border-color:rgba(225,6,0,.24);color:#d9827e}
+.btn-danger:hover{background:rgba(225,6,0,.13);border-color:rgba(225,6,0,.4);color:#f0a09b}
+.btn:not(.btn-primary):not(.btn-danger){background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.12);color:#c7ccd5}
+.btn:not(.btn-primary):not(.btn-danger):hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.22);color:#fff}
+
+</style>
 
   <script>
     (function () {
