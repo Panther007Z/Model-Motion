@@ -738,6 +738,27 @@
 .password-strength[data-strength="strong"] .password-strength-state{color:#42d879}
 @media(max-width:520px){.password-rev-lights{gap:7px}.password-rev-light{width:11px;height:11px}.password-strength{padding:13px}}
 
+
+/* Compact motorsport shift-light password meter */
+.password-strength{margin:10px 0 16px;padding:10px 12px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(255,255,255,.018)}
+.password-strength-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.password-strength-caption{font-size:.61rem;font-weight:800;letter-spacing:.15em;color:#818a98}
+.password-strength-state{font-size:.63rem;font-weight:800;letter-spacing:.12em;color:#a6afbb}
+.password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.6vw,12px);padding:3px 2px 5px}
+.password-rev-light{display:block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#30343b;opacity:.38;box-shadow:inset 0 1px 2px rgba(0,0,0,.8);transition:opacity .16s ease,background .16s ease,box-shadow .16s ease}
+.password-rev-light.rev-red{--light:#f0443e}
+.password-rev-light.rev-orange{--light:#ff8a32}
+.password-rev-light.rev-yellow{--light:#ffd43b}
+.password-rev-light.rev-green{--light:#42d879}
+.password-rev-light.active{background:var(--light)!important;opacity:1;box-shadow:0 0 6px color-mix(in srgb,var(--light) 65%,transparent)}
+.password-strength-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;color:#7f8794;font-size:.66rem;line-height:1.35}
+.password-rev-endpoint{flex:0 0 auto;font-size:.57rem;font-weight:800;letter-spacing:.13em;color:#69717e}
+.password-strength[data-strength="weak"] .password-strength-state{color:#f0443e}
+.password-strength[data-strength="fair"] .password-strength-state{color:#ff8a32}
+.password-strength[data-strength="good"] .password-strength-state{color:#ffd43b}
+.password-strength[data-strength="strong"] .password-strength-state{color:#42d879}
+@media(max-width:520px){.password-rev-lights{gap:6px}.password-rev-light{width:8px;height:8px;flex-basis:8px}.password-strength-footer{font-size:.61rem}}
+
 </style>
 
   <script>
@@ -1104,30 +1125,26 @@
           </div>
 
           <div class="password-strength" id="passwordStrength" data-strength="empty" aria-live="polite">
-            <div class="password-strength-top">
-              <div class="password-strength-copy">
-                <span class="password-strength-kicker">SHIFT-LIGHT READOUT</span>
-                <strong class="password-strength-title">Build your pass. Watch the lights.</strong>
-              </div>
-              <strong class="password-strength-state" id="passwordStrengthLabel">Awaiting input</strong>
+            <div class="password-strength-heading">
+              <span class="password-strength-caption">SHIFT LIGHTS</span>
+              <strong class="password-strength-state" id="passwordStrengthLabel">READY</strong>
             </div>
-            <div class="password-rev-display">
-              <div class="password-rev-labels"><span>Strength sequence</span><span>Live shift lights</span></div>
-              <div class="password-rev-lights" id="passwordStrengthFill" role="img" aria-label="No password entered">
-                <span class="password-rev-light" data-rev-light="1"></span>
-                <span class="password-rev-light" data-rev-light="2"></span>
-                <span class="password-rev-light" data-rev-light="3"></span>
-                <span class="password-rev-light" data-rev-light="4"></span>
-                <span class="password-rev-light" data-rev-light="5"></span>
-                <span class="password-rev-light" data-rev-light="6"></span>
-                <span class="password-rev-light" data-rev-light="7"></span>
-                <span class="password-rev-light" data-rev-light="8"></span>
-                <span class="password-rev-light" data-rev-light="9"></span>
-                <span class="password-rev-light" data-rev-light="10"></span>
-              </div>
-              <div class="password-rev-scale"><span>START</span><span>BUILD</span><span>REDLINE</span></div>
+            <div class="password-rev-lights" id="passwordStrengthFill" role="img" aria-label="No password entered">
+              <span class="password-rev-light rev-red" data-rev-light="1"></span>
+              <span class="password-rev-light rev-red" data-rev-light="2"></span>
+              <span class="password-rev-light rev-red" data-rev-light="3"></span>
+              <span class="password-rev-light rev-orange" data-rev-light="4"></span>
+              <span class="password-rev-light rev-orange" data-rev-light="5"></span>
+              <span class="password-rev-light rev-yellow" data-rev-light="6"></span>
+              <span class="password-rev-light rev-yellow" data-rev-light="7"></span>
+              <span class="password-rev-light rev-yellow" data-rev-light="8"></span>
+              <span class="password-rev-light rev-green" data-rev-light="9"></span>
+              <span class="password-rev-light rev-green" data-rev-light="10"></span>
             </div>
-            <p id="passwordStrengthHint">Enter a password to bring the shift lights online.</p>
+            <div class="password-strength-footer">
+              <span id="passwordStrengthHint">Add characters to bring the lights online.</span>
+              <span class="password-rev-endpoint">REDLINE</span>
+            </div>
           </div>
 
           <div class="msg error" id="passError" role="alert"></div>
@@ -2280,7 +2297,7 @@
       const segments = [...lights.querySelectorAll('[data-rev-light]')];
 
       if (!password) {
-        label.textContent = 'Awaiting input';
+        label.textContent = 'READY';
         meter.dataset.strength = 'empty';
         segments.forEach(segment => segment.classList.remove('active'));
         lights.setAttribute('aria-label', 'No password entered');
@@ -2312,7 +2329,7 @@
           ? 'Redline reached. All five strength checks are met.'
           : strength === 'good'
             ? 'Keep building. Add more length or another character type.'
-            : 'Add length, mixed case, numbers and symbols to bring more lights online.';
+            : 'Keep building: add length and character variety.';
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
 
