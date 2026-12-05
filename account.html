@@ -672,19 +672,26 @@
 .keybind-row input:focus{border-color:var(--accent)!important;background:#242a33!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)!important}
 .keybind-row input:disabled{opacity:.6}
 #keybindMsg{display:inline-block;max-width:100%;font-size:.76rem!important;line-height:1.45}
-.password-strength{display:block!important;position:relative;width:100%;min-width:0;box-sizing:border-box;margin:12px 0 18px!important;padding:14px 15px!important;border:1px solid #30343c!important;border-radius:9px!important;background:#14171d!important;box-shadow:none!important;overflow:hidden}
-.password-strength-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-width:0;color:#aeb5c0!important;font-size:.76rem!important;line-height:1.35!important}
-.password-strength-head span{min-width:0;font-weight:650!important;letter-spacing:0!important}
-.password-strength-head strong{display:block;flex:0 0 auto;min-width:0!important;max-width:48%;text-align:right;color:#c1c7d0!important;font-size:.65rem!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;white-space:nowrap}
-.password-strength-track{display:block!important;position:relative;width:100%;height:5px!important;margin:13px 0 0!important;padding:0!important;border:0!important;border-radius:99px!important;background:#2a2f38!important;overflow:hidden!important}
-.password-strength-track span{display:block!important;height:100%!important;min-width:0;max-width:100%;border:0!important;border-radius:99px!important;background:#777f8b;box-shadow:none!important;transition:width .22s ease,background .22s ease!important}
-.password-strength[data-strength="empty"] .password-strength-track span{width:0!important;background:#777f8b!important}
-.password-strength[data-strength="weak"] .password-strength-track span{background:#a45c58!important}
-.password-strength[data-strength="fair"] .password-strength-track span{background:#ad895b!important}
-.password-strength[data-strength="good"] .password-strength-track span{background:#bd6a62!important}
-.password-strength[data-strength="strong"] .password-strength-track span{background:#e06a63!important}
-.password-strength p{display:block!important;margin:9px 0 0!important;color:#858d99!important;font-size:.68rem!important;line-height:1.5!important;overflow-wrap:anywhere}
-@media(max-width:720px){.keybind-grid{grid-template-columns:1fr!important}.keybind-row{min-height:58px}.password-strength-head{align-items:flex-start}.password-strength-head strong{max-width:50%}}
+/* Password strength — clearer hierarchy and a more deliberate meter */
+.password-strength{display:block!important;position:relative;width:100%;min-width:0;box-sizing:border-box;margin:14px 0 20px!important;padding:16px 17px 15px!important;border:1px solid #303640!important;border-radius:11px!important;background:linear-gradient(145deg,#191d24 0%,#13161c 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;overflow:hidden}
+.password-strength-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-width:0}
+.password-strength-copy{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0}
+.password-strength-kicker{display:block!important;color:#858e9b!important;font-size:.62rem!important;font-weight:800!important;letter-spacing:.13em!important;line-height:1.2!important;text-transform:uppercase!important}
+.password-strength-title{display:block!important;color:#e7eaf0!important;font-size:.9rem!important;font-weight:750!important;letter-spacing:-.015em!important;line-height:1.25!important}
+.password-strength-state{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:29px!important;max-width:52%!important;padding:0 10px!important;border:1px solid #3b424d!important;border-radius:7px!important;background:#202630!important;color:#d0d6df!important;font-size:.7rem!important;font-weight:800!important;letter-spacing:.045em!important;text-align:center!important;text-transform:uppercase!important;white-space:nowrap!important}
+.password-strength-track{display:block!important;position:relative;width:100%;height:8px!important;margin:16px 0 0!important;padding:0!important;border:0!important;border-radius:99px!important;background:repeating-linear-gradient(90deg,#303640 0, #303640 calc(25% - 3px),transparent calc(25% - 3px),transparent 25%)!important;overflow:hidden!important}
+.password-strength-track span{display:block!important;height:100%!important;min-width:0;max-width:100%;border:0!important;border-radius:99px!important;background:#737d8b;box-shadow:none!important;transition:width .24s ease,background .24s ease!important}
+.password-strength[data-strength="empty"] .password-strength-track span{width:0!important;background:#737d8b!important}
+.password-strength[data-strength="weak"] .password-strength-track span{background:#c06b61!important}
+.password-strength[data-strength="fair"] .password-strength-track span{background:#c39a5d!important}
+.password-strength[data-strength="good"] .password-strength-track span{background:#d17a54!important}
+.password-strength[data-strength="strong"] .password-strength-track span{background:#56a987!important}
+.password-strength[data-strength="weak"] .password-strength-state{border-color:rgba(192,107,97,.35)!important;background:rgba(192,107,97,.11)!important;color:#e29a91!important}
+.password-strength[data-strength="fair"] .password-strength-state{border-color:rgba(195,154,93,.35)!important;background:rgba(195,154,93,.11)!important;color:#e1bd83!important}
+.password-strength[data-strength="good"] .password-strength-state{border-color:rgba(209,122,84,.35)!important;background:rgba(209,122,84,.11)!important;color:#e8a17e!important}
+.password-strength[data-strength="strong"] .password-strength-state{border-color:rgba(86,169,135,.35)!important;background:rgba(86,169,135,.11)!important;color:#8bd0b0!important}
+.password-strength p{display:block!important;margin:12px 0 0!important;color:#929aa7!important;font-size:.74rem!important;line-height:1.55!important;overflow-wrap:anywhere}
+@media(max-width:720px){.keybind-grid{grid-template-columns:1fr!important}.keybind-row{min-height:58px}.password-strength{padding:14px!important}.password-strength-state{max-width:48%!important;font-size:.64rem!important}}
 
 </style>
 
@@ -1051,12 +1058,15 @@
             />
           </div>
 
-          <div class="password-strength" id="passwordStrength" aria-live="polite">
-            <div class="password-strength-head">
-              <span>Password strength</span>
-              <strong id="passwordStrengthLabel">Enter a password</strong>
+          <div class="password-strength" id="passwordStrength" data-strength="empty" aria-live="polite">
+            <div class="password-strength-top">
+              <div class="password-strength-copy">
+                <span class="password-strength-kicker">Security check</span>
+                <strong class="password-strength-title">Password strength</strong>
+              </div>
+              <strong class="password-strength-state" id="passwordStrengthLabel">Enter a password</strong>
             </div>
-            <div class="password-strength-track"><span id="passwordStrengthFill"></span></div>
+            <div class="password-strength-track" aria-hidden="true"><span id="passwordStrengthFill"></span></div>
             <p id="passwordStrengthHint">Use at least 8 characters with a mix of character types.</p>
           </div>
 
