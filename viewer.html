@@ -2990,12 +2990,15 @@ return;
 const matches=action=>userKeybinds[action]===keyPressed;
 
 if(matches('isolate')&&selectedId>=0){
+window.dispatchEvent(new CustomEvent('mm:viewer-feature',{detail:{feature:'isolate'}}));
 isolated=!isolated;
 applyVisibility();
 fitView();
 }else if(matches('fit')){
+window.dispatchEvent(new CustomEvent('mm:viewer-feature',{detail:{feature:'fit_view'}}));
 fitView();
 }else if(matches('toggle_lock')){
+window.dispatchEvent(new CustomEvent('mm:viewer-feature',{detail:{feature:'part_lock'}}));
 setPartLock(!partLocked);
 }else if(matches('reassemble')){
 $('reassemble').click();
@@ -3026,6 +3029,7 @@ $('camIso').click();
 }else if(matches('toggle_snap')){
 $('partSnap').click();
 }else if(matches('toggle_fullscreen')){
+window.dispatchEvent(new CustomEvent('mm:viewer-feature',{detail:{feature:'fullscreen'}}));
 toggleViewerFullscreen();
 }
 },true);
