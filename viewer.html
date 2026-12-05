@@ -203,12 +203,13 @@ flex:0 0 auto;
       position:absolute;
       top:calc(100% + 12px);
       right:52px;
-      width:325px;
-      padding:8px;
+      width:405px;
+      max-width:calc(100vw - 24px);
+      padding:12px;
       background:rgba(17,20,27,.97);
       backdrop-filter:blur(20px);
       border:1px solid rgba(255,255,255,.12);
-      border-radius:17px;
+      border-radius:22px;
       box-shadow:0 22px 55px rgba(0,0,0,.7);
       z-index:150;
       max-height:390px;
@@ -224,9 +225,9 @@ flex:0 0 auto;
       display:flex;
       justify-content:space-between;
       align-items:center;
-      padding:9px 10px 11px;
+      padding:10px 10px 13px;
       color:#737b89;
-      font-size:.61rem;
+      font-size:.72rem;
       font-weight:800;
       letter-spacing:.14em;
       text-transform:uppercase;
@@ -234,9 +235,9 @@ flex:0 0 auto;
     .search-popup-count{color:var(--red);letter-spacing:.04em}
     .search-result-item{
       width:100%;
-      padding:11px;
+      padding:12px;
       border:1px solid transparent;
-      border-radius:11px;
+      border-radius:13px;
       background:transparent;
       color:var(--text);
       cursor:pointer;
@@ -252,7 +253,7 @@ flex:0 0 auto;
       border-color:color-mix(in srgb,var(--red) 22%,transparent);
     }
     .search-result-thumb{
-      width:70px;height:49px;
+      width:87px;height:61px;
       flex-shrink:0;
       display:grid;
       place-items:center;
@@ -264,10 +265,10 @@ flex:0 0 auto;
     }
     .search-result-thumb img{width:100%;height:100%;padding:4px;object-fit:contain}
     .search-result-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:3px}
-    .search-result-name{font-size:.78rem;font-weight:800;color:#f4f5f7}
-    .search-result-category{color:#858d9a;font-size:.66rem;font-weight:600}
+    .search-result-name{font-size:.94rem;font-weight:800;color:#f4f5f7}
+    .search-result-category{color:#858d9a;font-size:.78rem;font-weight:600}
     .search-result-arrow{
-      width:28px;height:28px;
+      width:36px;height:36px;
       flex-shrink:0;
       display:grid;
       place-items:center;
@@ -288,13 +289,13 @@ flex:0 0 auto;
     .search-no-results span{color:#858d9a;font-size:.69rem}
     .search-popup-footer{
       display:flex;align-items:center;gap:9px;
-      margin:8px 3px 1px;
-      padding:11px 9px 5px;
+      margin:10px 3px 1px;
+      padding:13px 9px 5px;
       border-top:1px solid rgba(255,255,255,.075);
-      color:#858d9a;font-size:.67rem;font-weight:600;
+      color:#858d9a;font-size:.78rem;font-weight:600;
     }
     .search-popup-footer-icon{
-      width:23px;height:23px;
+      width:28px;height:28px;
       flex-shrink:0;
       display:grid;place-items:center;
       border-radius:50%;
@@ -849,8 +850,8 @@ document.documentElement.dataset.theme=mode;
 <button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
 <button data-display="framework" aria-pressed="false">Frame <span class="kbd-badge" data-action="mode_framework">3</span></button>
 </div>
-<div class="fieldlabel">Outer Body Opacity <span id="opacityLabel">48%</span></div>
-<input class="range" id="opacity" type="range" min="20" max="90" value="48">
+<div class="fieldlabel">Outer Body Opacity <span id="opacityLabel">30%</span></div>
+<input class="range" id="opacity" type="range" min="5" max="70" value="30">
 </div>
 
 <div class="section">
@@ -1030,16 +1031,23 @@ const filtered=getSearchMatches(q);
 let html='';
 if(filtered.length){
 html=`<div class="search-popup-heading"><span>Matching models</span><span class="search-popup-count">${filtered.length} result${filtered.length===1?'':'s'}</span></div>
-${filtered.map(model=>`<a class="search-result-item" href="viewer.html?model=${encodeURIComponent(model.file)}" role="option" aria-label="Open ${model.name}">
+${filtered.map(model=>`<button type="button" class="search-result-item" data-model="${model.file}" role="option" aria-label="Open ${model.name}">
 <span class="search-result-thumb"><img src="${model.image}" alt=""></span>
 <span class="search-result-copy"><span class="search-result-name">${model.name}</span><span class="search-result-category">${model.category} · ${model.subtitle||''}</span></span>
 <span class="search-result-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-</a>`).join('')}`;
+</button>`).join('')}`;
 }else{
 html='<div class="search-popup-heading"><span>Search results</span><span class="search-popup-count">0 results</span></div><div class="search-no-results"><strong>No matching models</strong><span>Try searching for another model or category.</span></div>';
 }
 html+='<div class="search-popup-footer"><span class="search-popup-footer-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span>More models coming soon</span></div>';
 searchPopup.innerHTML=html;
+searchPopup.querySelectorAll('.search-result-item').forEach(item=>{
+item.addEventListener('click',()=>{
+const modelId=item.dataset.model;
+if(!modelCatalog.some(model=>model.file===modelId))return;
+window.location.href=`viewer.html?model=${encodeURIComponent(modelId)}`;
+});
+});
 searchPopup.style.display='block';
 searchInput.setAttribute('aria-expanded','true');
 return filtered;
@@ -1272,8 +1280,10 @@ let partSnapEnabled=true;
 let display='exterior';
 let isolated=false;
 let assemblyFilter='';
-let bodyOpacity=.48;
+let bodyOpacity=.30;
 let clearGlass=true;
+const isInnerLiningPart=part=>/^Bodywork \/ inner lining$/i.test(part?.name||'');
+const isTagHeuerPart=part=>/tag\s*heuer/i.test(part?.name||'');
 
 const raycaster=new THREE.Raycaster();
 const pointer=new THREE.Vector2();
@@ -1723,7 +1733,7 @@ const object=partObjects.get(part.name);
 if(!object)continue;
 
 object.visible=
-!hideInnerLining&&
+!isInnerLiningPart(part)&&
 visiblePart(part)&&
 (!isolated||part.id===selectedId)&&
 (!assemblyFilter||part.assembly===assemblyFilter);
@@ -1731,7 +1741,7 @@ visiblePart(part)&&
 const ghost=display==='xray'&&isOuterName(part.name);
 const windscreen=/windscreen/i.test(part.name);
 const glass=clearGlass&&windscreen;
-const hideInnerLining=/^Bodywork \/ inner lining$/i.test(part.name);
+const tagHeuer=isTagHeuerPart(part);
 
 object.traverse(node=>{
 if(!node.isMesh)return;
@@ -1767,9 +1777,9 @@ if(!material)continue;
 const base=material.userData.mmDisplayBase;
 if(!base)continue;
 
-const nextTransparent=ghost||windscreen?true:base.transparent;
-const nextOpacity=ghost?bodyOpacity:(windscreen?(clearGlass ? .16 : .90):base.opacity);
-const nextDepthWrite=ghost||windscreen?false:base.depthWrite;
+const nextTransparent=ghost||glass?true:(tagHeuer?false:base.transparent);
+const nextOpacity=ghost?bodyOpacity:(glass ? 0.18 : (tagHeuer ? 1 : base.opacity));
+const nextDepthWrite=ghost||glass?false:(tagHeuer?true:base.depthWrite);
 
 if(material.transparent!==nextTransparent){
 material.transparent=nextTransparent;
@@ -1780,6 +1790,9 @@ material.depthWrite=nextDepthWrite;
 material.clippingPlanes=activePlanes;
 material.clipShadows=activePlanes.length>0;
 }
+if(tagHeuer)node.renderOrder=3;
+else if(windscreen&&clearGlass)node.renderOrder=1;
+else node.renderOrder=0;
 });
 }
 
@@ -1808,6 +1821,7 @@ $('assembly').value=assemblyFilter;
 $('part').innerHTML=
 '<option value="">Select a part</option>'+
 parts
+.filter(part=>!isInnerLiningPart(part))
 .filter(part=>!assemblyFilter||part.assembly===assemblyFilter)
 .map(part=>`<option value="${escapeHtml(part.name)}">${escapeHtml(part.name)}</option>`)
 .join('');
@@ -1845,7 +1859,7 @@ const maxDim=Math.max(size.x,size.y,size.z);
 controls.target.copy(center);
 
 camera.position.copy(center).add(
-new THREE.Vector3(maxDim*1.65,maxDim*1.05,maxDim*2.15)
+new THREE.Vector3(maxDim*.82,maxDim*.52,maxDim*1.12)
 );
 
 camera.near=Math.max(maxDim/1000,.001);
@@ -2828,39 +2842,35 @@ $('clearGlass').click();
    CAMERA PRESETS
 ------------------------------------------------------- */
 
-function setCameraPosition(position,target){
-camera.position.copy(position);
-controls.target.copy(target);
+function getCameraFrame(){
+const box=new THREE.Box3();
+for(const part of parts){
+if(isInnerLiningPart(part))continue;
+const object=partObjects.get(part.name);
+if(object&&object.visible)box.expandByObject(object);
+}
+if(box.isEmpty()&&gltfRoot)box.setFromObject(gltfRoot);
+const size=box.getSize(new THREE.Vector3());
+const center=box.getCenter(new THREE.Vector3());
+const maxDim=Math.max(size.x,size.y,size.z)||1;
+return {center,maxDim};
+}
+
+function setCameraPosition(direction){
+const {center,maxDim}=getCameraFrame();
+const distance=maxDim*1.28;
+camera.position.copy(center).add(direction.clone().normalize().multiplyScalar(distance));
+controls.target.copy(center);
+camera.near=Math.max(maxDim/1500,.001);
+camera.far=maxDim*80;
+camera.updateProjectionMatrix();
 controls.update();
 }
 
-$('camFront').onclick=()=>{
-setCameraPosition(
-new THREE.Vector3(0,.39,1.48),
-new THREE.Vector3(0,.35,0)
-);
-};
-
-$('camSide').onclick=()=>{
-setCameraPosition(
-new THREE.Vector3(1.48,.39,0),
-new THREE.Vector3(0,.35,0)
-);
-};
-
-$('camTop').onclick=()=>{
-setCameraPosition(
-new THREE.Vector3(0,1.85,.01),
-new THREE.Vector3(0,.35,0)
-);
-};
-
-$('camIso').onclick=()=>{
-setCameraPosition(
-new THREE.Vector3(1.05,.78,1.48),
-new THREE.Vector3(0,.35,0)
-);
-};
+$('camFront').onclick=()=>setCameraPosition(new THREE.Vector3(0,.10,1));
+$('camSide').onclick=()=>setCameraPosition(new THREE.Vector3(1,.10,0));
+$('camTop').onclick=()=>setCameraPosition(new THREE.Vector3(0,1,.01));
+$('camIso').onclick=()=>setCameraPosition(new THREE.Vector3(1,.55,1));
 
 /* -------------------------------------------------------
    CSV EXPORT
