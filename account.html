@@ -432,17 +432,28 @@
       box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
     }
 
-    .password-strength{margin:12px 0 18px;padding:13px 15px 14px;border:1px solid rgba(255,255,255,.085);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
-    .password-strength-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a6aab3;font-size:.76rem}
-    .password-strength-head span{font-weight:700;letter-spacing:.01em}
-    .password-strength-head strong{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#d9dce2}
-    .password-strength-track{height:5px;margin-top:12px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
-    .password-strength-track span{display:block;width:0;height:100%;border-radius:99px;background:#737984;transition:width .22s ease,background .22s ease}
-    .password-strength[data-strength="weak"] .password-strength-track span{background:#a85c58}
-    .password-strength[data-strength="fair"] .password-strength-track span{background:#b18a55}
-    .password-strength[data-strength="good"] .password-strength-track span{background:#c15d57}
-    .password-strength[data-strength="strong"] .password-strength-track span{background:var(--accent);box-shadow:0 0 9px color-mix(in srgb,var(--accent) 25%,transparent)}
-    .password-strength p{margin:8px 0 0;font-size:.7rem;line-height:1.45;color:#858b96}
+    .password-strength{margin:12px 0 18px;padding:15px 16px 14px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+    .password-strength-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .password-strength-copy{display:flex;flex-direction:column;gap:3px}
+    .password-strength-kicker{font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8e96a4}
+    .password-strength-title{font-size:.88rem;font-weight:800;letter-spacing:-.01em;color:#f0f2f5}
+    .password-strength-state{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9da5b2}
+    .password-rev-display{margin-top:14px;padding:12px 13px 10px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(0,0,0,.22)}
+    .password-rev-labels,.password-rev-scale{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#747d8b;font-size:.59rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .password-rev-lights{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,13px);padding:14px 4px 12px}
+    .password-rev-light{display:block;width:clamp(11px,2.1vw,15px);height:clamp(11px,2.1vw,15px);flex:0 0 auto;border-radius:50%;background:#272b32;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 2px rgba(0,0,0,.2);opacity:.48;transition:background .18s ease,box-shadow .18s ease,opacity .18s ease,transform .18s ease}
+    .password-rev-light:nth-child(-n+3){--rev-color:#f0443e}
+    .password-rev-light:nth-child(n+4):nth-child(-n+5){--rev-color:#ff812b}
+    .password-rev-light:nth-child(n+6):nth-child(-n+8){--rev-color:#ffd43b}
+    .password-rev-light:nth-child(n+9){--rev-color:#42d879}
+    .password-rev-light.active{background:var(--rev-color);border-color:color-mix(in srgb,var(--rev-color) 75%,white);opacity:1;transform:translateY(-1px);box-shadow:0 0 7px color-mix(in srgb,var(--rev-color) 70%,transparent),0 0 16px color-mix(in srgb,var(--rev-color) 28%,transparent),inset 0 1px 1px rgba(255,255,255,.5)}
+    .password-rev-scale{letter-spacing:.09em}
+    .password-strength p{margin:9px 0 0;font-size:.7rem;line-height:1.45;color:#858b96}
+    .password-strength[data-strength="weak"] .password-strength-state{color:#f0443e}
+    .password-strength[data-strength="fair"] .password-strength-state{color:#ff812b}
+    .password-strength[data-strength="good"] .password-strength-state{color:#ffd43b}
+    .password-strength[data-strength="strong"] .password-strength-state{color:#42d879}
+    @media(max-width:520px){.password-rev-lights{gap:7px}.password-rev-light{width:11px;height:11px}.password-strength{padding:13px}}
     .keybind-row input:focus{border-color:color-mix(in srgb,var(--accent) 65%,#555);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent);outline:none}
 
     .btn {
@@ -1070,13 +1081,13 @@
           <div class="password-strength" id="passwordStrength" data-strength="empty" aria-live="polite">
             <div class="password-strength-top">
               <div class="password-strength-copy">
-                <span class="password-strength-kicker">Security telemetry</span>
-                <strong class="password-strength-title">Password strength</strong>
+                <span class="password-strength-kicker">SHIFT-LIGHT READOUT</span>
+                <strong class="password-strength-title">Build your pass. Watch the lights.</strong>
               </div>
               <strong class="password-strength-state" id="passwordStrengthLabel">Awaiting input</strong>
             </div>
             <div class="password-rev-display">
-              <div class="password-rev-labels"><span>Security level</span><span>Live readout</span></div>
+              <div class="password-rev-labels"><span>Strength sequence</span><span>Live shift lights</span></div>
               <div class="password-rev-lights" id="passwordStrengthFill" role="img" aria-label="No password entered">
                 <span class="password-rev-light" data-rev-light="1"></span>
                 <span class="password-rev-light" data-rev-light="2"></span>
@@ -1089,9 +1100,9 @@
                 <span class="password-rev-light" data-rev-light="9"></span>
                 <span class="password-rev-light" data-rev-light="10"></span>
               </div>
-              <div class="password-rev-scale"><span>Low</span><span>Building</span><span>High</span></div>
+              <div class="password-rev-scale"><span>START</span><span>BUILD</span><span>REDLINE</span></div>
             </div>
-            <p id="passwordStrengthHint">Enter a password to activate the security readout.</p>
+            <p id="passwordStrengthHint">Enter a password to bring the shift lights online.</p>
           </div>
 
           <div class="msg error" id="passError" role="alert"></div>
@@ -2260,7 +2271,7 @@
       if (/[^A-Za-z0-9]/.test(password)) score++;
 
       const strength = score <= 1 ? 'weak' : score === 2 ? 'fair' : score <= 4 ? 'good' : 'strong';
-      const labels = {weak:'Low',fair:'Building',good:'High',strong:'Excellent'};
+      const labels = {weak:'LOW RPM',fair:'BUILDING',good:'ON PACE',strong:'REDLINE'};
       const activeCount = Math.max(1, score * 2);
 
       label.textContent = labels[strength];
@@ -2273,10 +2284,10 @@
       hint.textContent = password.length < 8
         ? 'Add more characters. A longer password is generally harder to guess.'
         : strength === 'strong'
-          ? 'Excellent. This password meets all five strength checks.'
+          ? 'Redline reached. All five strength checks are met.'
           : strength === 'good'
-            ? 'Good progress. Add another layer of length or character variety.'
-            : 'Build strength with more length, mixed case, numbers and symbols.';
+            ? 'Keep building. Add more length or another character type.'
+            : 'Add length, mixed case, numbers and symbols to bring more lights online.';
     }
     $('newPassInput').addEventListener('input', updatePasswordStrength);
 
