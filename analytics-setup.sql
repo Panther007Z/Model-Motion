@@ -152,13 +152,32 @@ begin
       )
       from (
         select
-          pg_catalog.date_trunc('day', e.created_at)::date as day,
-          count(distinct e.visitor_id) filter (where e.event_name = 'page_view' and e.page <> 'admin') as visitors,
-          count(*) filter (where e.event_name = 'viewer_open') as viewer_opens,
-          count(*) filter (where e.event_name = 'signup_completed') as registrations
-        from public.mm_analytics_events e
-        where e.created_at >= v_since
-        group by pg_catalog.date_trunc('day', e.created_at)::date
+          combined.day,
+          pg_catalog.max(combined.visitors) as visitors,
+          pg_catalog.max(combined.viewer_opens) as viewer_opens,
+          pg_catalog.max(combined.registrations) as registrations
+        from (
+          select
+            pg_catalog.date_trunc('day', e.created_at)::date as day,
+            count(distinct e.visitor_id) filter (where e.event_name = 'page_view' and e.page <> 'admin') as visitors,
+            count(*) filter (where e.event_name = 'viewer_open') as viewer_opens,
+            0::bigint as registrations
+          from public.mm_analytics_events e
+          where e.created_at >= v_since
+          group by pg_catalog.date_trunc('day', e.created_at)::date
+
+          union all
+
+          select
+            pg_catalog.date_trunc('day', u.created_at)::date as day,
+            0::bigint as visitors,
+            0::bigint as viewer_opens,
+            count(*) as registrations
+          from auth.users u
+          where u.created_at >= v_since
+          group by pg_catalog.date_trunc('day', u.created_at)::date
+        ) combined
+        group by combined.day
       ) d
     ), '[]'::jsonb),
     'top_models', coalesce((
