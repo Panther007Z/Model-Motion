@@ -1018,9 +1018,9 @@
 }
 
 
-    /* Keep the sign-up meter hidden in Sign In mode; the shared flex layout
-       must not override its inline display:none state. */
-    #signupPasswordStrength[style*="display:none"] {
+    /* The shared meter layout uses display:flex!important, so use the
+       hidden attribute as the authoritative Sign In / Create Account state. */
+    #signupPasswordStrength[hidden] {
       display: none !important;
     }
 
@@ -1136,7 +1136,7 @@
       <form id="authForm">
 
         <div class="field" id="nameGroup" style="display:none;">
-          <label for="nameInput">Full Name / Team Name</label>
+          <label for="nameInput">Full Name</label>
           <input
             type="text"
             id="nameInput"
@@ -1166,7 +1166,7 @@
             placeholder="••••••••"
             autocomplete="current-password"
           />
-          <div class="password-strength" id="signupPasswordStrength" data-strength="empty" aria-live="polite" style="display:none;">
+          <div class="password-strength" id="signupPasswordStrength" data-strength="empty" aria-live="polite" hidden>
             <div class="password-strength-heading">
               <strong class="password-strength-state" id="signupPasswordStrengthLabel">START YOUR ENGINES</strong>
             </div>
@@ -2215,7 +2215,7 @@
 
           $('nameInput').required = true;
           $('passInput').autocomplete = 'new-password';
-          $('signupPasswordStrength').style.display = 'block';
+          $('signupPasswordStrength').hidden = false;
           updateSignupPasswordStrength();
 
         } else {
@@ -2226,7 +2226,7 @@
 
           $('nameInput').required = false;
           $('passInput').autocomplete = 'current-password';
-          $('signupPasswordStrength').style.display = 'none';
+          $('signupPasswordStrength').hidden = true;
           submitBtn.disabled = false;
         }
       });
