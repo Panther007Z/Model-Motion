@@ -1117,9 +1117,14 @@
         <p>Manage your profile, personalisation and 3D viewer settings.</p>
       </div>
 
-      <a href="viewer.html" class="btn btn-primary">
-        Open 3D Viewer &rarr;
-      </a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="admin.html" id="adminDashboardLink" class="btn btn-primary" style="display:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);box-shadow:none;">
+          Admin Dashboard &rarr;
+        </a>
+        <a href="viewer.html" class="btn btn-primary">
+          Open 3D Viewer &rarr;
+        </a>
+      </div>
     </div>
 
     <!-- LOGGED OUT VIEW -->
@@ -2092,6 +2097,24 @@
       $('saveKeybindsBtn').disabled = false;
 
       applyKeybinds(DEFAULT_KEYBINDS);
+      const adminLink = $('adminDashboardLink');
+      if (adminLink) adminLink.style.display = 'none';
+    }
+
+    async function refreshAdminDashboardLink(userId) {
+      const adminLink = $('adminDashboardLink');
+      if (!adminLink) return;
+      adminLink.style.display = 'none';
+      try {
+        const { data, error } = await supabase
+          .from('mm_admins')
+          .select('user_id')
+          .eq('user_id', userId)
+          .maybeSingle();
+        if (!error && data) adminLink.style.display = 'inline-flex';
+      } catch (error) {
+        console.debug('Admin dashboard link is unavailable.', error);
+      }
     }
 
     function showLoggedIn(user) {
@@ -2105,6 +2128,7 @@
       const accountChanged = currentUser?.id !== normalizedUser.id;
 
       currentUser = normalizedUser;
+      refreshAdminDashboardLink(normalizedUser.id);
 
       loggedOutCard.style.display = 'none';
       loggedInDashboard.style.display = 'block';
@@ -2369,6 +2393,10 @@
           });
 
           if (error) throw error;
+
+          if (data.user) {
+            window.dispatchEvent(new Event('mm:signup-completed'));
+          }
 
           if (data.session && data.user) {
             setStatus(
@@ -2871,5 +2899,5 @@
 
   </script>
 
-</body>
+  <script type="module" src="./analytics.js"></script>\n</body>
 </html>
