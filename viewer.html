@@ -82,7 +82,7 @@ font:13px var(--font-sans);
       letter-spacing:-.04em;
       color:#fff;
     }
-    .brand-wordmark span,.footer-brand span{color:var(--red)}
+    .brand-wordmark span,.footer-brand span{color:var(--brand-red)}
     .nav-links{display:flex;align-items:center;gap:32px}
     .nav-item{
       position:relative;
@@ -683,7 +683,44 @@ min-height:36px;
 }
 }
 :root{--accent:var(--red);--text-main:var(--text);--text-muted:var(--muted)}
-  </style>
+  :root{--brand-red:#e10600}
+
+/* -------------------------------------------------------
+   VIEWER HEADER — shared ModelMotion navigation system
+   ------------------------------------------------------- */
+header{position:sticky!important;top:0!important;z-index:300!important;width:100%;background:rgba(8,9,12,.94)!important;border-bottom:1px solid rgba(255,255,255,.075)!important;backdrop-filter:blur(18px)!important}
+header .nav-container{width:100%;max-width:1440px;height:70px;min-height:70px;margin:0 auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+header .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:#fff;text-decoration:none}
+header .brand svg{display:block;width:34px;height:36px;flex:0 0 34px}
+header .brand-wordmark{font-size:1.35rem;line-height:1;font-weight:800;font-style:italic;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+header .brand-wordmark span{color:var(--brand-red)!important}
+header .nav-links{display:flex;align-items:center;justify-content:center;gap:32px;flex:1 1 auto;min-width:0}
+header .nav-item{position:relative;display:inline-flex;align-items:center;padding:22px 0;color:#9299a7;font-size:.88rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}
+header .nav-item:hover,header .nav-item.active{color:#fff}
+header .nav-item.active::after{content:"";position:absolute;left:0;right:0;bottom:13px;height:2px;border-radius:2px;background:var(--brand-red);box-shadow:none}
+header .nav-actions{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto;min-width:0}
+header #headerSearchForm.search-pill{position:relative;display:flex!important;align-items:center;gap:11px;width:275px;min-width:275px;max-width:275px;height:43px;min-height:43px;margin:0;padding:0 15px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.045);box-shadow:none;box-sizing:border-box;overflow:hidden}
+header #headerSearchForm.search-pill:hover{background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.15)}
+header #headerSearchForm.search-pill:focus-within{background:#11141b;border-color:color-mix(in srgb,var(--red) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 12%,transparent)}
+header #headerSearchForm .search-icon{display:block;width:17px;height:17px;flex:0 0 17px;color:#9299a7}
+header #headerSearchForm:focus-within .search-icon{color:var(--red)}
+header #headerSearchForm input#headerSearchInput{display:block;flex:1 1 auto;width:100%;min-width:0;height:100%;margin:0;padding:0;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#e5e7eb!important;font-family:inherit;font-size:.79rem;font-weight:600;line-height:1.2}
+header #headerSearchForm input#headerSearchInput::placeholder{color:#737b89;font-weight:500;opacity:1}
+header #headerSearchForm button#searchClearBtn{appearance:none!important;-webkit-appearance:none!important;display:none;place-items:center;flex:0 0 25px;width:25px;min-width:25px;max-width:25px;height:25px;min-height:25px;margin:0;padding:0;border:0!important;border-radius:50%;background:rgba(255,255,255,.07)!important;color:#aab0bb!important;box-shadow:none!important;transform:none!important;cursor:pointer}
+header #headerSearchForm button#searchClearBtn.visible{display:grid!important}
+header #headerSearchForm button#searchClearBtn:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+header #headerSearchForm button#searchClearBtn svg{display:block;width:13px;height:13px}
+header .search-results-popup{position:absolute;top:calc(100% + 12px);right:52px;width:325px;max-width:min(325px,calc(100vw - 32px));max-height:390px;padding:8px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(17,20,27,.98);box-shadow:0 22px 55px rgba(0,0,0,.7);z-index:350;overflow-y:auto}
+header .icon-circle-btn{display:grid;place-items:center;flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.045);color:#9299a7;text-decoration:none;box-shadow:none}
+header .icon-circle-btn:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.09);color:#fff;transform:translateY(-1px)}
+/* Consistent, legible keycaps inside viewer controls */
+.kbd-badge{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto;min-width:20px;width:auto;height:20px;margin:0 0 0 3px;padding:0 5px;border:1px solid #3b414b!important;border-radius:5px;background:#222730!important;color:#c5ccd6!important;font:700 9px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:0;box-shadow:0 1px 0 #090b0f!important;vertical-align:middle;white-space:nowrap}
+.btnrow button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;white-space:nowrap}
+@media(max-width:1050px){header .nav-container{padding:0 22px;gap:18px}header .nav-links{gap:20px}header #headerSearchForm.search-pill{width:235px;min-width:235px;max-width:235px}}
+@media(max-width:820px){header .nav-container{padding:0 18px}header .nav-links,header #headerSearchForm.search-pill{display:none!important}}
+@media(max-width:480px){header .nav-container{height:64px;min-height:64px;padding:0 16px}header .brand{gap:8px}header .brand svg{width:30px;height:32px;flex-basis:30px}header .brand-wordmark{font-size:1.12rem}header .icon-circle-btn{flex-basis:38px;width:38px;min-width:38px;height:38px;min-height:38px}}
+
+</style>
 
 <script>
 (function(){
@@ -719,10 +756,10 @@ document.documentElement.dataset.theme=mode;
       <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
         <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
-        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--red)"/>
-        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--red) 70%,black)"/>
+        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--brand-red)"/>
+        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--brand-red) 70%,black)"/>
         <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
-        <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--red)"/>
+        <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--brand-red)"/>
       </svg>
       <div class="brand-wordmark">Model<span>Motion</span></div>
     </a>
